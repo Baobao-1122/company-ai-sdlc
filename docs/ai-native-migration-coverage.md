@@ -18,6 +18,7 @@
 | 2026-12-17 | v1.8 | 退回按命中条件判断，不依赖「已退回」是否已经落盘；CP-05 模板补上 P1 与安全冒烟的不适用 |
 | 2026-12-17 | v1.9 | 放行门槛改为命中 §1 本身；测试步骤、审查顺序和恢复规则不再要求先写上「已退回」 |
 | 2026-12-17 | v1.10 | 恢复时先重判、不补跑；「已退回」只作记录。架构审查开头的快速档例外标为扩展 |
+| 2026-12-17 | v1.11 | 覆盖表里跳过验证的前提改为已命中 §1；「已退回」不再当门槛 |
 
 ## 怎么读
 
@@ -53,7 +54,7 @@
 | `decision-rubrics.md` | §3 CP-02 | 判据 | 架构 `reference/design-blocks.md` §1 | 扩展（#10 验收覆盖、#11 数据分层） |
 | `decision-rubrics.md` | §3 CP-03、CP-04、CP-07、CP-09、CP-10 | 判据 | 编排 `reference/rubrics.md` §4～§8 | 扩展（CP-09 新增复用候选；下一项从开工检查重新开始） |
 | `decision-rubrics.md` | §3 CP-05 | 判据 | 测试 `reference/verify-order.md` §5 | 扩展（#9 退回不补跑冒烟、#10 退回不要求用例结果、#11 截图、#12 快速档） |
-| `decision-rubrics.md` | §3 CP-06 两步 | 判据 | 审发 `reference/code-review.md` §5.1、§5.2 | 扩展（§5.1 #6：快速档已退回不要求对账结论） |
+| `decision-rubrics.md` | §3 CP-06 两步 | 判据 | 审发 `reference/code-review.md` §5.1、§5.2 | 扩展（§5.1 #6：快速档已命中 §1 不要求对账结论，不要求先写上「已退回」） |
 | `decision-rubrics.md` | §3 CP-08 | 判据 | 审发 `reference/pr-review.md` §6.1 | 原文 |
 | `decision-rubrics.md` | §4 项目扩展 | 流程 | 编排 `reference/rubrics.md` §9 | 改写（示例去标识） |
 | `decision-rubrics.md` | §5 优先级 | 判据 | 编排 `reference/rubrics.md` §10 | 扩展（规则冲突顺序，经验 O7） |
@@ -106,24 +107,24 @@
 |---|---|---|---|---|
 | `sdlc-verify` | Task State、AI 引导 | 流程 | 测试 `AGENT.md` 工作步骤；状态字段由编排按 `reference/task-state.md` §7 更新 | 改写 |
 | `sdlc-verify` | 验证顺序（固定） | 红线 | 测试 `reference/verify-order.md` §1 | 扩展（E2E、截图位置；快速档退回时不跑结构链、对账、harness） |
-| `sdlc-verify` | P1 预 Review | 红线 | 测试 `reference/verify-order.md` §4 | 扩展（未退回且未写「数据影响面：无」也触发；已退回则不跑；改 `.cursor/rules` 不跳过） |
+| `sdlc-verify` | P1 预 Review | 红线 | 测试 `reference/verify-order.md` §4 | 扩展（未命中 §1 且未写「数据影响面：无」也触发；已命中 §1 则不跑，不要求先写上「已退回」；改 `.cursor/rules` 不跳过） |
 | `sdlc-verify` | CP-05 输出结构 | 模板 | 测试 `reference/verify-order.md` §6 | 扩展（用例与截图验收；退回时迁移、对账、冒烟写不适用） |
-| `sdlc-verify` | 用户说「提交」后、禁止 | 红线 | 测试 `reference/verify-order.md` §7 | 扩展（快速档已退回时，缺 migration、对账、harness、P1 或安全冒烟不算失败，见 §5） |
+| `sdlc-verify` | 用户说「提交」后、禁止 | 红线 | 测试 `reference/verify-order.md` §7 | 扩展（快速档已命中 §1 时，缺 migration、对账、harness、P1 或安全冒烟不算失败，不要求先写上「已退回」，见 §5） |
 | `stages/04-verify.md` | 统一执行顺序、schema 链、只读对账 | 红线 | 测试 `reference/verify-order.md` §1～§3 | 扩展（快速档命中时退回重判，不补跑结构链、对账、harness） |
 | `stages/04-verify.md` | 汇报模板、手动验收、禁止 | 模板 | 测试 `reference/verify-order.md` §6、§7 | 扩展（退回时迁移、对账、冒烟写不适用；禁止补跑 P1 和安全冒烟） |
 | `stages/04-verify.md` | Harness Profile 参考 | 说明 | 测试 `reference/verify-order.md` §4 | 改写（并为一段） |
-| `sdlc-review` | Task State、硬性规则、执行时机、前置 | 红线 | 审发 `reference/code-review.md` §1；`AGENT.md` 工作步骤；状态字段由编排按编排 `reference/task-state.md` §7 更新 | 扩展（快速档已退回时不要求 harness 与 P1，见 §5） |
+| `sdlc-review` | Task State、硬性规则、执行时机、前置 | 红线 | 审发 `reference/code-review.md` §1；`AGENT.md` 工作步骤；状态字段由编排按编排 `reference/task-state.md` §7 更新 | 扩展（快速档已命中 §1 时不要求 harness 与 P1，不要求先写上「已退回」，见 §5） |
 | `sdlc-review` | 步骤 0 激活 Rules + Guard | 红线 | 审发 `reference/commit-rules.md` §1 | 原文 |
-| `sdlc-review` | 步骤 1～3 选档、Bugbot、Security | 流程 | 审发 `reference/code-review.md` §2～§4 | 扩展（§4：快速档已退回不要求对账结论） |
+| `sdlc-review` | 步骤 1～3 选档、Bugbot、Security | 流程 | 审发 `reference/code-review.md` §2～§4 | 扩展（§4：快速档已命中 §1 不要求对账结论，不要求先写上「已退回」） |
 | `sdlc-review` | 步骤 4 审查结论、结论判定规则 | 模板 | 审发 `reference/code-review.md` §5.3 | 扩展（复用候选段） |
-| `sdlc-review` | 步骤 5 commit 确认、禁止 | 红线 | 审发 `reference/code-review.md` §5.4、§1 | 扩展（§1 承认快速档已退回；§5.4 仍是 commit 确认） |
-| `code-review.md` | §1 硬性规则 | 红线 | 审发 `reference/code-review.md` §1 | 扩展（顺序承认快速档已退回；一步确认见 §5.5） |
-| `code-review.md` | §2 档位、§3 敏感路径、§4 Subagent | 流程 | 审发 `reference/code-review.md` §2～§4 | 扩展（§4：快速档已退回不要求对账结论） |
+| `sdlc-review` | 步骤 5 commit 确认、禁止 | 红线 | 审发 `reference/code-review.md` §5.4、§1 | 扩展（§1 承认快速档已命中 §1 即停，不要求先写上「已退回」；§5.4 仍是 commit 确认） |
+| `code-review.md` | §1 硬性规则 | 红线 | 审发 `reference/code-review.md` §1 | 扩展（顺序承认快速档已命中 §1 即停，不要求先写上「已退回」；一步确认见 §5.5） |
+| `code-review.md` | §2 档位、§3 敏感路径、§4 Subagent | 流程 | 审发 `reference/code-review.md` §2～§4 | 扩展（§4：快速档已命中 §1 不要求对账结论，不要求先写上「已退回」） |
 | `code-review.md` | §5 CP-06 两步 | 红线 | 审发 `reference/code-review.md` §5 | 扩展（§5.5 快速档一步，机器审查不减） |
-| `code-review.md` | §6 与 Harness、§7 多 commit | 流程 | 审发 `reference/code-review.md` §6、§7 | 扩展（§6：快速档已退回时 harness 与 P1 未跑不算失败） |
+| `code-review.md` | §6 与 Harness、§7 多 commit | 流程 | 审发 `reference/code-review.md` §6、§7 | 扩展（§6：快速档已命中 §1 时 harness 与 P1 未跑不算失败，不要求先写上「已退回」） |
 | `code-review.md` | §8 Middleware 改写红线 | 红线 | 审发 `reference/code-review.md` §8 | 原文 |
-| `code-review.md` | §9 业务数据只读对账 | 红线 | 审发 `reference/code-review.md` §9 | 扩展（快速档已退回不要求对账结论；写库仍是 Blocker） |
-| `code-review.md` | §10 P1 预 Review（10.1～10.6） | 红线 | 测试 `reference/verify-order.md` §4；审发 `reference/code-review.md` §10 指向 | 扩展（已退回不跑 P1，也不为 P1 补跑 harness 或对账） |
+| `code-review.md` | §9 业务数据只读对账 | 红线 | 审发 `reference/code-review.md` §9 | 扩展（快速档已命中 §1 不要求对账结论，不要求先写上「已退回」；写库仍是 Blocker） |
+| `code-review.md` | §10 P1 预 Review（10.1～10.6） | 红线 | 测试 `reference/verify-order.md` §4；审发 `reference/code-review.md` §10 指向 | 扩展（已命中 §1 不跑 P1，也不为 P1 补跑 harness 或对账，不要求先写上「已退回」） |
 | `code-review.md` | §11 Reflection 用户可见 | 红线 | 审发 `reference/code-review.md` §11 | 原文（CP-08 话术移到 `pr-review.md` §7） |
 | `sdlc-pr-review` | 硬性规则（同轮禁止 Merge） | 红线 | 审发 `reference/pr-review.md` §1 | 原文 |
 | `sdlc-pr-review` | 步骤 0～6 | 流程 | 审发 `reference/pr-review.md` §2、§6.2、§7 | 原文 |
