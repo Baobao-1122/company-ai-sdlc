@@ -78,6 +78,8 @@ AI：宣布阶段 → 执行 → 到达 CP → 主动提问 + 给出回复选项
 **预计下次需要你介入：** 验证与 Reflection 完成后 **CP-05**
 ```
 
+这段以 CP-02 已通过为前提，只用于标准档、重型档。快速档命中测试 [verify-order.md](../../test/reference/verify-order.md) §1 的退回条件时，不跑 migration、对账、harness、P1 和安全冒烟，交编排重判。
+
 验证链的完整顺序与失败处理由测试 Agent 负责，见 [agents/test/reference/verify-order.md](../../test/reference/verify-order.md)。
 
 用户说「提交」后，须先发 **`🔄 Reflection · CP-06` 开场话术** 再跑 Bugbot，完成后 **`🔄 Reflection · CP-06 · 完成`** + CP-06 步骤 1。
