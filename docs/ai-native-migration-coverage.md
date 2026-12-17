@@ -15,6 +15,7 @@
 | 2026-12-17 | v1.5 | CP-05 把快速档已退回视为正确停止；「必须对账」限定标准档、重型档 |
 | 2026-12-17 | v1.6 | CP-05 的 P1 与研发完成标准承认快速档已退回，不要求补跑 harness 或 migration |
 | 2026-12-17 | v1.7 | 恢复规则、审查顺序、CP-05 模板与覆盖表承认快速档已退回，不要求补跑 P1 或安全冒烟 |
+| 2026-12-17 | v1.8 | 退回按命中条件判断，不依赖「已退回」是否已经落盘；CP-05 模板补上 P1 与安全冒烟的不适用 |
 
 ## 怎么读
 
@@ -26,10 +27,10 @@
 
 | 旧文件 | 规则 | 类型 | 新位置 | 方式 |
 |---|---|---|---|---|
-| `sdlc-workflow.mdc` | Task State（换 Chat 可续） | 流程 | 编排 `reference/task-state.md` §3、§5、§7（含人工何时介入） | 合并 |
+| `sdlc-workflow.mdc` | Task State（换 Chat 可续） | 流程 | 编排 `reference/task-state.md` §3、§5、§7（含人工何时介入） | 扩展（§7 增加快速档跳过 CP-01；CP-05 时 `route.confirmed: cp05`；§8 按命中条件退回） |
 | `sdlc-workflow.mdc` | 协作模型、先讨论后对齐、产品模版 | 流程 | 编排 `reference/guidance.md` §1；`reference/checkpoints.md` §4；需求 `reference/cp01.md` §2 | 合并 |
 | `sdlc-workflow.mdc` | 会话开场 | 流程 | 编排 `reference/guidance.md` §2 | 扩展（加路线判定） |
-| `sdlc-workflow.mdc` | 每条回复：进度条、决策包、过 CP 预告 | 模板 | 编排 `reference/guidance.md` §3、§4；`reference/rubrics.md` §1 | 合并 |
+| `sdlc-workflow.mdc` | 每条回复：进度条、决策包、过 CP 预告 | 模板 | 编排 `reference/guidance.md` §3、§4；`reference/rubrics.md` §1 | 扩展（§3 快速档跳过阶段 1、2） |
 | `sdlc-workflow.mdc` | 编码阶段预告、提交阶段预告 | 模板 | 编排 `reference/guidance.md` §5 | 扩展（这段以 CP-02 已通过为前提；快速档退回不走这段，见 §5） |
 | `sdlc-workflow.mdc` | Reflection 用户可见（硬性） | 红线 | 编排 `reference/guidance.md` §6；审发 `reference/code-review.md` §11 | 原文 |
 | `sdlc-workflow.mdc` | CP 与回复选项 | 模板 | 编排 `reference/checkpoints.md` §3、`reference/guidance.md` §7 | 扩展（加路线确认、设计确认；CP-05 承认快速档退回不补跑） |
@@ -38,10 +39,10 @@
 | `human-checkpoints.md` | §1 总则 | 流程 | 编排 `reference/checkpoints.md` §1 | 原文 |
 | `human-checkpoints.md` | §2 暂停点一览 | 判据 | 编排 `reference/checkpoints.md` §2、§3 | 扩展（按档位启用、负责 Agent 列；CP-05 承认快速档退回不补跑） |
 | `human-checkpoints.md` | §2.1 CP-01 之前的设计草稿 | 红线 | 编排 `reference/checkpoints.md` §4 | 原文 |
-| `human-checkpoints.md` | §3 可自动执行 | 红线 | 编排 `reference/checkpoints.md` §5 | 扩展（快速档由编排判档后可改代码，见 §5） |
+| `human-checkpoints.md` | §3 可自动执行 | 红线 | 编排 `reference/checkpoints.md` §5 | 扩展（快速档由编排判档后可改代码；命中 §1 时 harness 不在 CP-05 前执行） |
 | `human-checkpoints.md` | §4 标准流程与 CP 位置 | 流程 | 编排 `reference/checkpoints.md` §6 | 改写（标准档） |
 | `human-checkpoints.md` | §5 暂停话术（决策包五块，禁止只有选项） | 红线 | 编排 `reference/rubrics.md` §1；`reference/checkpoints.md` §8 | 合并 |
-| `human-checkpoints.md` | §6 用户指令速查、一条指令串多步 | 流程 | 编排 `reference/checkpoints.md` §7 | 原文 |
+| `human-checkpoints.md` | §6 用户指令速查、一条指令串多步 | 流程 | 编排 `reference/checkpoints.md` §7 | 扩展（小改动按快速档，CP-06 机器审查照跑；命中 §1 时不跑 harness） |
 | `human-checkpoints.md` | §7 与 Rule / Skill 的关系 | 说明 | 被 [agents/README.md](../agents/README.md) 开头（能力包是细则唯一载体，Skill 只做薄入口）与维护规则第 4 条（红线留在 Rule）、编排 `reference/rubrics.md` §2 取代；Rule、Skill 与能力包的安装关系在第 7 步同步机制里重写 | 被取代 |
 | `decision-rubrics.md` | §1 为什么需要判据 | 说明 | 编排 `reference/rubrics.md` 开头 | 改写 |
 | `decision-rubrics.md` | §2 决策包结构 | 模板 | 编排 `reference/rubrics.md` §1 | 原文 |
@@ -62,12 +63,12 @@
 | `agent-active-guidance.md` | §7 人工速查、§8 禁止 | 流程 | 编排 `reference/guidance.md` §7、§8 | 原文 |
 | `task-state.md` | §1 目标、§2 存放位置 | 说明 | 编排 `reference/task-state.md` §1 | 改写 |
 | `task-state.md` | §3 Schema v1 | 模板 | 编排 `reference/task-state.md` §2；`templates/task-state.yaml` | 扩展（v2：`specsDir`、`route`） |
-| `task-state.md` | §4.1～§4.5 读、建、更新、人工介入、归档索引 | 红线 | 编排 `reference/task-state.md` §3～§7（§4.4 在 §7「人工何时介入」） | 合并 |
-| `task-state.md` | §5 换 Chat 恢复 | 流程 | 编排 `reference/task-state.md` §8 | 扩展（已退回时下一步是重判，不补跑 harness 和对账，见 §5） |
+| `task-state.md` | §4.1～§4.5 读、建、更新、人工介入、归档索引 | 红线 | 编排 `reference/task-state.md` §3～§7（§4.4 在 §7「人工何时介入」） | 扩展（§7 增加快速档跳过 CP-01；CP-05 时 `route.confirmed: cp05`） |
+| `task-state.md` | §5 换 Chat 恢复 | 流程 | 编排 `reference/task-state.md` §8 | 扩展（按 §1 命中条件退回，不依赖「已退回」已经落盘；不补跑 harness 和对账） |
 | `task-state.md` | §6 extensions 约定 | 流程 | 编排 `reference/task-state.md` §9 | 改写（示例去标识） |
 | `task-state.md` | §7 与 Supervisor 的关系 | 说明 | 编排 Agent 即读取同一 state 的调度方（编排 `AGENT.md`） | 被取代 |
-| `sdlc-task-state` | 文件位置、硬性规则、更新触发表 | 红线 | 编排 `reference/task-state.md` §1、§3～§7 | 合并 |
-| `sdlc-task-state` | 恢复话术、与阶段 Skill 关系、禁止 | 流程 | 编排 `reference/task-state.md` §8、§10 | 扩展（§8：已退回时下一步是重判，不补跑，见 §5） |
+| `sdlc-task-state` | 文件位置、硬性规则、更新触发表 | 红线 | 编排 `reference/task-state.md` §1、§3～§7 | 扩展（§7 增加快速档跳过 CP-01；CP-05 时 `route.confirmed: cp05`） |
+| `sdlc-task-state` | 恢复话术、与阶段 Skill 关系、禁止 | 流程 | 编排 `reference/task-state.md` §8、§10 | 扩展（§8 按 §1 命中条件退回，不依赖「已退回」已经落盘） |
 
 ## 2. 需求、架构、研发
 
@@ -155,6 +156,6 @@
 | 快速档 CP-06 一步确认 | 审发 `reference/code-review.md` §5.5 | 设计稿 §7 |
 | 快速档由编排判档，可不经 CP-01、CP-02 改代码。权限、金额、schema、对外接口在开工前拦截，CP-05 #12 再查一次。数据影响面（查询/筛选语义、归属/归因、聚合、金额/电量口径、可见范围）在开工前和 CP-05 #5、#12 拦截；命中则退回重判，不在快速档做对账 | 研发 `implement.md` §1、§3；编排 `reference/checkpoints.md` §5；`reference/rubrics.md` §3 #1；`templates/route.md`；测试 `reference/verify-order.md` §3、§5 | 设计稿 §5.2；PR #15 审查 |
 | P1：未退回且快速档说明未写「数据影响面：无」时触发；已按 §1 退回则不跑。改 `.cursor/rules` 不跳过 | 测试 `reference/verify-order.md` §4 | PR #15 审查 |
-| 快速档已退回时，变更链、对账、harness、P1、安全冒烟都不补跑；恢复任务时下一步是重判 | 测试 `verify-order.md` §4、§5 #9、§6；`templates/test-plan.md`；测试 `AGENT.md`、`contract.md`；研发 `AGENT.md`、`implement.md` §1、`contract.md`；编排 `task-state.md` §8、`checkpoints.md` CP-05、`guidance.md` §5；审发 `code-review.md` §1、§4、§5.1 #6、§6、§9、§10；审发 `contract.md` | PR #15 审查 |
+| 快速档命中 §1 时，变更链、对账、harness、P1、安全冒烟都不补跑；恢复时按命中条件重判，不依赖「已退回」已经落盘 | 测试 `verify-order.md` §4、§5 #9、§6；`templates/test-plan.md`；测试 `AGENT.md`、`contract.md`；研发 `AGENT.md`、`implement.md` §1、`contract.md`；编排 `task-state.md` §8、`checkpoints.md` §5 harness 行、§7、CP-05、`guidance.md` §5；审发 `code-review.md` §1、§4、§5.1 #6、§6、§9、§10；审发 `contract.md` | PR #15 审查 |
 | 发布分支卫生 | 审发 `reference/release-hygiene.md` §2～§6 | 甲（经验 RR4） |
 | 数据项目合并前必查项示例 | 审发 `reference/pr-review.md` §2.2 | 乙（经验 RR5） |

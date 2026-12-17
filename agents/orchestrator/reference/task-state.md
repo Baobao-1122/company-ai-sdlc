@@ -157,8 +157,8 @@ Task State 是 Agent 维护的任务档案。人工介入点仍是 CP，不新�
 | `extensions.architectureReview.status: waived` 或 `reviewed` 或 `not_required`，且 `cp.cp02: pending` | 输出 CP-02 |
 | `extensions.architectureReview` 尚未写入，且 `cp.cp01` 为 `passed` 或 `skipped`、`cp.cp02: pending`（标准、重型） | 先做架构审查触发判断并写下 status。不得输出 CP-02 |
 | `cp.cp02: passed` 且 `stage: implement` | 阶段 3 编码 |
-| 快速档的 route 或交接写明已按测试 [verify-order.md](../../test/reference/verify-order.md) §1 退回 | 交编排重判。不补跑 harness、对账、P1、安全冒烟 |
-| `stage: verify` 且 `harnessPass: null`，且未按上面退回 | 跑 harness / 对账 |
+| 快速档已命中测试 [verify-order.md](../../test/reference/verify-order.md) §1：改了 schema，命中数据影响面，或改到权限、金额、对外接口。route 或交接还没写「已退回」时同样适用 | 交编排重判。不补跑 harness、对账、P1、安全冒烟。还没写上的，先写入 route 或交接 |
+| `stage: verify` 且 `harnessPass: null`，且未命中上面的 §1 | 跑 harness / 对账 |
 | `harnessPass: true` 且 `cp.cp05: pending` | CP-05 汇报 |
 | 用户已说「提交」且 `cp.cp06: pending` | CP-06 Reflection + commit |
 | 用户提的新任务与 state 的 `taskId` 不同 | 先汇报旧任务断点；用户确认切换后按 §5 归档，不覆盖 |
