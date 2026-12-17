@@ -62,3 +62,13 @@
 
 - 一 commit 一事：`docs` / `rules` / `skills` / `scripts` 分开提交
 - Message 格式：`docs: 更新项目接入说明` / `feat(rules): 新增文档同步规则`
+
+## AI-Native 重构：分支与工作区保护（硬性）
+
+重构在并列工作区 `company-ai-sdlc-ai-native`（与主仓共用 `.git`）上进行，分支为集成分支 `feat/ai-native-sdlc` 及其下的 `feat/ai-native-*`（见 [docs/ai-native-checklist.md](docs/ai-native-checklist.md)）。
+
+- **不属于任何「清理」范围**：「清理分支」「清理脏数据」「工作区收拾干净」等请求，一律不包括上述分支和重构工作区
+- **禁止未经逐项确认执行**：对重构工作区 `git restore .`、`git checkout -- .`、`git clean`、`git stash` 后丢弃、`git reset --hard`；`git worktree remove`；`git branch -D` / `git push --delete` 上述分支
+- **确需动时**：先 `git worktree list` 与 `git status`，把要丢弃的文件逐个列给人；人点名「丢弃这些」后才执行；执行前在仓库外留备份
+- **未提交改动不是脏数据**：重构工作区里的未提交文件默认视为进行中的工作
+- **防丢**：一个步骤做到一半、需要跨天或换对话时，先在仓库外留备份，并**建议**在步骤分支上提交。提交仍停在 CP-06，等人「确认提交」；推送仍停在 CP-07，等人「推送」。不得自行 commit 或 push
