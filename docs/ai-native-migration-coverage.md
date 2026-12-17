@@ -8,6 +8,12 @@
 | 日期 | 版本 | 说明 |
 |---|---|---|
 | 2026-11-25 | v1.0 | 首版：8 个旧 Skill、`sdlc-workflow.mdc`、5 份 stages、7 份流程文档、2 份通用 Rule 逐节对照 |
+| 2026-12-17 | v1.1 | 快速档判档与可自动执行改为「扩展」并列入 §5；Task State 落点补编排 `task-state.md` §7 |
+| 2026-12-17 | v1.2 | 快速档的数据影响面检查落到开工前与 CP-05；清单与设计块对齐；P1 与只读对账改为「扩展」 |
+| 2026-12-17 | v1.3 | 权限、金额、schema、对外接口与数据影响面分开拦截；快速档命中时退回重判，不在本档做对账 |
+| 2026-12-17 | v1.4 | 快速档命中时，结构链、对账、harness 都不继续；改文件条件不再要求快速档先过 CP-02 |
+| 2026-12-17 | v1.5 | CP-05 把快速档已退回视为正确停止；「必须对账」限定标准档、重型档 |
+| 2026-12-17 | v1.6 | CP-05 的 P1 与研发完成标准承认快速档已退回，不要求补跑 harness 或 migration |
 
 ## 怎么读
 
@@ -26,12 +32,12 @@
 | `sdlc-workflow.mdc` | 编码阶段预告、提交阶段预告 | 模板 | 编排 `reference/guidance.md` §5 | 改写 |
 | `sdlc-workflow.mdc` | Reflection 用户可见（硬性） | 红线 | 编排 `reference/guidance.md` §6；审发 `reference/code-review.md` §11 | 原文 |
 | `sdlc-workflow.mdc` | CP 与回复选项 | 模板 | 编排 `reference/checkpoints.md` §3、`reference/guidance.md` §7 | 扩展（加路线确认、设计确认） |
-| `sdlc-workflow.mdc` | 禁止 | 红线 | 编排 `reference/checkpoints.md` §8、`reference/guidance.md` §8 | 原文 |
+| `sdlc-workflow.mdc` | 禁止 | 红线 | 编排 `reference/checkpoints.md` §8、`reference/guidance.md` §8 | 扩展（「小改动」改为由编排判定的快速档，见 §5） |
 | `sdlc-workflow.mdc` | 质量门禁（schema 链、只读对账、验证顺序、commit 前门禁） | 红线 | 架构 `reference/design-blocks.md` §3.1、§3.2；测试 `reference/verify-order.md` §1～§3；审发 `reference/code-review.md` §1 | 合并 |
 | `human-checkpoints.md` | §1 总则 | 流程 | 编排 `reference/checkpoints.md` §1 | 原文 |
 | `human-checkpoints.md` | §2 暂停点一览 | 判据 | 编排 `reference/checkpoints.md` §2、§3 | 扩展（按档位启用、负责 Agent 列） |
 | `human-checkpoints.md` | §2.1 CP-01 之前的设计草稿 | 红线 | 编排 `reference/checkpoints.md` §4 | 原文 |
-| `human-checkpoints.md` | §3 可自动执行 | 红线 | 编排 `reference/checkpoints.md` §5 | 原文 |
+| `human-checkpoints.md` | §3 可自动执行 | 红线 | 编排 `reference/checkpoints.md` §5 | 扩展（快速档由编排判档后可改代码，见 §5） |
 | `human-checkpoints.md` | §4 标准流程与 CP 位置 | 流程 | 编排 `reference/checkpoints.md` §6 | 改写（标准档） |
 | `human-checkpoints.md` | §5 暂停话术（决策包五块，禁止只有选项） | 红线 | 编排 `reference/rubrics.md` §1；`reference/checkpoints.md` §8 | 合并 |
 | `human-checkpoints.md` | §6 用户指令速查、一条指令串多步 | 流程 | 编排 `reference/checkpoints.md` §7 | 原文 |
@@ -94,15 +100,15 @@
 
 | 旧文件 | 规则 | 类型 | 新位置 | 方式 |
 |---|---|---|---|---|
-| `sdlc-verify` | Task State、AI 引导 | 流程 | 测试 `AGENT.md` 工作步骤 | 改写 |
+| `sdlc-verify` | Task State、AI 引导 | 流程 | 测试 `AGENT.md` 工作步骤；状态字段由编排按 `reference/task-state.md` §7 更新 | 改写 |
 | `sdlc-verify` | 验证顺序（固定） | 红线 | 测试 `reference/verify-order.md` §1 | 扩展（E2E、截图位置） |
-| `sdlc-verify` | P1 预 Review | 红线 | 测试 `reference/verify-order.md` §4 | 原文 |
+| `sdlc-verify` | P1 预 Review | 红线 | 测试 `reference/verify-order.md` §4 | 扩展（快速档未写「数据影响面：无」也触发；改 `.cursor/rules` 不跳过） |
 | `sdlc-verify` | CP-05 输出结构 | 模板 | 测试 `reference/verify-order.md` §6 | 扩展（用例与截图验收） |
 | `sdlc-verify` | 用户说「提交」后、禁止 | 红线 | 测试 `reference/verify-order.md` §7 | 原文 |
-| `stages/04-verify.md` | 统一执行顺序、schema 链、只读对账 | 红线 | 测试 `reference/verify-order.md` §1～§3 | 原文 |
+| `stages/04-verify.md` | 统一执行顺序、schema 链、只读对账 | 红线 | 测试 `reference/verify-order.md` §1～§3 | 扩展（快速档命中数据影响面时退回重判，不在快速档补做对账） |
 | `stages/04-verify.md` | 汇报模板、手动验收、禁止 | 模板 | 测试 `reference/verify-order.md` §6、§7 | 合并 |
 | `stages/04-verify.md` | Harness Profile 参考 | 说明 | 测试 `reference/verify-order.md` §4 | 改写（并为一段） |
-| `sdlc-review` | Task State、硬性规则、执行时机、前置 | 红线 | 审发 `reference/code-review.md` §1；`AGENT.md` 工作步骤 | 合并 |
+| `sdlc-review` | Task State、硬性规则、执行时机、前置 | 红线 | 审发 `reference/code-review.md` §1；`AGENT.md` 工作步骤；状态字段由编排按编排 `reference/task-state.md` §7 更新 | 合并 |
 | `sdlc-review` | 步骤 0 激活 Rules + Guard | 红线 | 审发 `reference/commit-rules.md` §1 | 原文 |
 | `sdlc-review` | 步骤 1～3 选档、Bugbot、Security | 流程 | 审发 `reference/code-review.md` §2～§4 | 原文 |
 | `sdlc-review` | 步骤 4 审查结论、结论判定规则 | 模板 | 审发 `reference/code-review.md` §5.3 | 扩展（复用候选段） |
@@ -146,5 +152,7 @@
 | E2E 原则与触发 | 测试 `reference/e2e.md` | 甲（去标识） |
 | 文档期检查清单：默认仍跑 harness；只改文档时 Agent 可推荐用清单代替，人逐次决定 | 测试 `reference/doc-phase-checklist.md` | 乙、丙合并 |
 | 快速档 CP-06 一步确认 | 审发 `reference/code-review.md` §5.5 | 设计稿 §7 |
+| 快速档由编排判档，可不经 CP-01、CP-02 改代码。权限、金额、schema、对外接口在开工前拦截，CP-05 #12 再查一次。数据影响面（查询/筛选语义、归属/归因、聚合、金额/电量口径、可见范围）在开工前和 CP-05 #5、#12 拦截；命中则退回重判，不在快速档做对账 | 研发 `implement.md` §1、§3；编排 `reference/checkpoints.md` §5；`reference/rubrics.md` §3 #1；`templates/route.md`；测试 `reference/verify-order.md` §3、§5 | 设计稿 §5.2；PR #15 审查 |
+| P1：快速档说明未写「数据影响面：无」时触发；改 `.cursor/rules` 不跳过 | 测试 `reference/verify-order.md` §4 | PR #15 审查 |
 | 发布分支卫生 | 审发 `reference/release-hygiene.md` §2～§6 | 甲（经验 RR4） |
 | 数据项目合并前必查项示例 | 审发 `reference/pr-review.md` §2.2 | 乙（经验 RR5） |
