@@ -7,7 +7,7 @@
 
 ## 当前位置
 
-第 1 步（骨架）进行中：集成分支已有 `c72e81c`；分支 `feat/ai-native-skeleton` 在其上新增 7 个 commit，已全部推送；已开 [PR #14](https://github.com/Baobao-1122/company-ai-sdlc/pull/14)，审查意见已修复，待合入。
+第 1 步已完成，[PR #14](https://github.com/Baobao-1122/company-ai-sdlc/pull/14) 合入集成分支（`8faa9c7`）。第 2 步进行中：分支 `feat/ai-native-migrate`，CP-01、CP-02 已过，迁移与覆盖表已完成，待 CP-05。
 
 ---
 
@@ -24,6 +24,7 @@
 - [x] 新增复盘 Agent（第 9 个），只读子 Agent，负责抽象与判断
 - [x] 阶段复盘按事件触发（版本上线、模块完成、重型档完成、累计 8～10 个任务、线上事故），6 周无触发时按时间兜底
 - [x] 资产入库由标准库负责人拍板，来源项目负责人补充业务判断
+- [x] 企业交付项目前期宁可多跑测试；多跑不是重复跑同样的用例，而是按阶段定义各跑什么范围。只改文档时能否省测试，Agent 推荐、人逐次决定
 
 ---
 
@@ -38,23 +39,29 @@
 - [x] 其余子 Agent 入口示例：视觉、交互检查、架构审查、复盘；审查用内置 Bugbot，不另设入口（`08fee64`）
 - [x] 推送 `feat/ai-native-skeleton`（2026-11-25）
 - [x] 开 [PR #14](https://github.com/Baobao-1122/company-ai-sdlc/pull/14)，PR 审查：无 Blocker / High，3 条 Medium、3 条 Low 已修复（修复复审补 1 条：视觉能力包设计确认分档）
-- [ ] PR 合入 `feat/ai-native-sdlc`（走 `sdlc-pr-review`）
+- [x] PR 合入 `feat/ai-native-sdlc`（走 `sdlc-pr-review`，合并提交 `8faa9c7`）
 
 **完成标准：** 目录与模板齐全；红线 Rule 保持一直生效。
 
 ## 第 2 步 · 迁移旧能力
 
-把旧 Skill 与文档的细则迁入能力包（设计稿 §10）。
+把旧 Skill 与文档的细则迁入能力包（设计稿 §10）。旧文件不改，细则放各包 `reference/`。
 
-- [ ] 需求：`sdlc-requirements`、`docs/stages/01`、产品模版
-- [ ] 架构：`sdlc-design`、`sdlc-architecture`、`tech-stack-selection.md`；数据分层七项（项目乙）
-- [ ] 研发：`sdlc-implement`、`general-principles`、`docs-sync`
-- [ ] 测试：`sdlc-verify`、harness 模板；P1 与 E2E 触发检查、E2E 黄金路径（项目甲）；文档期验证清单（项目乙、丙）
-- [ ] 审查与发布：`sdlc-review`、`sdlc-pr-review`、`code-review.md`、`pr-review.md`；commit 规则检查回灌（项目甲）；发布分支卫生（项目甲）；数据项目合并前清单（项目乙）
-- [ ] 编排：`sdlc-workflow`、`sdlc-task-state`、`human-checkpoints.md`、`decision-rubrics.md`
-- [ ] 本机全局 Skill 入仓库（设计稿 §10.4）
+- [x] 能力包结构新增 `reference/`（设计稿 §4.1、`agents/README.md`）
+- [x] 需求：`sdlc-requirements`、`docs/stages/01`、产品模版
+- [x] 架构：`sdlc-design`、`sdlc-architecture`、`tech-stack-selection.md`；数据分层七项（项目乙）
+- [x] 研发：`sdlc-implement`、`general-principles`、`docs-sync`
+- [x] 测试：`sdlc-verify`、harness 模板；P1 与 E2E 触发原则、E2E 黄金路径（项目甲）；文档期验证清单（项目乙、丙）。触发检查脚本放第 3～4 步
+- [x] 审查与发布：`sdlc-review`、`sdlc-pr-review`、`code-review.md`、`pr-review.md`、`commit-rules-audit.md`；发布分支卫生（项目甲）；数据项目合并前清单（项目乙）。commit 规则检查脚本回灌放第 3 步
+- [x] 编排：`sdlc-workflow`、`sdlc-task-state`、`human-checkpoints.md`、`decision-rubrics.md`、`agent-active-guidance.md`；task-state schema v2
+- [x] 旧规则覆盖表 [ai-native-migration-coverage.md](ai-native-migration-coverage.md)：93 条，未覆盖 0
+- [ ] CP-05、CP-06，按 Agent 拆分提交；推送并开 PR 合入集成分支
 
-**完成标准：** 旧流程能在新结构下跑通一个标准档任务。
+**完成标准：** 覆盖表 100%，红线原文保留。新结构下跑通标准档任务放到第 7 步，在项目丁上做。
+
+## 第 2b 步 · 本机全局 Skill 入仓库
+
+- [ ] `web-*` 与项目路由类 Skill 去标识后入仓库（设计稿 §10.4），单独 PR
 
 ## 第 3 步 · 编排 Agent
 
@@ -65,6 +72,7 @@
 
 ## 第 4 步 · 测试 Agent 独立
 
+- [ ] 按阶段定义测试范围：开发中、提交前、合并前、发版前各跑哪些用例与检查，互不重复；项目早期与稳定期的差别
 - [ ] 从验收标准出用例，与研发分开运行
 - [ ] A 类改界面时截图验收
 - [ ] 只读对账计划与结论模板投入使用
@@ -93,6 +101,12 @@
 - [ ] 一条命令安装与升级；漂移检查 guard
 - [ ] 迁移脚本（设计稿 §12.3）
 - [ ] 试点项目丁完成迁移
+- [ ] 丁迁移时一并清理（2026-11-29 记录）：
+  - [ ] `.sdlc/history/` 中 2026-11-18 的一份归档任务，`context`、`drafts` 仍指向事故文档旧路径；该文档已移到 `docs/incidents/`
+  - [ ] `docs/qa/` 与 `docs/product-templates/` 内 46 个失效相对链接
+- [ ] 上述问题在标准库侧的根因：
+  - [ ] 接入时复制到项目的文档加了 `ai-sdlc-` 前缀，文档之间的相对链接没有跟着改写；另有链接指向项目中不存在的 `../templates/`、`data-redlines.mdc`、`project-onboarding.md`，以及层级不对的 `../.cursor/rules/`。安装与升级命令需改写链接，并检查失效链接
+  - [ ] 归档任务里的文档路径在文档移动后失效。`task-state` 规范需规定：移动文档时是否同步更新归档引用，或归档引用改用不随移动变化的写法
 
 ## 合并到 main
 
@@ -119,3 +133,5 @@
 |---|---|---|
 | 2026-11-25 | v1 | 首版：已定决策、7 步落地清单、合并与迁移、旁支任务 |
 | 2026-11-25 | v1.1 | 更新当前位置：7 个 commit 已推送，PR #14 已开并按审查意见修复 |
+| 2026-11-25 | v1.2 | 第 1 步完成（PR #14）；第 2 步迁移勾选、完成标准改为覆盖表；新增第 2b 步 |
+| 2026-11-29 | v1.3 | 第 7 步增加丁迁移时的清理项（归档任务旧路径、失效链接）及标准库侧根因 |
