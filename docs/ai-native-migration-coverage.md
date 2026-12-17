@@ -16,6 +16,7 @@
 | 2026-12-17 | v1.6 | CP-05 的 P1 与研发完成标准承认快速档已退回，不要求补跑 harness 或 migration |
 | 2026-12-17 | v1.7 | 恢复规则、审查顺序、CP-05 模板与覆盖表承认快速档已退回，不要求补跑 P1 或安全冒烟 |
 | 2026-12-17 | v1.8 | 退回按命中条件判断，不依赖「已退回」是否已经落盘；CP-05 模板补上 P1 与安全冒烟的不适用 |
+| 2026-12-17 | v1.9 | 放行门槛改为命中 §1 本身；测试步骤、审查顺序和恢复规则不再要求先写上「已退回」 |
 
 ## 怎么读
 
@@ -60,7 +61,7 @@
 | `agent-active-guidance.md` | §4 各 CP 决策包模板 | 模板 | 需求 `reference/cp01.md` §3；架构 `reference/design-blocks.md` §4；测试 `reference/verify-order.md` §6；审发 `reference/code-review.md` §5.3、§5.4 | 扩展（verify-order §6：退回时迁移、对账、冒烟写不适用） |
 | `agent-active-guidance.md` | §5 下一阶段预告、§6 无需介入时段 | 模板 | 编排 `reference/guidance.md` §4、§5 | 扩展（§5 自动链只用于标准档、重型档；快速档退回不跑，见 §5） |
 | `agent-active-guidance.md` | §6.1 Reflection 用户可见 | 红线 | 编排 `reference/guidance.md` §6 | 原文 |
-| `agent-active-guidance.md` | §7 人工速查、§8 禁止 | 流程 | 编排 `reference/guidance.md` §7、§8 | 原文 |
+| `agent-active-guidance.md` | §7 人工速查、§8 禁止 | 流程 | 编排 `reference/guidance.md` §7、§8 | 扩展（§7 增加路线确认、设计确认） |
 | `task-state.md` | §1 目标、§2 存放位置 | 说明 | 编排 `reference/task-state.md` §1 | 改写 |
 | `task-state.md` | §3 Schema v1 | 模板 | 编排 `reference/task-state.md` §2；`templates/task-state.yaml` | 扩展（v2：`specsDir`、`route`） |
 | `task-state.md` | §4.1～§4.5 读、建、更新、人工介入、归档索引 | 红线 | 编排 `reference/task-state.md` §3～§7（§4.4 在 §7「人工何时介入」） | 扩展（§7 增加快速档跳过 CP-01；CP-05 时 `route.confirmed: cp05`） |
@@ -155,7 +156,7 @@
 | 文档期检查清单：默认仍跑 harness；只改文档时 Agent 可推荐用清单代替，人逐次决定 | 测试 `reference/doc-phase-checklist.md` | 乙、丙合并 |
 | 快速档 CP-06 一步确认 | 审发 `reference/code-review.md` §5.5 | 设计稿 §7 |
 | 快速档由编排判档，可不经 CP-01、CP-02 改代码。权限、金额、schema、对外接口在开工前拦截，CP-05 #12 再查一次。数据影响面（查询/筛选语义、归属/归因、聚合、金额/电量口径、可见范围）在开工前和 CP-05 #5、#12 拦截；命中则退回重判，不在快速档做对账 | 研发 `implement.md` §1、§3；编排 `reference/checkpoints.md` §5；`reference/rubrics.md` §3 #1；`templates/route.md`；测试 `reference/verify-order.md` §3、§5 | 设计稿 §5.2；PR #15 审查 |
-| P1：未退回且快速档说明未写「数据影响面：无」时触发；已按 §1 退回则不跑。改 `.cursor/rules` 不跳过 | 测试 `reference/verify-order.md` §4 | PR #15 审查 |
+| P1：未命中 §1 且快速档说明未写「数据影响面：无」时触发；已命中 §1 则不跑，不要求先写上「已退回」。改 `.cursor/rules` 不跳过 | 测试 `reference/verify-order.md` §4 | PR #15 审查 |
 | 快速档命中 §1 时，变更链、对账、harness、P1、安全冒烟都不补跑；恢复时按命中条件重判，不依赖「已退回」已经落盘 | 测试 `verify-order.md` §4、§5 #9、§6；`templates/test-plan.md`；测试 `AGENT.md`、`contract.md`；研发 `AGENT.md`、`implement.md` §1、`contract.md`；编排 `task-state.md` §8、`checkpoints.md` §5 harness 行、§7、CP-05、`guidance.md` §5；审发 `code-review.md` §1、§4、§5.1 #6、§6、§9、§10；审发 `contract.md` | PR #15 审查 |
 | 发布分支卫生 | 审发 `reference/release-hygiene.md` §2～§6 | 甲（经验 RR4） |
 | 数据项目合并前必查项示例 | 审发 `reference/pr-review.md` §2.2 | 乙（经验 RR5） |
