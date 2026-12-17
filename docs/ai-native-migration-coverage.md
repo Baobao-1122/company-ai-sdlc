@@ -1,0 +1,150 @@
+# 旧规则覆盖表（第 2 步迁移）
+
+> 用途：证明现行流程的每条规则都在能力包里有落点，没有丢。第 2 步验收标准：本表覆盖率 100%，红线原文保留。
+> 基准：`feat/ai-native-sdlc` @ `8faa9c7`。迁移期间旧文件不改；新流程启用前仍以旧文件为准（[ai-native-checklist.md](ai-native-checklist.md)）。
+
+## 变更记录
+
+| 日期 | 版本 | 说明 |
+|---|---|---|
+| 2026-11-25 | v1.0 | 首版：8 个旧 Skill、`sdlc-workflow.mdc`、5 份 stages、7 份流程文档、2 份通用 Rule 逐节对照 |
+
+## 怎么读
+
+- **类型**：红线（违反即 Stop）、判据（CP 的 Allow/Stop 表）、流程（步骤与顺序）、模板（输出格式）、说明（不约束行为的背景）
+- **方式**：原文（逐字迁入）、合并（多份旧文件合成一处，规则不变）、改写（措辞调整，规则不变）、扩展（规则不变，另加新行或新档位）、被取代（由新结构替代，下表写明替代物）
+- 新位置路径省略前缀 `agents/`；`编排` = `orchestrator`，`需求` = `requirements`，`架构` = `architecture`，`研发` = `development`，`测试` = `test`，`审发` = `review-release`
+
+## 1. 编排类
+
+| 旧文件 | 规则 | 类型 | 新位置 | 方式 |
+|---|---|---|---|---|
+| `sdlc-workflow.mdc` | Task State（换 Chat 可续） | 流程 | 编排 `reference/task-state.md` §3、§5、§7（含人工何时介入） | 合并 |
+| `sdlc-workflow.mdc` | 协作模型、先讨论后对齐、产品模版 | 流程 | 编排 `reference/guidance.md` §1；`reference/checkpoints.md` §4；需求 `reference/cp01.md` §2 | 合并 |
+| `sdlc-workflow.mdc` | 会话开场 | 流程 | 编排 `reference/guidance.md` §2 | 扩展（加路线判定） |
+| `sdlc-workflow.mdc` | 每条回复：进度条、决策包、过 CP 预告 | 模板 | 编排 `reference/guidance.md` §3、§4；`reference/rubrics.md` §1 | 合并 |
+| `sdlc-workflow.mdc` | 编码阶段预告、提交阶段预告 | 模板 | 编排 `reference/guidance.md` §5 | 改写 |
+| `sdlc-workflow.mdc` | Reflection 用户可见（硬性） | 红线 | 编排 `reference/guidance.md` §6；审发 `reference/code-review.md` §11 | 原文 |
+| `sdlc-workflow.mdc` | CP 与回复选项 | 模板 | 编排 `reference/checkpoints.md` §3、`reference/guidance.md` §7 | 扩展（加路线确认、设计确认） |
+| `sdlc-workflow.mdc` | 禁止 | 红线 | 编排 `reference/checkpoints.md` §8、`reference/guidance.md` §8 | 原文 |
+| `sdlc-workflow.mdc` | 质量门禁（schema 链、只读对账、验证顺序、commit 前门禁） | 红线 | 架构 `reference/design-blocks.md` §3.1、§3.2；测试 `reference/verify-order.md` §1～§3；审发 `reference/code-review.md` §1 | 合并 |
+| `human-checkpoints.md` | §1 总则 | 流程 | 编排 `reference/checkpoints.md` §1 | 原文 |
+| `human-checkpoints.md` | §2 暂停点一览 | 判据 | 编排 `reference/checkpoints.md` §2、§3 | 扩展（按档位启用、负责 Agent 列） |
+| `human-checkpoints.md` | §2.1 CP-01 之前的设计草稿 | 红线 | 编排 `reference/checkpoints.md` §4 | 原文 |
+| `human-checkpoints.md` | §3 可自动执行 | 红线 | 编排 `reference/checkpoints.md` §5 | 原文 |
+| `human-checkpoints.md` | §4 标准流程与 CP 位置 | 流程 | 编排 `reference/checkpoints.md` §6 | 改写（标准档） |
+| `human-checkpoints.md` | §5 暂停话术（决策包五块，禁止只有选项） | 红线 | 编排 `reference/rubrics.md` §1；`reference/checkpoints.md` §8 | 合并 |
+| `human-checkpoints.md` | §6 用户指令速查、一条指令串多步 | 流程 | 编排 `reference/checkpoints.md` §7 | 原文 |
+| `human-checkpoints.md` | §7 与 Rule / Skill 的关系 | 说明 | 被 [agents/README.md](../agents/README.md) 开头（能力包是细则唯一载体，Skill 只做薄入口）与维护规则第 4 条（红线留在 Rule）、编排 `reference/rubrics.md` §2 取代；Rule、Skill 与能力包的安装关系在第 7 步同步机制里重写 | 被取代 |
+| `decision-rubrics.md` | §1 为什么需要判据 | 说明 | 编排 `reference/rubrics.md` 开头 | 改写 |
+| `decision-rubrics.md` | §2 决策包结构 | 模板 | 编排 `reference/rubrics.md` §1 | 原文 |
+| `decision-rubrics.md` | §3 CP-01 | 判据 | 需求 `reference/cp01.md` §1 | 原文 |
+| `decision-rubrics.md` | §3 架构审查 | 判据 | 架构 `reference/architecture-review.md` §1、§2、§6 | 合并 |
+| `decision-rubrics.md` | §3 CP-02 | 判据 | 架构 `reference/design-blocks.md` §1 | 扩展（#10 验收覆盖、#11 数据分层） |
+| `decision-rubrics.md` | §3 CP-03、CP-04、CP-07、CP-09、CP-10 | 判据 | 编排 `reference/rubrics.md` §4～§8 | 原文（CP-09 加复用候选行） |
+| `decision-rubrics.md` | §3 CP-05 | 判据 | 测试 `reference/verify-order.md` §5 | 扩展（#10 用例、#11 截图、#12 快速档） |
+| `decision-rubrics.md` | §3 CP-06 两步 | 判据 | 审发 `reference/code-review.md` §5.1、§5.2 | 原文 |
+| `decision-rubrics.md` | §3 CP-08 | 判据 | 审发 `reference/pr-review.md` §6.1 | 原文 |
+| `decision-rubrics.md` | §4 项目扩展 | 流程 | 编排 `reference/rubrics.md` §9 | 改写（示例去标识） |
+| `decision-rubrics.md` | §5 优先级 | 判据 | 编排 `reference/rubrics.md` §10 | 扩展（规则冲突顺序，经验 O7） |
+| `decision-rubrics.md` | §6 与其他文档关系 | 说明 | 编排 `reference/rubrics.md` §2 | 被取代 |
+| `agent-active-guidance.md` | §1 协作模型、§2 会话开场、§3 进度条 | 流程 | 编排 `reference/guidance.md` §1～§3 | 原文（§3 加路线判定） |
+| `agent-active-guidance.md` | §4 各 CP 决策包模板 | 模板 | 需求 `reference/cp01.md` §3；架构 `reference/design-blocks.md` §4；测试 `reference/verify-order.md` §6；审发 `reference/code-review.md` §5.3、§5.4 | 合并（模板跟负责 Agent） |
+| `agent-active-guidance.md` | §5 下一阶段预告、§6 无需介入时段 | 模板 | 编排 `reference/guidance.md` §4、§5 | 原文 |
+| `agent-active-guidance.md` | §6.1 Reflection 用户可见 | 红线 | 编排 `reference/guidance.md` §6 | 原文 |
+| `agent-active-guidance.md` | §7 人工速查、§8 禁止 | 流程 | 编排 `reference/guidance.md` §7、§8 | 原文 |
+| `task-state.md` | §1 目标、§2 存放位置 | 说明 | 编排 `reference/task-state.md` §1 | 改写 |
+| `task-state.md` | §3 Schema v1 | 模板 | 编排 `reference/task-state.md` §2；`templates/task-state.yaml` | 扩展（v2：`specsDir`、`route`） |
+| `task-state.md` | §4.1～§4.5 读、建、更新、人工介入、归档索引 | 红线 | 编排 `reference/task-state.md` §3～§7（§4.4 在 §7「人工何时介入」） | 合并 |
+| `task-state.md` | §5 换 Chat 恢复 | 流程 | 编排 `reference/task-state.md` §8 | 原文 |
+| `task-state.md` | §6 extensions 约定 | 流程 | 编排 `reference/task-state.md` §9 | 改写（示例去标识） |
+| `task-state.md` | §7 与 Supervisor 的关系 | 说明 | 编排 Agent 即读取同一 state 的调度方（编排 `AGENT.md`） | 被取代 |
+| `sdlc-task-state` | 文件位置、硬性规则、更新触发表 | 红线 | 编排 `reference/task-state.md` §1、§3～§7 | 合并 |
+| `sdlc-task-state` | 恢复话术、与阶段 Skill 关系、禁止 | 流程 | 编排 `reference/task-state.md` §8、§10 | 合并 |
+
+## 2. 需求、架构、研发
+
+| 旧文件 | 规则 | 类型 | 新位置 | 方式 |
+|---|---|---|---|---|
+| `sdlc-requirements` | AI 引导、Task State、执行步骤 | 流程 | 需求 `AGENT.md` 工作步骤 | 改写 |
+| `sdlc-requirements` | 先讨论后对齐、产品模版 | 红线 | 需求 `reference/cp01.md` §2；编排 `reference/checkpoints.md` §4 | 原文 |
+| `sdlc-requirements` | CP-01 输出结构（对齐表、产品模版、设计草稿清单、①～⑤） | 模板 | 需求 `reference/cp01.md` §3；`templates/requirements.md` | 原文 |
+| `sdlc-requirements` | 禁止 | 红线 | 需求 `reference/cp01.md` §4 | 原文 |
+| `stages/01-requirements.md` | 目标、执行步骤、输出模板、禁止 | 流程 | 需求 `AGENT.md`、`reference/cp01.md` | 合并 |
+| `sdlc-design` | AI 引导、Task State、前置 | 流程 | 架构 `AGENT.md` 工作步骤 | 改写 |
+| `sdlc-design` | 架构审查（CP-02 之前，条件触发） | 红线 | 架构 `reference/architecture-review.md` | 原文 |
+| `sdlc-design` | CP-02 输出结构与五个条件计划 | 模板 | 架构 `reference/design-blocks.md` §3、§4 | 原文 |
+| `sdlc-design` | 禁止 | 红线 | 架构 `reference/design-blocks.md` §5 | 原文 |
+| `stages/02-design.md` | 执行步骤、输出模板（改动范围、依赖、条件块、验收、commit 拆分）、禁止 | 流程 | 架构 `reference/design-blocks.md` §2～§5 | 合并 |
+| `sdlc-architecture` | 何时调用 / 不调用、例子 | 判据 | 架构 `reference/architecture-review.md` §1、§2 | 原文 |
+| `sdlc-architecture` | 调用方式 | 流程 | 架构 `reference/architecture-review.md` §3 | 扩展（前后 `git status` 核对） |
+| `sdlc-architecture` | 审查标准 A1–A8、提示词模板 | 判据 | 架构 `reference/architecture-review.md` §4、§5 | 原文 |
+| `sdlc-architecture` | 审查之后、任务状态、禁止 | 红线 | 架构 `reference/architecture-review.md` §6、§7 | 原文 |
+| `tech-stack-selection.md` | §1～§4 | 流程 | 架构 `reference/tech-stack.md` | 扩展（项目类型列） |
+| `sdlc-implement` | AI 引导、Task State、前置 | 流程 | 研发 `reference/implement.md` §1、§2 | 原文 |
+| `sdlc-implement` | CP-03 拟新增 npm 依赖（必须停） | 红线 | 研发 `reference/implement.md` §4；判据编排 `reference/rubrics.md` §4 | 原文 |
+| `sdlc-implement` | 禁止 | 红线 | 研发 `reference/implement.md` §6 | 原文 |
+| `stages/03-implement.md` | 执行步骤、禁止、与用户协作 | 流程 | 研发 `reference/implement.md` §2、§3、§5、§6 | 合并 |
+| `general-principles.mdc` | 11 节全部 | 红线 | 研发 `reference/coding-principles.md` §1.1～§1.11 | 原文 |
+| `docs-sync.mdc` | 4 节全部 | 红线 | 研发 `reference/coding-principles.md` §2.1～§2.4 | 原文 |
+
+两份 `.mdc` 在迁移期仍由 Cursor 始终加载；能力包里的副本供子 Agent 按需读取，第 7 步同步机制上线前以 `.mdc` 为准。
+
+## 3. 测试、审查与发布
+
+| 旧文件 | 规则 | 类型 | 新位置 | 方式 |
+|---|---|---|---|---|
+| `sdlc-verify` | Task State、AI 引导 | 流程 | 测试 `AGENT.md` 工作步骤 | 改写 |
+| `sdlc-verify` | 验证顺序（固定） | 红线 | 测试 `reference/verify-order.md` §1 | 扩展（E2E、截图位置） |
+| `sdlc-verify` | P1 预 Review | 红线 | 测试 `reference/verify-order.md` §4 | 原文 |
+| `sdlc-verify` | CP-05 输出结构 | 模板 | 测试 `reference/verify-order.md` §6 | 扩展（用例与截图验收） |
+| `sdlc-verify` | 用户说「提交」后、禁止 | 红线 | 测试 `reference/verify-order.md` §7 | 原文 |
+| `stages/04-verify.md` | 统一执行顺序、schema 链、只读对账 | 红线 | 测试 `reference/verify-order.md` §1～§3 | 原文 |
+| `stages/04-verify.md` | 汇报模板、手动验收、禁止 | 模板 | 测试 `reference/verify-order.md` §6、§7 | 合并 |
+| `stages/04-verify.md` | Harness Profile 参考 | 说明 | 测试 `reference/verify-order.md` §4 | 改写（并为一段） |
+| `sdlc-review` | Task State、硬性规则、执行时机、前置 | 红线 | 审发 `reference/code-review.md` §1；`AGENT.md` 工作步骤 | 合并 |
+| `sdlc-review` | 步骤 0 激活 Rules + Guard | 红线 | 审发 `reference/commit-rules.md` §1 | 原文 |
+| `sdlc-review` | 步骤 1～3 选档、Bugbot、Security | 流程 | 审发 `reference/code-review.md` §2～§4 | 原文 |
+| `sdlc-review` | 步骤 4 审查结论、结论判定规则 | 模板 | 审发 `reference/code-review.md` §5.3 | 扩展（复用候选段） |
+| `sdlc-review` | 步骤 5 commit 确认、禁止 | 红线 | 审发 `reference/code-review.md` §5.4、§1 | 原文 |
+| `code-review.md` | §1 硬性规则 | 红线 | 审发 `reference/code-review.md` §1 | 原文（快速档一步确认另注） |
+| `code-review.md` | §2 档位、§3 敏感路径、§4 Subagent | 流程 | 审发 `reference/code-review.md` §2～§4 | 原文 |
+| `code-review.md` | §5 CP-06 两步 | 红线 | 审发 `reference/code-review.md` §5 | 扩展（§5.5 快速档一步，机器审查不减） |
+| `code-review.md` | §6 与 Harness、§7 多 commit | 流程 | 审发 `reference/code-review.md` §6、§7 | 原文 |
+| `code-review.md` | §8 Middleware 改写红线 | 红线 | 审发 `reference/code-review.md` §8 | 原文 |
+| `code-review.md` | §9 业务数据只读对账 | 红线 | 审发 `reference/code-review.md` §9 | 原文 |
+| `code-review.md` | §10 P1 预 Review（10.1～10.6） | 红线 | 测试 `reference/verify-order.md` §4；审发 `reference/code-review.md` §10 指向 | 合并（P1 由测试负责） |
+| `code-review.md` | §11 Reflection 用户可见 | 红线 | 审发 `reference/code-review.md` §11 | 原文（CP-08 话术移到 `pr-review.md` §7） |
+| `sdlc-pr-review` | 硬性规则（同轮禁止 Merge） | 红线 | 审发 `reference/pr-review.md` §1 | 原文 |
+| `sdlc-pr-review` | 步骤 0～6 | 流程 | 审发 `reference/pr-review.md` §2、§6.2、§7 | 原文 |
+| `sdlc-pr-review` | 与 CP-06 的区别 | 说明 | 审发 `reference/pr-review.md` §8 | 原文 |
+| `pr-review.md` | §1～§5 | 红线 | 审发 `reference/pr-review.md` §1～§5 | 原文（§2.2 加数据项目示例） |
+| `pr-review.md` | §6 CP-08 | 判据 | 审发 `reference/pr-review.md` §6 | 原文 |
+| `commit-rules-audit.md` | §1～§4 | 流程 | 审发 `reference/commit-rules.md` §1～§4 | 原文 |
+| `commit-rules-audit.md` | §5 参考 | 说明 | 审发 `reference/commit-rules.md` §1 参考实现 | 合并 |
+| `stages/05-release.md` | 执行步骤 | 流程 | 审发 `AGENT.md` 工作步骤 | 改写 |
+| `stages/05-release.md` | 分支约定、禁止 | 红线 | 审发 `reference/release-hygiene.md` §1 | 原文 |
+
+## 4. 统计
+
+| 范围 | 旧规则条数 | 有落点 | 被取代（写明替代物） | 未覆盖 |
+|---|---|---|---|---|
+| 编排类 | 42 | 39 | 3 | 0 |
+| 需求、架构、研发 | 21 | 21 | 0 | 0 |
+| 测试、审查与发布 | 30 | 30 | 0 | 0 |
+| **合计** | **93** | **90** | **3** | **0** |
+
+## 5. 新增内容（不在旧规则里，CP-05 需人审）
+
+| 新内容 | 位置 | 来源 |
+|---|---|---|
+| 规则冲突顺序：红线 Rule > 项目 `AGENTS.md` 扩展 > 能力包 > 资产 | 编排 `reference/rubrics.md` §10 | 经验 O7 |
+| 路线确认判据 | 编排 `reference/rubrics.md` §3 | 设计稿 §7 |
+| CP-02 #10 验收覆盖、#11 数据分层 | 架构 `reference/design-blocks.md` §1 | 经验 A1、A3 |
+| 数据分层五层与七项 | 架构 `reference/data-layering.md` | 乙（去标识、通用化） |
+| CP-05 #10～#12 | 测试 `reference/verify-order.md` §5 | 设计稿 §7；经验 T2、T3 |
+| E2E 原则与触发 | 测试 `reference/e2e.md` | 甲（去标识） |
+| 文档期检查清单：默认仍跑 harness；只改文档时 Agent 可推荐用清单代替，人逐次决定 | 测试 `reference/doc-phase-checklist.md` | 乙、丙合并 |
+| 快速档 CP-06 一步确认 | 审发 `reference/code-review.md` §5.5 | 设计稿 §7 |
+| 发布分支卫生 | 审发 `reference/release-hygiene.md` §2～§6 | 甲（经验 RR4） |
+| 数据项目合并前必查项示例 | 审发 `reference/pr-review.md` §2.2 | 乙（经验 RR5） |
