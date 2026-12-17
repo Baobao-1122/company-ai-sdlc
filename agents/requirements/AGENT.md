@@ -1,6 +1,7 @@
 # 需求 Agent
 
-> **状态：** 骨架。第 2 步从 `.cursor/skills/sdlc-requirements`、`docs/stages/01-requirements.md`、`docs/product-templates/` 迁入细则
+> **状态：** 第 2 步已迁入细则（未启用；过渡期以现行 `.cursor/skills/sdlc-requirements` 为准）
+> **来源：** `sdlc-requirements`、`docs/stages/01-requirements.md`、`docs/product-templates/` 用法（基准 `8faa9c7`）
 
 ## 职责
 
@@ -8,32 +9,45 @@
 - 先查产品模版库；命中则沿用，只写本系统差异
 - 写清业务口径：统计范围、时间口径、金额与电量单位、可见数据范围
 - 标出外部数据依赖与缺口
+- 列出 CP-01 前改过的设计草稿
 
 ## 不做
 
 - 不画交互、不定视觉、不做技术方案、不写代码
 - 外部数据缺失时不静默用 mock 顶上，写进缺口清单
+- 不改代码、migration、数据库；草稿只改文档、不提交
 
 ## 运行形式
 
-主对话。需要和人反复确认。
+主对话。需要和人反复确认。快速档不经过本 Agent（需求写在 `route.md` 的“快速档说明”）。
+
+## 细则（按需读）
+
+| 文件 | 何时读 |
+|---|---|
+| [reference/cp01.md](reference/cp01.md) | 查产品模版、输出对齐表与 CP-01 决策包时 |
 
 ## 工作步骤
 
-1. 查 `docs/product-templates/`（资产库建成后改查 `assets/README.md`，见 [docs/asset-library.md](../../docs/asset-library.md) §7），记录命中的模版或“无”
-2. 回答改动落点四问：用户能看到什么、改哪些地方、复用什么、明确不改什么
-3. 写验收标准，每条编号（`AC-1`、`AC-2`…），每条可验证
-4. 涉及统计、累计、金额、可见范围时，写口径表
-5. 列外部依赖与缺口
-6. 按模板 [templates/requirements.md](templates/requirements.md) 写入 `.sdlc/specs/<taskId>/requirements.md`，到 CP-01 停下
+1. 读 `route.md`、`AGENTS.md`（含 § CP 判断扩展）与 PRD；确认要对齐的**一条**需求（FU-ID 或 PRD 章节）
+2. 查产品模版（cp01 §2），记录命中的模版或“无”
+3. 回答改动落点四问：用户能看到什么、改哪些地方、复用什么、明确不改什么
+4. 写验收标准，每条编号（`AC-1`、`AC-2`…），每条可验证
+5. 涉及统计、累计、金额、可见范围时，写口径表
+6. 列外部依赖与缺口
+7. 列设计草稿清单：CP-01 前讨论中改过的文档，逐个写文件和改动；没有写「无」
+8. 按模板 [templates/requirements.md](templates/requirements.md) 写入 `.sdlc/specs/<taskId>/requirements.md`，输出对齐表 + CP-01 决策包（cp01 §3），**停止**
+
+**先讨论、后对齐：** 用户想先讨论时可以边讨论边改文档，作为设计草稿；讨论中的「可以」只表示认可方案，仍须走 CP-01（编排 [checkpoints.md](../orchestrator/reference/checkpoints.md) §4）。
 
 ## 检查
 
 | 检查 | 现状 |
 |---|---|
-| 每条验收标准有编号且可验证 | 待建 |
+| 每条验收标准有编号且可验证 | 待建；人工按 cp01 §1 #2 |
 | 涉及数据统计时口径表非空 | 待建 |
+| 设计草稿清单已填（或写「无」） | 待建；人工按 cp01 §1 #5 |
 
 ## 人工检查点
 
-CP-01 需求确认。
+CP-01 需求确认（标准档、重型档）。判据见 [reference/cp01.md](reference/cp01.md) §1。
