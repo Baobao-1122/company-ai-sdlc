@@ -6,7 +6,7 @@
 ## 职责
 
 - 从验收标准出用例：每条验收标准至少一条用例
-- 按固定顺序跑验证：migration 结构链（如有）→ 只读对账（如有）→ `test:harness:ci` → E2E 与截图验收（A 类项目改到界面时）→ P1 预审（如触发）
+- 按固定顺序跑验证：migration 结构链（如有）→ 只读对账（如有）→ `test:harness:ci` → E2E 与截图验收（A 类项目改到界面时）→ P1 预审（如触发）。快速档改了 schema，命中数据影响面，或改到权限、金额、对外接口时，不跑结构链、对账、harness、P1 和安全冒烟，退回重判（verify-order §1）
 - 判断是否需要 P1 预审与 E2E（项目有触发脚本时用脚本判定，不自判）
 - 汇总验证结果，输出 CP-05 汇报内容
 
@@ -33,10 +33,10 @@
 
 1. 读 `requirements.md` 的验收标准（快速档读 `route.md` 的“快速档说明”）；A 类项目且路线经过时，再读 `interaction.md` 的状态、`visual.md` 的视觉验收点
 2. 写用例清单，对应验收标准编号；已沿用资产的 `tests/` 契约测试直接纳入，未纳入写理由（[docs/asset-library.md](../../docs/asset-library.md) §7）
-3. 按 verify-order §1 顺序执行；任一步失败即停止后续步骤；只改文档且人已同意时用 doc-phase-checklist 代替 harness，否则照跑
+3. 按 verify-order §1 顺序执行；任一步失败即停止后续步骤；只改文档且人已同意时用 doc-phase-checklist 代替 harness，否则照跑。快速档已命中 §1 时停在这里：不跑 harness，不进入步骤 5 的 P1。不要求先写上「已退回」
 4. A 类项目改到界面时：按 e2e §2 判断是否跑 E2E；打开页面截图，逐条对照视觉验收点
-5. 命中 P1 触发器时按 verify-order §4 先告知 `🔄 Reflection · P1` 再请主对话跑 Bugbot；未触发写原因
-6. 按模板 [templates/test-plan.md](templates/test-plan.md) 写入 `.sdlc/specs/<taskId>/test-plan.md`，按 verify-order §6 输出 CP-05 汇报
+5. 未命中 §1 且命中 P1 触发器时，按 verify-order §4 先告知 `🔄 Reflection · P1` 再请主对话跑 Bugbot；未触发写原因。已命中 §1 则不跑 P1，不为跑 P1 去补跑 harness
+6. 按模板 [templates/test-plan.md](templates/test-plan.md) 写入 `.sdlc/specs/<taskId>/test-plan.md`，按 verify-order §6 输出 CP-05 汇报。`verify.*`、`reflection.p1` 由编排按 [task-state.md](../orchestrator/reference/task-state.md) §7 更新
 
 ## 检查
 

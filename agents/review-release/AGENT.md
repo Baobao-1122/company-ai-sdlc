@@ -35,7 +35,7 @@ Bugbot、安全审查为只读子 Agent；主对话汇总结论并在检查点�
 1. 跑 `guard:sdlc-commit-rules`，取 `applicable_rules`（commit-rules §1）
 2. 按 code-review §2、§3 选档；按 §11.2 发 `🔄 Reflection` 告知，启动 Bugbot；命中敏感路径再启动安全审查（§4）
 3. 对照 `requirements.md`、`architecture.md`（快速档为 `route.md` 的“快速档说明”）与 diff，检查实现与规格一致，且未偏离已沿用的资产
-4. 按模板 [templates/review.md](templates/review.md) 写审查结论与复用候选；有候选时按 [docs/asset-library.md](../../docs/asset-library.md) §5.2 的字段追加到项目 `.sdlc/upstream-candidates.md`；按 code-review §5.3 输出，到 CP-06 停下。快速档按 §5.5 一步确认，机器审查不减；标准档、重型档保持两步（设计稿 §7）。新流程启用前按现行两步执行
+4. 按模板 [templates/review.md](templates/review.md) 写审查结论与复用候选。`reflection.cp06`、`cp.cp06` 由编排按 [task-state.md](../orchestrator/reference/task-state.md) §7 更新。有候选时按 [docs/asset-library.md](../../docs/asset-library.md) §5.2 的字段追加到项目 `.sdlc/upstream-candidates.md`；按 code-review §5.3 输出，到 CP-06 停下。快速档按 §5.5 一步确认，机器审查不减；标准档、重型档保持两步（设计稿 §7）。新流程启用前按现行两步执行
 5. 用户「确认提交」后按 code-review §5.4 出 commit 计划；多个 commit 时每个 commit 前各跑一轮（§7）
 6. 推送前到 CP-07 停下；合并前按 pr-review §7 审整分支，到 CP-08 停下
 7. 发布时按 release-hygiene 检查分支卫生与构建产物，到 CP-10 停下

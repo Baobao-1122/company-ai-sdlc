@@ -22,9 +22,11 @@ test:harness:ci 通过（或你接受 ⏭ 原因）
   → git commit（用户未要求时不 push）
 ```
 
+快速档已命中测试 [verify-order.md](../../test/reference/verify-order.md) §1（改了 schema，命中数据影响面，或改到权限、金额、对外接口）时，不走上面的顺序：不要求 `test:harness:ci` 通过，不跑 P1，不进入提交。交编排重判。不要求 route 或交接已经写上「已退回」。上面的顺序只适用于未命中 §1 的快速档，以及标准档、重型档。
+
 **禁止：** 跳过 `guard:sdlc-commit-rules`（业务项目已接入时）或 Review 直接 commit；Review 与实现同一轮自审代替 Bugbot；**静默跑 Bugbot 而不标注 `🔄 Reflection`**（见 §11）。
 
-**前置：** 已跑或你接受跳过 `test:harness:ci`；P1 已通过或未触发（P1 **不替代** CP-06）；工作区有待提交 diff，为空 → L0 跳过，直接进入 commit 计划。
+**前置：** 未命中 §1 时，已跑或你接受跳过 `test:harness:ci`，且 P1 已通过或未触发（P1 **不替代** CP-06）。快速档已命中 verify-order §1 时，harness 与 P1 都未跑，这是正确停止，不在这里补跑，也不进入提交。工作区有待提交 diff，为空 → L0 跳过，直接进入 commit 计划。
 
 ## 2. 审查档位（L0 / L1 / L2）
 
@@ -73,7 +75,7 @@ Custom Instructions: <见下>
 
 **Next.js 项目必加（命中 §3 middleware/proxy/auth Cookie 路径时）：** 禁止为改 Header/Cookie 而 `response.text()` 后再 `new Response(string)` 且未拷贝 `Content-Type`（默认 `text/plain` → 整页源码）；只改 Cookie 须透传 `response.body`；禁止 middleware 与 `/api/auth` 双写同一会话 Cookie。详见 §8 与 Rule `nextjs-middleware-response.mdc`。
 
-**命中业务数据影响面时必加：** 须有只读对账结论与问题清单；禁止以校验名义写库/删库（§9）。
+**命中业务数据影响面时必加：** 标准档、重型档须有只读对账结论与问题清单。快速档已命中 verify-order §1 时不要求对账结论，不在快速档补做。禁止以校验名义写库/删库（§9）。
 
 ## 5. CP-06（每次 commit）
 
@@ -86,7 +88,7 @@ Custom Instructions: <见下>
 | 3 | 代码质量 | 优/良 | 需改进且影响可维护性/安全 |
 | 4 | 风险等级 | 低/中且可说明 | 高 |
 | 5 | Next.js middleware/proxy 改写 Response（若 diff 命中） | 透传 `response.body` 且保留 `Content-Type`；无 auth Cookie 双写 | 读 body 重建为 string 且未拷贝 Content-Type；或 middleware 与 `/api/auth` 双写 |
-| 6 | 业务数据对账证据（若本次命中数据影响面） | CP-05 有只读核对结论与问题清单；diff 无「对账脚本写库」 | 无证据；或以校验名义含写库/删库逻辑 |
+| 6 | 业务数据对账证据（若本次命中数据影响面） | 标准档、重型档：CP-05 有只读核对结论与问题清单；diff 无「对账脚本写库」。快速档已命中 verify-order §1：不要求对账结论，不补做 | 未命中 §1 却无证据；或以校验名义含写库/删库逻辑 |
 | 7 | CI 工作流（若 diff 命中 `.github/**`、`scripts/check-ci-workflow-security.mjs` 或 `harness.config.ts`） | `guard:ci-workflow-security` 通过；Security Review 已跑；无密钥、无真实环境连接、无部署步骤；检查脚本与 harness 里的检查步骤没有被删除或放宽 | 检查脚本不通过；未跑 Security；出现 secrets、vars、environment、`pull_request_target`、写权限、未锁哈希的 action 或真实环境凭据；检查规则或 harness 检查步骤被删除、放宽 |
 
 ### 5.2 判据 · 步骤 2 Commit 确认
@@ -165,6 +167,8 @@ Custom Instructions: <见下>
 | 失败 | 先修再 claim 完成 | 先修 → 重跑 harness → 可再 P1 | 你决定修/忽略/暂停 |
 | 用户可见 | `📍 阶段 4/5 · 验证门禁` | **`🔄 Reflection · P1`** | **`🔄 Reflection · CP-06`** |
 
+已命中 verify-order §1 的快速档不使用本表的 harness 与 P1：这两项未跑是正确停止，不先修、不补跑。不要求先写上「已退回」。
+
 ## 7. 多 commit 拆分
 
 一 commit 一功能时：**每个 commit 前各跑一轮 Review**（仅针对当前 staged/uncommitted 范围）。
@@ -187,18 +191,18 @@ Custom Instructions: <见下>
 
 **事故形态：** 查询语义 / 归属 / 聚合变更后，Harness 与 migration 均通过，但业务笔数/金额与外部真相不一致；或以「对账/校验」名义在库内修数、删数，扩大事故面。
 
-| # | Review 必查项（本次任务命中数据影响面时） | 判定 |
+| # | Review 必查项（标准档、重型档命中数据影响面时；快速档已命中 §1 见下行） | 判定 |
 |---|--------|------|
-| 1 | CP-05 是否有只读抽样对账的**结论与问题清单**（含数字） | 无 → **High** / 阻塞提交 |
+| 1 | CP-05 是否有只读抽样对账的**结论与问题清单**（含数字） | 无 → **High** / 阻塞提交。快速档已命中 verify-order §1：本行不适用，不补做对账 |
 | 2 | 对账/reconcile 相关 diff 是否含写库（INSERT/UPDATE/DELETE）或默认 `--apply` | 有 → **Blocker**；校验脚本必须只读 |
-| 3 | 是否把「结构检查通过」当成「业务结果正确」 | 混淆 → 要求补业务对账证据 |
+| 3 | 是否把「结构检查通过」当成「业务结果正确」 | 标准档、重型档混淆 → 要求补业务对账证据。快速档已命中 §1 时不补对账 |
 | 4 | 发现问题后是否声称已在校验步骤中修数 | 有 → **Stop**；修数须另任务另授权 |
 
 **原则：** 校验 = 核对；产出 = 结论 + 问题；**禁止**改删业务数据。
 
 ## 10. P1 预 Review
 
-时机、触发器、执行与 CP-05 汇报由测试 Agent 负责：[agents/test/reference/verify-order.md](../../test/reference/verify-order.md) §4。P1 与 CP-06 用同一套 subagent 与 Custom Instructions（§4）；**不需要**手动切换 Cursor 模型。
+时机、触发器、执行与 CP-05 汇报由测试 Agent 负责：[agents/test/reference/verify-order.md](../../test/reference/verify-order.md) §4。P1 与 CP-06 用同一套 subagent 与 Custom Instructions（§4）；**不需要**手动切换 Cursor 模型。快速档已命中 verify-order §1 时，不跑 P1，也不为了跑 P1 去补跑 harness 或只读对账。
 
 | Reflection 步骤 | P1 + SDLC |
 |-----------------|-----------|

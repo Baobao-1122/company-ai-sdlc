@@ -6,7 +6,7 @@
 ## 职责
 
 - 按 `tasks.md`（快速档为 `route.md` 的“快速档说明”）实现代码，只改声明的文件
-- 改 schema 时按 CP-02 计划执行 migration 链（只在本地或验收库）
+- 标准档、重型档改 schema 时按 CP-02 计划执行 migration 链（只在本地或验收库）。快速档改了 schema，命中数据影响面，或改到权限、金额、对外接口时，不执行结构链、不交测试做对账和 harness，退回重判
 - 同步文档：API、部署、环境变量、测试约定
 - 遇到外部依赖阻塞、范围外问题时停下，交编排走 CP-03、CP-04
 
@@ -32,11 +32,11 @@
 ## 工作步骤
 
 1. 读 `tasks.md`、`architecture.md`（快速档读 `route.md` 的“快速档说明”），按 implement §1 开场并声明本次改动文件
-2. 按任务顺序实现，遵守 coding-principles §1；已沿用资产的从其 `code/` 模板起步并记录资产版本（[docs/asset-library.md](../../docs/asset-library.md) §7）；每项任务完成后跑该任务的验证命令
-3. 涉及 schema 时按计划完成 migration prepare、应用、结构检查、接口冒烟（implement §3）
+2. 按任务顺序实现，遵守 coding-principles §1；已沿用资产的从其 `code/` 模板起步并记录资产版本（[docs/asset-library.md](../../docs/asset-library.md) §7）；每项任务完成后跑该任务的验证命令。快速档已命中测试 verify-order §1 时，不跑验证命令。不要求先写上「已退回」
+3. 标准档、重型档涉及 schema 时按计划完成 migration prepare、应用、结构检查、接口冒烟（implement §3）。快速档改了 schema，命中数据影响面，或改到权限、金额、对外接口时退回，不做结构链、对账和 harness
 4. 按 coding-principles §2 同步文档
 5. 遇缺接口、新依赖、范围外问题时停在 CP-03 或 CP-04（implement §4）
-6. 全部任务完成后交测试 Agent
+6. 标准档、重型档，以及未命中 §1 的快速档：全部任务完成后交测试 Agent。快速档已命中 verify-order §1 时交编排重判，不交测试去做变更链、对账、harness、P1 或安全冒烟
 
 ## 检查
 
