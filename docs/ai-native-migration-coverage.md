@@ -17,6 +17,7 @@
 | 2026-12-17 | v1.7 | 恢复规则、审查顺序、CP-05 模板与覆盖表承认快速档已退回，不要求补跑 P1 或安全冒烟 |
 | 2026-12-17 | v1.8 | 退回按命中条件判断，不依赖「已退回」是否已经落盘；CP-05 模板补上 P1 与安全冒烟的不适用 |
 | 2026-12-17 | v1.9 | 放行门槛改为命中 §1 本身；测试步骤、审查顺序和恢复规则不再要求先写上「已退回」 |
+| 2026-12-17 | v1.10 | 恢复时先重判、不补跑；「已退回」只作记录。架构审查开头的快速档例外标为扩展 |
 
 ## 怎么读
 
@@ -81,7 +82,7 @@
 | `sdlc-requirements` | 禁止 | 红线 | 需求 `reference/cp01.md` §4 | 原文 |
 | `stages/01-requirements.md` | 目标、执行步骤、输出模板、禁止 | 流程 | 需求 `AGENT.md`、`reference/cp01.md` | 合并 |
 | `sdlc-design` | AI 引导、Task State、前置 | 流程 | 架构 `AGENT.md` 工作步骤 | 改写 |
-| `sdlc-design` | 架构审查（CP-02 之前，条件触发） | 红线 | 架构 `reference/architecture-review.md` | 原文 |
+| `sdlc-design` | 架构审查（CP-02 之前，条件触发） | 红线 | 架构 `reference/architecture-review.md` | 扩展（开头：快速档不经过架构 Agent） |
 | `sdlc-design` | CP-02 输出结构与五个条件计划 | 模板 | 架构 `reference/design-blocks.md` §3、§4 | 原文 |
 | `sdlc-design` | 禁止 | 红线 | 架构 `reference/design-blocks.md` §5 | 原文 |
 | `stages/02-design.md` | 执行步骤、输出模板（改动范围、依赖、条件块、验收、commit 拆分）、禁止 | 流程 | 架构 `reference/design-blocks.md` §2～§5 | 合并 |
