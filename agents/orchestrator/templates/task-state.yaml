@@ -1,0 +1,84 @@
+# AI-SDLC 任务状态实例模板（复制到业务项目 .sdlc/task-state.yaml 后填写）
+# 规范：agents/orchestrator/reference/task-state.md
+
+schemaVersion: 2
+
+# 任务标识（slug，建议与 feat 分支主题一致）
+taskId: ""
+
+# 当前 Git 分支（创建/恢复时从 git branch --show-current 填入）
+branch: ""
+
+# requirements | design | implement | verify | submit | done | paused
+stage: requirements
+
+# 本任务交接文件目录
+specsDir: ".sdlc/specs/<taskId>/"
+
+# 路线（编排判定后写入，详见 specsDir/route.md）
+route:
+  projectType: "" # A | B
+  tier: "" # fast | standard | heavy
+  confirmed: false # false | true | cp05（快速档并入 CP-05）
+
+# 需求范围（一句话 + 可选条目；详细版在 requirements.md 或快速档说明）
+scope: ""
+acceptance: []
+#  - "AC-1 …"
+
+# 上一个任务（第一个任务为 null）
+previousTask: null
+#  path: ".sdlc/history/{taskId}-{YYYYMMDD}.yaml"
+#  handoff: "交给本任务的尾巴；没有写「无」"
+
+# 本任务要读的背景文档（按需读）
+context: []
+#  - path: "docs/xxx.md"
+#    why: "读它要知道什么"
+
+# CP-01 确认的设计草稿（没有为 []）
+drafts: []
+#  - path: "docs/xxx.md"
+#    summary: "改了什么"
+
+# 人工卡点（pending | passed | skipped）；skipped 须在 notes 写明理由
+cp:
+  cp01: pending
+  cp02: pending
+  cp05: pending
+  cp06: pending
+
+# 验证门禁（测试 Agent 在验证阶段更新）
+verify:
+  schemaChanged: false
+  dataImpact: false
+  reconcileDone: null # null | skipped | passed | failed
+  harnessCommand: "" # 如 pnpm test:harness:ci
+  harnessPass: null # null | true | false
+  p1Audit: null # guard:sdlc-p1-trigger-audit 输出摘要或 P1_REQUIRED 结论
+  p1Review: pending # pending | skipped | passed | failed
+
+# Reflection 结论摘要（非完整 Bugbot 日志）
+reflection:
+  p1:
+    triggered: null # null | true | false
+    conclusion: null # ok | warn | block | skipped
+  cp06:
+    triggered: null
+    conclusion: null
+
+# 阻塞项（非空时推荐 Stop，不得默认提交）
+blockers: []
+
+# 断点和下一步，不超过 5 行
+notes: ""
+
+# 项目扩展（勿改核心字段名）。架构审查未触发可省略：
+# architectureReview:
+#   required: true
+#   reason: ""
+#   status: pending_confirm # not_required | pending_confirm | changes_requested | revising | reviewed | waived
+extensions: {}
+
+updatedAt: ""
+updatedBy: agent # agent | human

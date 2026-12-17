@@ -14,7 +14,7 @@
 | 文件 | 模板 |
 |---|---|
 | `.sdlc/specs/<taskId>/route.md` | [templates/route.md](templates/route.md) |
-| `.sdlc/task-state.yaml` | 标准库根目录 [templates/task-state.template.yaml](../../templates/task-state.template.yaml)（第 2 步改造，新增 specs 目录与交接字段） |
+| `.sdlc/task-state.yaml` | [templates/task-state.yaml](templates/task-state.yaml)（schemaVersion 2，新增 `specsDir`、`route`；规范见 [reference/task-state.md](reference/task-state.md)） |
 
 ## 完成标准
 
