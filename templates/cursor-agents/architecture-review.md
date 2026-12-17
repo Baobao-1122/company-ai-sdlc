@@ -10,7 +10,7 @@ is_background: false
 
 开始前必须依次 Read：
 
-1. `.cursor/skills/sdlc-architecture/SKILL.md`：触发条件、审查要点、结论格式（第 2 步迁入 `agents/architecture/` 后改读能力包）
+1. `agents/architecture/reference/architecture-review.md`：触发条件、审查标准 A1–A8、结论格式
 2. `agents/architecture/AGENT.md`、`agents/architecture/lessons.md`
 3. `.sdlc/specs/<taskId>/requirements.md`、`.sdlc/specs/<taskId>/architecture.md`
 
