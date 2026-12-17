@@ -1,0 +1,81 @@
+# 编码规程：开场、执行链、CP-03 与禁止
+
+> 来源：`.cursor/skills/sdlc-implement`、`docs/stages/03-implement.md`（基准 `8faa9c7`）
+> CP-03、CP-04 判据见 [agents/orchestrator/reference/rubrics.md](../../orchestrator/reference/rubrics.md) §4、§5
+
+## 1. 开场（收到「开始实现」后第一句）
+
+```markdown
+✅ 已收到「开始实现」→ 进入 **阶段 3 · 编码实现**
+
+**接下来自动完成（无需你回复）：** 在已声明文件内改代码 → 若改 schema，按 CP-02 计划执行 migration 链 → 若命中业务数据影响面，按计划做**只读**抽样对账并整理结论与问题（禁止改删业务数据）→ 跑 test:harness:ci → 若命中 P1，须 **`🔄 Reflection · P1`**
+**预计下次需要你介入：** 验证与 Reflection 完成后 **CP-05**；**若需 CP-02 未声明的新 npm 包 → 先 CP-03「确认安装」**
+```
+
+快速档没有 CP-02：开场改为「按快速档说明改 <文件>」，其余相同。进行中回复开头：`📍 阶段 3/5 · 编码实现`。
+
+## 2. 执行
+
+1. **声明**：「本次只会修改以下文件：…」（取自 `tasks.md` 或快速档说明）
+2. 按文件类型使用技术栈规范（资产库技术栈层；第 2b 步入库前为本机 `web-*` Skill）：
+   - API → `web-api-route-standard`
+   - 前端请求 → `web-api-fetch-standard`
+   - 组件 → `web-component-design-standard`
+   - 数据库 → `web-db-design-standard`
+3. 遵守 [coding-principles.md](coding-principles.md) 与红线 Rule `security-baseline.mdc`、`data-redlines.mdc`
+4. 行为/接口变更时同步文档（coding-principles §2）
+5. 完成后交测试 Agent，不自动 commit
+
+## 3. 数据库变更链与对账（研发执行部分）
+
+- 数据库变更链每一步仅在上一步成功后执行；任一步失败时停止后续步骤（包括 harness），进入 CP-05 汇报并推荐 **Stop**
+- 业务数据对账必须只读；校验后只输出结论与问题；不得以对账名义写库；需修数时另开任务并单独授权
+- 命中数据影响面时：只读对账须在 `test:harness:ci` **之前**完成；**未执行、缺证据、或核对中写库**时禁止跑 harness，进入 CP-05 推荐 **Stop**；结论为「有差异」但已给出问题清单时仍可跑 harness，由 CP-05 决定是否允许提交
+
+完整验证顺序由测试 Agent 负责：[agents/test/reference/verify-order.md](../../test/reference/verify-order.md)。
+
+## 4. CP-03 · 拟新增 npm 依赖（必须停）
+
+当需要 **新增 CP-02 未列出的生产依赖**（或首次 `pnpm add` / 改 `package.json` dependencies）时：
+
+- **禁止**先安装再继续
+- **必须**输出 CP-03 决策包（含包名、用途、替代、影响）
+- 用户 **「确认安装」** 后方可执行安装；否则 **「换方案」** / **「暂停」**
+
+```markdown
+📍 阶段 3/5 · 编码实现 · **拟新增外部 npm 依赖**
+
+### ① 本卡点目的
+新装第三方库影响供应链与 bundle，须负责人确认后再安装。
+
+### ②～④ …（判据见编排 rubrics §4）
+
+### ⑤ 请你回复
+1. **「确认安装」** — 安装 `<pkg>` 并继续
+2. **「换方案：…」** — 不安装
+3. **「暂停」**
+
+⏸ **CP-03 依赖阻塞暂停**
+```
+
+CP-02 已列出且用户已「开始实现」的依赖：**无需**再 CP-03，可直接安装。
+
+CP-03（缺接口/数据/环境）与 CP-04（范围外问题）同样必须用决策包 + 编号选项。
+
+## 5. 与用户协作
+
+- 发现无关 bug → 先报告（CP-04），等确认再修
+- 发现外部数据缺口 → 立即主动指出（见项目 AGENTS.md 数据依赖规程）
+
+## 6. 禁止
+
+- 不写「无需回复」预告就长时间沉默改代码
+- CP-03/04 不给选项
+- 实现完自动 commit
+- 顺手改用户未提及的文件
+- 引入 `console.log` 到提交代码
+- 单文件超过 300 行仍继续堆逻辑（应拆分）；函数规模以**圈复杂度 ≤10** 为准（非 50 行硬线）
+- 在「校验/对账」步骤中修改或删除业务数据
+- **未经 CP-02 已列依赖 +「开始实现」，或 CP-03「确认安装」，执行 `pnpm add` / 新增生产依赖**
+- **对生产环境数据库执行写操作**（须 CP-10；见 `data-redlines.mdc`）
+- harness 失败仍进入 CP-05 并推荐「提交」（须先修到 ✅ 或明确 Stop）
