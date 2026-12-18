@@ -34,23 +34,23 @@ v2 在 v1 基础上新增 `specsDir`、`route`；v1 实例缺这两个字段时�
 | `blockers` | string[] | 非空 → Agent 默认推荐 Stop |
 | `extensions` | object | **项目特有**扩展（见各项目 `AGENTS.md`） |
 
-大块终端日志 **不**写入 State；写路径或一行摘要到 `notes` / 对应字段。`notes` 只写断点和下一步，不超过 5 行；设计决定写进设计文档，再在 `context` 里指向它。
+大块终端日志 **不**写入 State；写路径或一行摘要到 `notes` / 对应字段。`notes` 只写断点和下一步，不超过 5 行；设计决定写进设计文档，再在 `context` 里指向它。人的决定与约束记入 `.sdlc/decisions.md`，经验与 bug 记入 `.sdlc/lessons.md`，不写进 `notes`（[memory.md](memory.md) §2）。
 
 ## 3. 读取
 
 | 时机 | 动作 |
 |------|------|
-| **新 Chat / 用户说「续任务」「继续 SDLC」** | **第一件事**：Read `.sdlc/task-state.yaml`、`.sdlc/history/index.md`（若有）、`git branch --show-current`，对照 `branch` 字段；汇报 `stage` + 下一步（§8） |
-| **任何开发类任务开场** | 开工检查的一部分：存在则 Read 并汇报，不存在则准备创建 |
+| **新 Chat / 用户说「续任务」「继续 SDLC」** | **第一件事**：Read `.sdlc/task-state.yaml`、`.sdlc/history/index.md`（若有）、`.sdlc/decisions.md`、`.sdlc/ops-log.md`；有 `specsDir` 时再读其中影响判断的交接文件，没有 `specsDir` 但 `route.md` 已存在时仍读这一份。再读 `git branch --show-current`，对照 `branch` 字段；汇报 `stage` + 下一步（§8）。约束从 `decisions.md` 恢复；`route.md` 已存在时，口头补充和 CP-10 指向从这份文件恢复（[memory.md](memory.md) §3.3） |
+| **任何开发类任务开场** | 开工检查的一部分：存在则 Read 并汇报，不存在则准备创建；并按 [memory.md](memory.md) §5.5 按路径召回经验 |
 | **派 Bugbot / Security** | 将 `scope`、`verify.dataImpact` 等写入 Custom Instructions（可选） |
 
 **分层读取（全面但按需）：**
 
 | 层 | 读什么 | 何时读 |
 |----|--------|--------|
-| 1 当前任务 | `.sdlc/task-state.yaml` | 每次新 Chat 必读 |
+| 1 当前任务 | `.sdlc/task-state.yaml`、`.sdlc/decisions.md`、`.sdlc/ops-log.md`；有 `specsDir` 时再读其中影响判断的交接文件；没有 `specsDir` 但 `route.md` 已存在时仍读这一份 | 每次新 Chat 必读；已生效约束以状态为「有效」的条目为准，「待确认」单独列出、尚未生效 |
 | 2 任务索引 | `.sdlc/history/index.md` | 每次新 Chat 必读；只看行，不展开归档文件 |
-| 3 按需深读 | `previousTask.path` 归档全文；`context` 里的文档；`specsDir` 下的交接文件；`AGENTS.md` 列的项目背景文档 | `previousTask` 不为 `null`，且 `handoff` 不是「无」或 `stage: requirements` 时，读归档全文。要动 `context` 里某份文档涉及的部分时读那一份。用户问到更早的任务时，按索引找到对应归档再读 |
+| 3 按需深读 | `previousTask.path` 归档全文；`context` 里的文档；`AGENTS.md` 列的项目背景文档 | `previousTask` 不为 `null`，且 `handoff` 不是「无」或 `stage: requirements` 时，读归档全文。要动 `context` 里某份文档涉及的部分时读那一份。用户问到更早的任务时，按索引找到对应归档再读 |
 
 不要一开场就把 history 全读一遍。项目长期背景（边界、产品、架构）以 `AGENTS.md` 和项目文档为准，不搬进 state。
 
@@ -58,8 +58,9 @@ v2 在 v1 基础上新增 `specsDir`、`route`；v1 实例缺这两个字段时�
 
 | 时机 | 动作 |
 |------|------|
-| 路线写出后（快速档）或 CP-01 输出对齐表后（标准、重型） | 从模板创建，填入 `taskId`、`branch`、`specsDir`、`route`、`scope`、`acceptance`、`stage`、`previousTask`、`context`；`drafts` 保持 `[]`，CP-01 确认后再写 |
-| 用户明确「小改动」 | 按快速档创建，`cp.cp01: skipped`，`notes` 写明理由 |
+| 口头补充须提前创建 `route.md` 时 | 若已有 task-state：同一任务则续用，只补写 `route.md`，不从模板重建。不同任务则先按 §5 归档。未收尾任务须先经人确认收尾或挂起。尚无 state 或归档之后，才从模板创建，填入 `taskId`、`branch`、`specsDir`、`stage`、`previousTask`、`context`；`route`、`scope`、`acceptance` 可先空；`drafts` 保持 `[]` |
+| 路线写出后（所有档位） | 尚未创建则先按 §5 归档旧任务，再从模板创建并填入 `taskId`、`branch`、`specsDir`、`route`、`stage`、`previousTask`、`context`。已提前创建则续用并写入 `route`。快速档同时从“快速档说明”写入 `scope`、`acceptance`，并设 `cp.cp01: skipped`、`cp.cp02: skipped`、`stage: implement`。标准档、重型档此时 `scope`、`acceptance` 可先空，CP-01 输出对齐表后再写；`drafts` 在 CP-01 确认后再写 |
+| 用户明确「小改动」 | 按快速档处理：同一任务则续用；不同任务则先按 §5 归档。再按上一行创建或续用，写入 `taskId`、`specsDir`、`route`，并在 `notes` 写明理由 |
 
 ## 5. 归档（不覆盖、不删除）
 
@@ -93,9 +94,10 @@ v2 在 v1 基础上新增 `specsDir`、`route`；v1 实例缺这两个字段时�
 | 事件 | 字段 |
 |------|------|
 | 创建任务 | 全文件初始化 |
+| 路线写出 | `route.projectType`、`route.tier`；快速档同时 `scope`、`acceptance`，`cp.cp01: skipped`、`cp.cp02: skipped`、`stage: implement` |
 | 路线确认通过 | `route.confirmed: true` |
 | CP-01「确认」 | `cp.cp01: passed`，`stage: design`，`drafts` 按确认的清单写入 |
-| CP-01 跳过（快速档、小改动） | `cp.cp01: skipped`，`notes` 理由 |
+| CP-01 跳过（快速档、小改动） | `cp.cp01: skipped`、`cp.cp02: skipped`、`stage: implement`，`notes` 理由 |
 | 架构审查「通过」 | `extensions.architectureReview.status: pending_confirm` |
 | 用户「确认通过」 | `extensions.architectureReview.status: reviewed`，然后才可输出 CP-02 |
 | 架构审查「要改」 | `extensions.architectureReview.status: changes_requested` |
@@ -149,16 +151,18 @@ Task State 是 Agent 维护的任务档案。人工介入点仍是 CP，不新�
 
 | state 条件 | 建议下一步 |
 |------------|-----------|
-| `route` 缺失 | 先判档（v1 实例） |
-| `stage: requirements` 且 `cp.cp01: pending` | 继续 CP-01 或等人确认 |
+| `route` 缺失，或 `route.tier` 为空 | 先判档（v1 实例，或口头补充提前创建、路线尚未写出） |
+| 标准档、重型档 `route.tier` 已写出且 `route.confirmed` 不为 true | 停在路线确认，等人确认。不得进入 CP-01 |
+| `stage: requirements` 且 `cp.cp01: pending`，且标准档、重型档的 `route.confirmed` 为 true | 继续 CP-01 或等人确认 |
 | `extensions.architectureReview.status: pending_confirm` 且 `cp.cp02: pending` | 停在架构审查，等用户「确认通过」。不得输出 CP-02 |
 | `extensions.architectureReview.status: changes_requested` 且 `cp.cp02: pending` | 停在架构审查，等用户「按审查改方案」或「维持方案」。不得输出 CP-02 |
 | `extensions.architectureReview.status: revising` 且 `cp.cp02: pending` | 用户已选「按审查改方案」。继续改方案并再审，不得再次询问该选择，不得输出 CP-02 |
 | `extensions.architectureReview.status: waived` 或 `reviewed` 或 `not_required`，且 `cp.cp02: pending` | 输出 CP-02 |
 | `extensions.architectureReview` 尚未写入，且 `cp.cp01` 为 `passed` 或 `skipped`、`cp.cp02: pending`（标准、重型） | 先做架构审查触发判断并写下 status。不得输出 CP-02 |
 | 快速档已命中测试 [verify-order.md](../../test/reference/verify-order.md) §1：改了 schema，命中数据影响面，或改到权限、金额、对外接口。route 或交接还没写「已退回」时同样适用 | 交编排重判，不继续在快速档编码。不补跑变更链、harness、对账、P1、安全冒烟。若还没记下「已退回」，随重判一并记下；这是记录，不是停下或跳过补跑的前提 |
-| `cp.cp02: passed` 且 `stage: implement`，且未命中上面的 §1 | 阶段 3 编码 |
-| `stage: verify` 且 `harnessPass: null`，且未命中上面的 §1 | 跑 harness / 对账 |
+| `route.tier: fast` 且 `cp.cp01: skipped` 且 `stage: implement`，且未命中上面的 §1 | 阶段 3 编码 |
+| `cp.cp02: passed` 且 `stage: implement` | 阶段 3 编码（标准档、重型档） |
+| `stage: verify` 且 `harnessPass: null` | 跑 harness / 对账。快速档须未命中上面的 §1；标准档、重型档按完整验证顺序执行 |
 | `harnessPass: true` 且 `cp.cp05: pending` | CP-05 汇报 |
 | 用户已说「提交」且 `cp.cp06: pending` | CP-06 Reflection + commit |
 | 用户提的新任务与 state 的 `taskId` 不同 | 先汇报旧任务断点；用户确认切换后按 §5 归档，不覆盖 |
