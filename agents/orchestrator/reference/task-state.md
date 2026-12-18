@@ -98,6 +98,7 @@ v2 在 v1 基础上新增 `specsDir`、`route`；v1 实例缺这两个字段时�
 | 路线确认通过 | `route.confirmed: true` |
 | CP-01「确认」 | `cp.cp01: passed`，`stage: design`，`drafts` 按确认的清单写入 |
 | CP-01 跳过（快速档、小改动） | `cp.cp01: skipped`、`cp.cp02: skipped`、`stage: implement`，`notes` 理由 |
+| 快速档退回重判、升为标准档或重型档 | 随新路线写 `route.tier`；`cp.cp01: pending`、`cp.cp02: pending`、`cp.cp05: pending`、`stage: requirements`，`route.confirmed: false`，`verify.*` 与 `reflection.*` 回到模板初始值，`notes` 写原因 |
 | 架构审查「通过」 | `extensions.architectureReview.status: pending_confirm` |
 | 用户「确认通过」 | `extensions.architectureReview.status: reviewed`，然后才可输出 CP-02 |
 | 架构审查「要改」 | `extensions.architectureReview.status: changes_requested` |
@@ -152,6 +153,7 @@ Task State 是 Agent 维护的任务档案。人工介入点仍是 CP，不新�
 | state 条件 | 建议下一步 |
 |------------|-----------|
 | `route` 缺失，或 `route.tier` 为空 | 先判档（v1 实例，或口头补充提前创建、路线尚未写出） |
+| `route.tier` 为 standard 或 heavy，且 `cp.cp01: skipped` 或 `cp.cp02: skipped` | 按 §7「快速档退回重判、升为标准档或重型档」重置，再走路线确认，不得进入编码 |
 | 标准档、重型档 `route.tier` 已写出且 `route.confirmed` 不为 true | 停在路线确认，等人确认。不得进入 CP-01 |
 | `stage: requirements` 且 `cp.cp01: pending`，且标准档、重型档的 `route.confirmed` 为 true | 继续 CP-01 或等人确认 |
 | `extensions.architectureReview.status: pending_confirm` 且 `cp.cp02: pending` | 停在架构审查，等用户「确认通过」。不得输出 CP-02 |
