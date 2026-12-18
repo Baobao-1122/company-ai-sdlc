@@ -67,15 +67,68 @@
 
 - [ ] `web-*` 与项目路由类 Skill 去标识后入仓库（设计稿 §10.4），单独 PR
 
+## 第 2c 步 · 规则落点与单一正文
+
+PR #16～#18 审查反复出现「同一条规则写在多处、措辞对不上」，先立约定、再清存量，之后再做第 3 步（2026-12-18 讨论定，CP-02 已过）。分支 `feat/ai-native-rule-sources`，从集成分支拉出，分 3 个 PR。
+
+**PR 1 · 约定**
+- [ ] `agents/README.md` 新增「写作约定」：各层只写什么；一条规则只在负责文件写全，其余写「何时读 + 去哪读」；跨 Agent 主题归执行判断的 Agent，附主题负责文件表；未落地机制由设计稿负责，落地后设计稿改指向
+- [ ] 审查范围与退出条件（审查与发布 `code-review.md`、Bugbot 指令模板）：只报本次引入；既有问题单列入待办；无新 Blocker/High 即可提交；同一提交第 3 轮仍有新 High 时停下问人换方向
+- [ ] 修复规矩（研发 `implement.md`）：动手前搜关键词列影响面；修复只改问题本身，要新增规则时停下按 CP-04 问人
+- [ ] 叠分支同步：`release-hygiene.md` §1 下层每多一个提交过 CP-06 后即合进上层；`pr-review.md` 开审前用 `git merge-tree` 预检冲突；审查与发布 `lessons.md` 记两条（PR #16/#17 冲突、多轮反复修复）
+
+**PR 2 · 红线**
+- [ ] 覆盖表补「红线」一节：`data-redlines`、`security-baseline`、`ci-security`、`git-commit` 与本仓库 `AGENTS.md` 硬性规程，逐条写切换后落点
+- [ ] 设计稿 §9 红线清单加「危险 git 操作逐项确认」；本仓库重构分支保护留在 `AGENTS.md` 项目扩展区
+
+**PR 3 · 去重与遗留问题**（审查已报、按约定延后到此修；超 400 行按能力包拆 PR）
+
+| 编号 | 来源 | 问题 | 修法 |
+|---|---|---|---|
+| D1 | PR #18 Medium | 经验记录触发条件 4 处不一致（`agents/review-release/reference/code-review.md` §5.1 #10、`agents/orchestrator/reference/memory.md` §5.1、`agents/review-release/AGENT.md`、`agents/review-release/contract.md`） | 以 memory §5.1 为准，其余写指向 |
+| D2 | PR #18 Medium | PR 超规模未写理由判 ❌，问题表无对应级别 | 规模级别收成一处，补「未写理由记 High」 |
+| D3 | PR #18 Medium | `commit-rules` §5「按 code-review §7 拆分」，§7 无拆分方法 | 指向拆分方法：第 2b 步已合入则指向入库后的提交规范，未合入则先指向 `web-git-commit-standard`（同 code-review §5.4 写法） |
+| D4 | PR #18 Low | `lessons.md` 模板写「并入」 | 改「并入 L-xxx」 |
+| D5 | PR #18 Low | 编排 `AGENT.md` 检查行「code-review §5.1 #10」无路径 | 写全能力包路径 |
+| D6 | PR #18 Low | `pr-review` 规模命令总带排除参数 | 无排除时省略，与 commit-rules §5 一致 |
+| D7 | PR #18 Low | `commit-rules` §6 敏感信息只查新增行 | 记录文件查全文 |
+| D8 | PR #17 Low | task-state 创建与续用规则写在 5 处 | 全文留 task-state §4，其余写指向 |
+| D9 | PR #17 Low | memory「调整范围」进 `decisions.md` 与「检查点回复不写」冲突 | 写明任务级进 task-state、项目级约束进 decisions |
+| D10 | PR #17 Low | 「由编排按召回结果执行」与编排不写代码矛盾，见编排 `AGENT.md` 第 5 步与 `memory.md` §5.5 两处 | 两处都改「主对话中的研发按召回结果执行」 |
+| D11 | PR #17 既有 | task-state §8 未写多行匹配取第一行；缺 A 类设计确认恢复行 | 补两处 |
+| D12 | PR #17 合并 | 升档重置行「`notes` 写原因」与「`notes` 只写断点」冲突；退回重判须按 memory §5 记 lessons | 原因写 lessons，`notes` 只留断点 |
+| D13 | PR #17 合并 | 升档后快速档的 `scope`、`acceptance` 与旧 `test-plan.md`、`review.md` 未作废 | 重置行写明清空或标「作废」 |
+| D14 | PR #17 Low | 命中 verify-order §1 自动退回重判时，编排第 3 步、`guidance.md` 未指向 §7 重置行 | 补指向 |
+| D15 | A1/B 合并 | 文档期清单同意只写 `route.md`，memory §2、§4 未列 | 补一行并列入「不记」 |
+| D16 | 既有 | `docs/storage-map.md` 写 `runs/` 为「子 Agent 运行进度」 | 限研发、测试 |
+| D17 | 既有 | 测试 `AGENT.md`「输出 CP-05 汇报内容」与「只交回事实」矛盾 | 改为交回事实 |
+| D18 | 既有 | P1 由主 Agent 执行、编排更新 task-state `reflection.p1`，但 memory §2「审查结论 → `review.md`」未区分 P1 | memory §2 写明 P1 结论落点为 `reflection.p1` |
+| D19 | 既有 | `test-plan.md` 模板缺 P1 触发原因列 | 补列 |
+| D20 | 讨论 | 红线在 11 个能力包文件里被重述 | 收成「遵守 X 红线（Rule）」+ 本环节何时检查 |
+| D21 | 讨论 | `pr-review.md`、`code-review.md` 开头「节号与旧文档一致」 | 删除 |
+| D22 | 第 3 批待办 | 「复发待人看」只在 CP-06 模板里有；memory §5.4 允许在 CP-05、CP-08 汇报，测试 CP-05 模板与 `pr-review` §5 结论模板没有这一栏 | 两个模板各补一栏，指向 memory §5.4 |
+| D23 | 第 3 批待办 | 编排 `rubrics.md`、`checkpoints.md` 的 CP-10 没有「`ops-log.md` 已写正本」核对项，也没写回滚 | 补核对项与回滚，正文指向 memory |
+| D24 | A2 修复 Low | 编排第 5 步「测试 doc-phase-checklist」未加链接 | 加相对链接 |
+
+**完成标准：** D1～D24 逐条关闭（PR 正文写明每条对应提交）；跨 Agent 主题在负责文件表里只有一处写全。
+
 ## 第 3 步 · 编排 Agent
 
+- [ ] 主 Agent 即对话框：负责编排与人工沟通；子 Agent 只交回结果，不直接问人。写进编排能力包与设计稿 §3，并写明三点：判断依据落文件，不只留在对话里；测试、审查、复盘仍用子 Agent；主对话不能中途换模型，用强模型，执行类工作交子 Agent（2026-12-17 讨论定，CP-01 确认）
 - [ ] 判档硬规则脚本（以项目甲的 P1、E2E 触发检查为底子）
 - [ ] 开工检查：未收尾任务、项目类型、红线与引用命令
 - [ ] `route.md` 生成；按档位启用检查点（同步改 `human-checkpoints.md`、`decision-rubrics.md`）
 - [ ] 子 Agent 入口约定：权限与模型启动时定死，越权需要写进结果交回主对话；检查点回复与口头补充落文件（设计稿 §6、§9）
 - [ ] 子 Agent 运行可见性（试行）：启动前说明、研发与测试写 `runs/` 进度文件（脱敏，提交前做敏感信息检查）、结束汇报核对实际模型与改动文件（以启动前内容快照为起点，并行时按分配范围，共用工作区按各范围合集）；入口示例同步补后台运行、进度文件、脱敏与只改分配范围；跑一段时间后在阶段复盘中调整（设计稿 §3）
 - [ ] 模型计划：`route.md` 模型计划、项目默认计划、切换与升级规则、`🤖` 标记、task-state 的 `route.models` 与 `modelLog`（设计稿 §5.7）
+- [ ] 审查能力包 CP-06 加一步提交前敏感信息检查：`runs/`、`.sdlc/ops-log.md`、`docs/incidents/`，命中即不提交（设计稿 §3；第 1 批审查发现，2026-12-18）
+- [ ] 审查延后到本步、需要新增规则的问题（S1～S3，2026-12-18 登记）：
+  - [ ] S1 研发、测试能力包补「修复后提出防再犯手段，交回主对话」（PR #18 Medium；编排 memory §5 已要求，CP-06 #10 会因缺失判 Stop）
+  - [ ] S2 子 Agent 文件范围细则：task-state 由谁写（研发 `contract.md` 写研发更新，与编排负责冲突）、文档同步与 migration 附带文件、主 Agent 后台运行期间自己的写入、E2E 用例、架构审查子 Agent 改了文件怎么处理、已结束的 `runs/` 文件命中敏感信息由谁改（commit-rules §6）
+  - [ ] S3 快速档「启动测试前问人用不用文档期清单」列入 checkpoints §2，并写回复选项与无回复时的处理
 - [ ] 快速、标准、重型各跑通一例
+
+**完成标准：** 本步各项完成，且 S1～S3 关闭。
 
 ## 第 4 步 · 测试 Agent 独立
 
@@ -122,6 +175,7 @@
 ## 合并到 main
 
 - [ ] 第 1～3 步完成；试点项目快速、标准、重型各至少一个任务跑通；迁移脚本可用
+- [ ] 第 2c 步 D1～D24、第 3 步 S1～S3 全部关闭；各 PR 审查保留项中没有未登记的 Medium 及以上问题
 - [ ] `main` 打 tag `sdlc-legacy-final`
 - [ ] 集成分支对 `main` 提 PR，走 `sdlc-pr-review`
 
@@ -151,3 +205,5 @@
 | 2026-12-17 | v1.6 | 用强的研发并行时不降档；重型路径升到重型档；审查环节记「不降级」 |
 | 2026-12-17 | v1.7 | 快速档默认计划生成时，审查与发布照抄「不降级」 |
 | 2026-12-17 | v1.8 | 新增已定决策与第 3 步事项：子 Agent 运行可见性（试行），含进度文件脱敏与并行核对 |
+| 2026-12-17 | v1.9 | 第 3 步新增事项：主 Agent 即对话框，子 Agent 只交回结果 |
+| 2026-12-18 | v1.10 | 新增第 2c 步（规则落点与单一正文，3 个 PR）并登记 PR #17、#18 及合并审查延后的问题与早先待办 D1～D24；第 3 步登记 S1～S3；合并到 main 前须全部关闭 |

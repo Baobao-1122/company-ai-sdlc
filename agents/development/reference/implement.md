@@ -21,14 +21,15 @@
 ## 2. 执行
 
 1. **声明**：「本次只会修改以下文件：…」（取自 `tasks.md` 或快速档说明）
-2. 按文件类型使用技术栈规范（资产库技术栈层；第 2b 步入库前为本机 `web-*` Skill）：
+2. **影响面**：动手前搜本次要改的关键词，列出受影响文件。若超出步骤 1 的声明，停下按 CP-04 问人，不自行扩大声明，也不改声明外的文件。回复选项见编排 checkpoints。人同意修的文件补进声明再改；人回复「跳过」则那些文件不改，任务继续停在未完成，不标完成。声明内的文件一起改；交审查前自己对照影响面与声明
+3. 按文件类型使用技术栈规范（资产库技术栈层；第 2b 步入库前为本机 `web-*` Skill）：
    - API → `web-api-route-standard`
    - 前端请求 → `web-api-fetch-standard`
    - 组件 → `web-component-design-standard`
    - 数据库 → `web-db-design-standard`
-3. 遵守 [coding-principles.md](coding-principles.md) 与红线 Rule `security-baseline.mdc`、`data-redlines.mdc`
-4. 行为/接口变更时同步文档（coding-principles §2）
-5. 完成后交测试 Agent，不自动 commit
+4. 遵守 [coding-principles.md](coding-principles.md) 与红线 Rule `security-baseline.mdc`、`data-redlines.mdc`
+5. 行为/接口变更时同步文档（coding-principles §2）
+6. 完成后交测试 Agent，不自动 commit
 
 ## 3. 数据库变更链与对账（研发执行部分）
 
@@ -64,11 +65,12 @@
 
 CP-02 已列出且用户已「开始实现」的依赖：**无需**再 CP-03，可直接安装。
 
-CP-03（缺接口/数据/环境）与 CP-04（范围外问题）同样必须用决策包 + 编号选项。以子 Agent 运行时，同样只交回事实，由主 Agent 问人。
+CP-03（缺接口/数据/环境）与 CP-04（范围外问题或新增规则）同样必须用决策包 + 编号选项。以子 Agent 运行时，同样只交回事实，由主 Agent 问人。
 
 ## 5. 与用户协作
 
 - 发现无关 bug → 先报告（CP-04），等确认再修。以子 Agent 运行时，报告交回主对话
+- 修复审查或验证发现的问题时，只改问题本身；需要新增规则时停下按 CP-04 问人（回复见编排 checkpoints）。以子 Agent 运行时，把要加的规则交回主对话，由主 Agent 问人
 - 发现外部数据缺口 → 立即主动指出（见项目 AGENTS.md 数据依赖规程）。以子 Agent 运行时，交回主对话，由主 Agent 指出并走 CP-03
 
 ## 6. 禁止
@@ -77,6 +79,7 @@ CP-03（缺接口/数据/环境）与 CP-04（范围外问题）同样必须用�
 - CP-03/04 不给选项。以子 Agent 运行时，选项由主 Agent 给出
 - 实现完自动 commit
 - 顺手改用户未提及的文件
+- 修复时顺手新增规则
 - 引入 `console.log` 到提交代码
 - 单文件超过 300 行仍继续堆逻辑（应拆分）；函数规模以**圈复杂度 ≤10** 为准（非 50 行硬线）
 - 在「校验/对账」步骤中修改或删除业务数据
