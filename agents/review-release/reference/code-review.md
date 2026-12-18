@@ -119,7 +119,7 @@ Custom Instructions: <见下>
 ### 具体问题（无问题写「无」）
 | # | 严重度 | 位置 | 问题 | 类型 |
 ### 无问题时的说明（✅ 时必填：Bugbot 范围、Security 是否跑、质量、残余风险）
-### 复用候选（写入 review.md；见审查与发布 AGENT.md 步骤 4）
+### 复用候选（无则写「无」。有候选时正文追加到项目 `.sdlc/upstream-candidates.md`，字段见资产库 §5.2；`review.md` 只列 `UC-<序号>` 和归属 Agent，不复制正文。见审查与发布 AGENT.md 步骤 4、模板 review.md）
 
 ### 请你回复（必选其一）
 1. **「确认提交」** — 进入 CP-06 步骤 2（须总体结论为 ✅ 或 ⚠️；❌ 时 Agent 应默认推荐选 2）

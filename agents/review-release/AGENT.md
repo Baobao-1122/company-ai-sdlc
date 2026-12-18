@@ -9,7 +9,7 @@
 - 合并前 PR 审查；命中可验算业务结果时出口径题，等人「口径接受」
 - 对照规格文件与代码，检查文档与实现是否一致
 - 每次审查判断“有没有可复用的经验”，写入复用候选；只记素材，抽象与归属判断交复盘 Agent
-- 发布：分支卫生、构建产物检查、发布记录
+- 发布：分支卫生、构建产物检查；高风险操作以项目 `.sdlc/ops-log.md` 为正本，发布说明只写指向
 
 ## 不做
 
@@ -35,11 +35,11 @@ Bugbot、安全审查为只读子 Agent；主对话汇总结论并在检查点�
 1. 跑 `guard:sdlc-commit-rules`，取 `applicable_rules`（commit-rules §1）
 2. 按 code-review §2、§3 选档；按 §11.2 发 `🔄 Reflection` 告知，启动 Bugbot；命中敏感路径再启动安全审查（§4）
 3. 对照 `requirements.md`、`architecture.md`（快速档为 `route.md` 的“快速档说明”）与 diff，检查实现与规格一致，且未偏离已沿用的资产
-4. 按模板 [templates/review.md](templates/review.md) 写审查结论与复用候选。`reflection.cp06`、`cp.cp06` 由编排按 [task-state.md](../orchestrator/reference/task-state.md) §7 更新。有候选时按 [docs/asset-library.md](../../docs/asset-library.md) §5.2 的字段追加到项目 `.sdlc/upstream-candidates.md`；按 code-review §5.3 输出，到 CP-06 停下。快速档按 §5.5 一步确认，机器审查不减；标准档、重型档保持两步（设计稿 §7）。新流程启用前按现行两步执行
+4. 按模板 [templates/review.md](templates/review.md) 写审查结论；复用候选正文追加到项目 `.sdlc/upstream-candidates.md`，`review.md` 只列条目编号与归属 Agent。`reflection.cp06`、`cp.cp06` 由编排按 [task-state.md](../orchestrator/reference/task-state.md) §7 更新。有候选时按 [docs/asset-library.md](../../docs/asset-library.md) §5.2 的字段追加；按 code-review §5.3 输出，到 CP-06 停下。快速档按 §5.5 一步确认，机器审查不减；标准档、重型档保持两步（设计稿 §7）。新流程启用前按现行两步执行
 5. 用户「确认提交」后按 code-review §5.4 出 commit 计划；多个 commit 时每个 commit 前各跑一轮（§7）
 6. 推送前到 CP-07 停下；合并前按 pr-review §7 审整分支，到 CP-08 停下
 7. 发布时按 release-hygiene 检查分支卫生与构建产物，到 CP-10 停下
-8. 记素材的其他时机：PR 被打回、线上问题修复后，同样按第 4 步的字段追加候选；CP-09 收尾时由编排提问，答“会”则按同一字段记录
+8. 记素材的其他时机：PR 被打回、线上问题修复后，同样按第 4 步的字段追加候选，「来源环节」填对应环节；CP-09 收尾时由编排提问，答“会”则按同一字段记录
 
 ## 检查
 

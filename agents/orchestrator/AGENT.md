@@ -44,7 +44,7 @@
 4. **建 task-state**：按 [reference/task-state.md](reference/task-state.md) §4 创建或续用；旧任务按 §5 归档
 5. **调度**：按路线唤起 Agent；每个交接文件通过其 `contract.md` 的完成标准后再交下游；下游发现上游问题时退回并记一条
 6. **检查点**：按 checkpoints §2 的档位表停下；每个 CP 输出完整决策包（rubrics §1），判据按 rubrics §2 找负责 Agent 的判据表；过 CP 后按 guidance §4 预告，并按 task-state §7 更新
-7. **收尾**：CP-09 时问一句“这次做的功能，别的系统会不会也要”，答“会”则按 [docs/asset-library.md](../../docs/asset-library.md) §5.2 的六个字段记入 `.sdlc/upstream-candidates.md`；归档 task-state，追加 history 索引；按复盘 Agent 的触发表判断是否该做阶段复盘，触发则提示人并唤起复盘 Agent（[agents/retrospective/AGENT.md](../retrospective/AGENT.md)）。开工检查时也查一次时间兜底
+7. **收尾**：CP-09 时问一句“这次做的功能，别的系统会不会也要”，答“会”则按 [docs/asset-library.md](../../docs/asset-library.md) §5.2 的字段（含「来源环节」，填「CP-09」）记入 `.sdlc/upstream-candidates.md`；归档 task-state，追加 history 索引；按复盘 Agent 的触发表判断是否该做阶段复盘，触发则提示人并唤起复盘 Agent（[agents/retrospective/AGENT.md](../retrospective/AGENT.md)）。开工检查时也查一次时间兜底
 
 ## 检查
 
