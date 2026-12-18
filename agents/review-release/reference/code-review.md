@@ -69,7 +69,7 @@ Diff: uncommitted changes
 Custom Instructions: <见下>
 ```
 
-**Custom Instructions（必填项由项目定义）：** 项目 AGENTS.md 中的审查关注点；**须包含** `guard:sdlc-commit-rules` 终端输出的 `applicable_rules` 对应 `.cursor/rules` / 专项 docs；须对照 `security-baseline.mdc` 与 `data-redlines.mdc`（禁止生产库写、SQL 拼接、日志敏感信息、未校验 body）；对照 `requirements.md`、`architecture.md`（快速档为快速档说明）检查实现与规格一致。
+**Custom Instructions（必填项由项目定义）：** 项目 AGENTS.md 中的审查关注点；**须包含** `guard:sdlc-commit-rules` 终端输出的 `applicable_rules` 对应 `.cursor/rules` / 专项 docs；须对照 `security-baseline.mdc` 与 `data-redlines.mdc`（禁止生产库写、SQL 拼接、日志敏感信息、未校验 body）；对照 `requirements.md`、`architecture.md`（快速档为快速档说明）检查实现与规格一致；diff 涉及记录文件时，写入 [commit-rules](commit-rules.md) §6 的检查范围与查什么。
 
 **Security Review 默认追加（L2）：** 对照 Rule `security-baseline.mdc`（SQL 参数化、日志脱敏、服务端权限/计价、Zod 边界）与 **`data-redlines.mdc`**（**禁止** diff 或脚本对**生产库**写操作；对账/reconcile 须只读）。diff 命中 `.github/**`、`scripts/check-ci-workflow-security.mjs` 或 `harness.config.ts` 时再对照 **`ci-security.mdc`** 与 `docs/ci-security.md` R1～R16，要求 `guard:ci-workflow-security` 通过，并确认检查规则和 harness 检查步骤没有被删除或放宽。
 
@@ -90,6 +90,9 @@ Custom Instructions: <见下>
 | 5 | Next.js middleware/proxy 改写 Response（若 diff 命中） | 透传 `response.body` 且保留 `Content-Type`；无 auth Cookie 双写 | 读 body 重建为 string 且未拷贝 Content-Type；或 middleware 与 `/api/auth` 双写 |
 | 6 | 业务数据对账证据（若本次命中数据影响面） | 标准档、重型档：CP-05 有只读核对结论与问题清单；diff 无「对账脚本写库」。快速档已命中 verify-order §1：不要求对账结论，不补做 | 未命中 §1 却无证据；或以校验名义含写库/删库逻辑 |
 | 7 | CI 工作流（若 diff 命中 `.github/**`、`scripts/check-ci-workflow-security.mjs` 或 `harness.config.ts`） | `guard:ci-workflow-security` 通过；Security Review 已跑；无密钥、无真实环境连接、无部署步骤；检查脚本与 harness 里的检查步骤没有被删除或放宽 | 检查脚本不通过；未跑 Security；出现 secrets、vars、environment、`pull_request_target`、写权限、未锁哈希的 action 或真实环境凭据；检查规则或 harness 检查步骤被删除、放宽 |
+| 8 | 提交规模（commit-rules §5） | 未超上限；或超过但已写明行数与理由，人已接受 | 超过且未说明 |
+| 9 | 记录文件敏感信息（commit-rules §6） | 范围内文件无原值 | 有原值 |
+| 10 | 经验记录（若本次含审查打回、验证失败或人纠正后的修复） | 项目 `.sdlc/lessons.md` 有对应条目；已修条目有根因和防再犯手段，只到第 5 级的写明原因；复发已按编排 memory §5.4 处理（升级；或第 1 级补了用例，并已在本次或之前的人工检查点汇报里列出，见 §5.3「复发待人看」） | 缺条目；已修条目缺根因或手段；只到第 5 级未写原因；复发未按 memory §5.4 处理 |
 
 ### 5.2 判据 · 步骤 2 Commit 确认
 
@@ -113,6 +116,7 @@ Custom Instructions: <见下>
 | **问题数量** | Blocker: N · High: N · Medium: N · Low: N · 无问题 |
 | **代码质量** | 优 / 良 / 需改进 — 一句话 |
 | **风险等级** | 低 / 中 / 高 — 一句话（上线/安全/数据/权限） |
+| **记录检查** | 规模 N 行（排除：无 / …） · 敏感信息 通过 / 命中 · 经验记录 齐全 / 不齐全：<哪项> / 不适用 · 复发待人看：无 / L-xxx（§5.1 #8～#10；人回复本检查点即视为看过） |
 | **Agent 建议** | 确认提交 / 先修再提交 / 必须修 Blocker 后再提交 |
 
 ### 一句话摘要
@@ -138,6 +142,7 @@ Custom Instructions: <见下>
 | 仅 Low / 风格类 | ⚠️ 可提交但有保留 | 确认提交或先修 |
 | 有 Medium | ⚠️ 可提交但有保留 | 先修再提交（你可 override） |
 | 有 High 或 Blocker | ❌ 建议先修 | 先修 review |
+| 记录检查（§5.1 #8～#10）：敏感信息命中记 Blocker；经验记录缺条目、缺根因或手段、只到第 5 级未写原因、复发未按 memory §5.4 处理记 High；超规模已写明行数与理由记 Medium，未写明记 High | 按上面各行判定，与问题表一致 | 敏感信息命中时快速档也不得「确认提交」 |
 | subagent 失败 | ⏭ Review 未完成 | 重试 / 暂停，**禁止默认 commit** |
 
 **禁止：** 缺少「审查结论」表；结论与 findings 表格矛盾；用「自行判断」代替明确结论。

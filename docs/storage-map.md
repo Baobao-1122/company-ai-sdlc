@@ -7,6 +7,7 @@
 
 | 日期 | 版本 | 说明 |
 |---|---|---|
+| 2026-12-18 | v0.12 | §4.3 敏感信息检查指向审查与发布 `commit-rules.md` §6 |
 | 2026-12-18 | v0.11 | §4.3 指向编排能力包的 `decisions.md`、`lessons.md`、`ops-log.md` 模板；`ops-log.md` 范围以编排 `checkpoints.md` CP-10 为准；变更记录统一新在上 |
 | 2026-12-18 | v0.10 | §4.3 补上不同任务先归档、未收尾须人确认，以及标准档、重型档路线确认前不得进入 CP-01 |
 | 2026-12-18 | v0.9 | 路线写出时所有档位创建或续用 task-state；标准档、重型档路线确认前不得进入 CP-01 |
@@ -83,7 +84,7 @@
 | `.sdlc/migration/<日期>/extensions-review.md` 与迁移记录 | 人要审的差异清单、取舍与丢弃理由（设计稿 §12.2、§12.3） | 是 |
 | `.sdlc/migration/<日期>/backup/` | 迁移前的文件备份 | 否 |
 
-**脱敏：** `runs/`、`ops-log.md`、`docs/incidents/`、`decisions.md`、`lessons.md` 与交接文件用同一套要求（设计稿 §3 进度文件脱敏）：连接串、token、密码、cookie、账号、私钥或 pem 路径、主机地址只写环境名或变量名，不写原值。提交前对这些文件做敏感信息检查，命中即不提交；检查由审查与发布 Agent 在 CP-06 执行，步骤在第 3 批补进审查能力包。
+**脱敏：** `runs/`、`ops-log.md`、`docs/incidents/`、`decisions.md`、`lessons.md` 与交接文件用同一套要求（设计稿 §3 进度文件脱敏）：连接串、token、密码、cookie、账号、私钥或 pem 路径、主机地址只写环境名或变量名，不写原值。提交前对这些文件做敏感信息检查，命中即不提交；检查由审查与发布 Agent 在 CP-06 执行，步骤见审查与发布 [reference/commit-rules.md](../agents/review-release/reference/commit-rules.md) §6。
 
 `decisions.md`、`lessons.md` 何时写、怎么写，以及对话何时精简，见编排 [reference/memory.md](../agents/orchestrator/reference/memory.md)。三个文件的模板在编排能力包 `templates/`：[decisions.md](../agents/orchestrator/templates/decisions.md)、[lessons.md](../agents/orchestrator/templates/lessons.md)、[ops-log.md](../agents/orchestrator/templates/ops-log.md)。
 
