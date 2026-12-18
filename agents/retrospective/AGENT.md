@@ -35,7 +35,7 @@
 ## 工作步骤
 
 1. 定范围：读 `.sdlc/retros/` 找到上次复盘；读 `.sdlc/history/index.md` 列出之后归档的任务
-2. 读素材：各任务的 `.sdlc/specs/<taskId>/` 交接文件（重点 `review.md` 复用候选、`test-plan.md`）、本阶段新增的 `.sdlc/upstream-candidates.md` 条目、各 Agent `lessons.md` 中“待审核”的条目
+2. 读素材：各任务的 `.sdlc/specs/<taskId>/` 交接文件（重点 `review.md` 里的候选编号与归属、`test-plan.md`）、本阶段新增的 `.sdlc/upstream-candidates.md` 条目（候选正文以这份清单为准）、项目 `.sdlc/lessons.md` 中本阶段新增或复发的条目；标准库各 Agent `lessons.md` 只用来比对是否已有
 3. 合并去重：同一做法在多个任务出现的合为一条，记出现次数
 4. 逐条判断：按 [asset-library.md](../../docs/asset-library.md) §2.1 四条判据打分、§2.3 判定归属；与标准库 `assets/README.md` 比对，区分新资产、补已有资产（已知坑、配置点）、Agent 经验、项目专属
 5. 抽象：写通用部分与配置点；列出要去掉的项目信息；来源只写代号

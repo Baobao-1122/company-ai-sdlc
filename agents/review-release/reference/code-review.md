@@ -11,7 +11,7 @@
 
 ```
 test:harness:ci 通过（或你接受 ⏭ 原因）
-  → P1 预 Review（若命中触发器 — harness 之后、CP-05 之前；测试 Agent 负责）
+  → P1 预 Review（若命中触发器 — harness 之后、CP-05 之前；测试交回是否触发，主 Agent 执行）
   → ⏸ CP-05 汇报（须含 P1 结论或「未触发」说明）
   → 你说「提交」
   → **pnpm guard:sdlc-commit-rules**（激活 `.cursor/rules` + 项目已有 guard，见 [commit-rules.md](commit-rules.md)）
@@ -119,7 +119,7 @@ Custom Instructions: <见下>
 ### 具体问题（无问题写「无」）
 | # | 严重度 | 位置 | 问题 | 类型 |
 ### 无问题时的说明（✅ 时必填：Bugbot 范围、Security 是否跑、质量、残余风险）
-### 复用候选（写入 review.md；见审查与发布 AGENT.md 步骤 4）
+### 复用候选（无则写「无」。有候选时正文追加到项目 `.sdlc/upstream-candidates.md`，字段见资产库 §5.2；`review.md` 只列 `UC-<序号>` 和归属 Agent，不复制正文。见审查与发布 AGENT.md 步骤 4、模板 review.md）
 
 ### 请你回复（必选其一）
 1. **「确认提交」** — 进入 CP-06 步骤 2（须总体结论为 ✅ 或 ⚠️；❌ 时 Agent 应默认推荐选 2）
@@ -202,7 +202,7 @@ Custom Instructions: <见下>
 
 ## 10. P1 预 Review
 
-时机、触发器、执行与 CP-05 汇报由测试 Agent 负责：[agents/test/reference/verify-order.md](../../test/reference/verify-order.md) §4。P1 与 CP-06 用同一套 subagent 与 Custom Instructions（§4）；**不需要**手动切换 Cursor 模型。快速档已命中 verify-order §1 时，不跑 P1，也不为了跑 P1 去补跑 harness 或只读对账。
+时机与触发器由测试 Agent 判定并交回；执行与 CP-05 汇报由主 Agent 负责：[agents/test/reference/verify-order.md](../../test/reference/verify-order.md) §4。P1 与 CP-06 用同一套 subagent 与 Custom Instructions（§4）；**不需要**手动切换 Cursor 模型。快速档已命中 verify-order §1 时，不跑 P1，也不为了跑 P1 去补跑 harness 或只读对账。
 
 | Reflection 步骤 | P1 + SDLC |
 |-----------------|-----------|

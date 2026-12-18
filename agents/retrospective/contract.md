@@ -7,6 +7,7 @@
 | `.sdlc/history/index.md`、`.sdlc/history/*.yaml` | 本阶段归档的任务 |
 | `.sdlc/specs/<taskId>/` | 各任务的需求、设计、测试、审查记录 |
 | `.sdlc/upstream-candidates.md` | 平时记下的复用素材 |
+| `.sdlc/lessons.md` | 本阶段新增或复发的项目经验与 bug |
 | `.sdlc/retros/` | 上次复盘的范围与“待观察”条目 |
 | 标准库 `assets/README.md`、`agents/*/lessons.md` | 比对是否已有 |
 | 线上事故记录（事故复盘时） | 事故经过与修复 |
@@ -27,6 +28,7 @@
 ## 完成标准
 
 - 范围内每个任务都已读过；未读的写明原因
+- 本阶段项目 `.sdlc/lessons.md` 的新增与复发条目都已读过
 - 每条候选有判据结论、归属与推荐
 - 上次“待观察”条目已重新判断
 - 通用部分无真实项目信息

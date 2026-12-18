@@ -14,7 +14,7 @@
 | [interaction](interaction/) | 交互设计 | 主对话出方案，子 Agent 检查 | `interaction.md` | 新建 |
 | [visual](visual/) | 视觉设计 | 子 Agent | `visual.md` | 新建；`~/.cursor/skills/frontend-design` |
 | [architecture](architecture/) | 架构 | 主对话出方案，子 Agent 审查 | `architecture.md`、`tasks.md` | `sdlc-design`、`sdlc-architecture`、`stages/02`、`tech-stack-selection.md`；乙：数据分层 |
-| [development](development/) | 研发 | 主对话，可并行子 Agent | 代码、migration、文档同步 | `sdlc-implement`、`stages/03`、`general-principles.mdc`、`docs-sync.mdc` |
+| [development](development/) | 研发 | 用执行时子 Agent；用强时默认主对话，可并行 | 代码、migration、文档同步 | `sdlc-implement`、`stages/03`、`general-principles.mdc`、`docs-sync.mdc` |
 | [test](test/) | 测试 | 子 Agent，与研发分开 | `test-plan.md` | `sdlc-verify`、`stages/04`、`code-review.md` §10；甲：E2E；乙、丙：文档期清单 |
 | [review-release](review-release/) | 审查与发布 | 子 Agent 审查，主对话汇总 | `review.md`、PR | `sdlc-review`、`sdlc-pr-review`、`stages/05`、`code-review.md`、`pr-review.md`、`commit-rules-audit.md`；甲：发布分支卫生；乙：合并前清单 |
 | [retrospective](retrospective/) | 复盘 | 只读子 Agent，按项目阶段触发 | 复盘报告（`.sdlc/retros/`） | 新建 |
@@ -47,7 +47,7 @@ agents/<agent>/
 ## 维护规则
 
 1. **改能力包前先回放 `evals.md`**，确认没有变差。
-2. **经验先进 `lessons.md`，状态为“待审核”**；人审核后再落到检查、模板或 `AGENT.md`，并把状态改为“已采纳”及落点；不再适用的改为“已废弃”并写明理由。
+2. **经验先进项目 `.sdlc/lessons.md`**（[docs/storage-map.md](../docs/storage-map.md) §4.2）。可能通用的进候选清单，阶段复盘、人审核后才写入标准库对应 Agent 的 `lessons.md`，再落到检查、模板或 `AGENT.md`；不再适用的改为“已废弃”并写明理由。Agent 不直接改标准库。
 3. **能做成检查的不只写文字**（设计稿原则 6）。
 4. **红线不在能力包里**：数据红线、安全基线、CI 安全、提交规范保持一直生效的 Rule，能力包只引用。
 5. **能力包只放环节做法**：某类系统功能、技术栈或行业的做法进资产库（[docs/asset-library.md](../docs/asset-library.md) §2）；项目专属内容不进标准库。

@@ -83,7 +83,7 @@ Agent 在 `⏸ CP-xx` 前**必须**按序输出：
 | 1 | 当前任务 | CP-05 已完成 |
 | 2 | 下一项 | 你指定 FU/工单，从开工检查重新开始 |
 | 3 | 任务状态归档 | 新任务创建 state 前，当前 `.sdlc/task-state.yaml` 已移到 `.sdlc/history/`，不删除、不覆盖；`.sdlc/history/index.md` 已追加一行；新 state 的 `previousTask` 指向归档文件并写 `handoff` |
-| 4 | 复用候选 | 已问“别的系统会不会也要”；答“会”时已按资产库 §5.2 六个字段记入候选清单 |
+| 4 | 复用候选 | 已问“别的系统会不会也要”；答“会”时已按资产库 §5.2 的字段（含「来源环节」，填「CP-09」）记入候选清单 |
 
 ## 8. CP-10 高风险
 
@@ -117,4 +117,4 @@ Agent 在 `⏸ CP-xx` 前**必须**按序输出：
 4. **Medium/Low** → 可有条件 Allow，须你明确「忽略：理由」
 5. **效率** → 不得 override 1～3
 
-规则之间冲突时（如项目 Rule 与能力包）：红线 Rule > 项目 `AGENTS.md` § CP 判断扩展 > 能力包 > 资产；冲突写入 `lessons.md` 待审核。
+规则之间冲突时（如项目 Rule 与能力包）：红线 Rule > 项目 `AGENTS.md` § CP 判断扩展 > 能力包 > 资产；冲突写入项目 `.sdlc/lessons.md`；可能通用时再进候选清单，经复盘和人审后才进标准库（[docs/storage-map.md](../../../docs/storage-map.md) §4.2、§7）。
