@@ -1,6 +1,6 @@
 # Code Review（每次 commit 前必跑）
 
-> 来源：`docs/code-review.md` v1.8、`.cursor/skills/sdlc-review`、`docs/stages/05-release.md`、`docs/decision-rubrics.md` §3 CP-06（基准 `8faa9c7`）。节号与旧文档一致
+> 来源：`docs/code-review.md` v1.8、`.cursor/skills/sdlc-review`、`docs/stages/05-release.md`、`docs/decision-rubrics.md` §3 CP-06（基准 `8faa9c7`）。§1～§11 节号与旧文档一致；§12 为新增
 > 执行方式：Cursor Bugbot / Security Review subagent（只读）
 
 ## 1. 硬性规则
@@ -69,7 +69,7 @@ Diff: uncommitted changes
 Custom Instructions: <见下>
 ```
 
-**Custom Instructions（必填项由项目定义）：** 项目 AGENTS.md 中的审查关注点；**须包含** `guard:sdlc-commit-rules` 终端输出的 `applicable_rules` 对应 `.cursor/rules` / 专项 docs；须对照 `security-baseline.mdc` 与 `data-redlines.mdc`（禁止生产库写、SQL 拼接、日志敏感信息、未校验 body）；对照 `requirements.md`、`architecture.md`（快速档为快速档说明）检查实现与规格一致；diff 涉及记录文件时，写入 [commit-rules](commit-rules.md) §6 的检查范围与查什么。
+**Custom Instructions（必填项由项目定义）：** 项目 AGENTS.md 中的审查关注点；**须包含** `guard:sdlc-commit-rules` 终端输出的 `applicable_rules` 对应 `.cursor/rules` / 专项 docs；须对照 `security-baseline.mdc` 与 `data-redlines.mdc`（禁止生产库写、SQL 拼接、日志敏感信息、未校验 body）；对照 `requirements.md`、`architecture.md`（快速档为快速档说明）检查实现与规格一致；diff 涉及记录文件时，写入 [commit-rules](commit-rules.md) §6 的检查范围与查什么。**须写入 §12 全文**（范围、退出、换方向）。
 
 **Security Review 默认追加（L2）：** 对照 Rule `security-baseline.mdc`（SQL 参数化、日志脱敏、服务端权限/计价、Zod 边界）与 **`data-redlines.mdc`**（**禁止** diff 或脚本对**生产库**写操作；对账/reconcile 须只读）。diff 命中 `.github/**`、`scripts/check-ci-workflow-security.mjs` 或 `harness.config.ts` 时再对照 **`ci-security.mdc`** 与 `docs/ci-security.md` R1～R16，要求 `guard:ci-workflow-security` 通过，并确认检查规则和 harness 检查步骤没有被删除或放宽。
 
@@ -83,7 +83,7 @@ Custom Instructions: <见下>
 
 | # | 判断要点 | Allow 确认提交 | Stop 先修 |
 |---|----------|----------------|-----------|
-| 1 | Blocker/High | 无 | 有 |
+| 1 | Blocker/High | 无新的（既有问题按 §12 另列，不计入） | 有新的 |
 | 2 | 审查结论 | 总体 ✅ 或 ⚠️ 且你接受 | ❌ 建议先修 |
 | 3 | 代码质量 | 优/良 | 需改进且影响可维护性/安全 |
 | 4 | 风险等级 | 低/中且可说明 | 高 |
@@ -113,7 +113,7 @@ Custom Instructions: <见下>
 ## 审查结论（必填）
 | 项 | 内容 |
 | **总体结论** | ✅ 可提交 / ⚠️ 可提交但有保留 / ❌ 建议先修 / ⏭ Review 未完成 |
-| **问题数量** | Blocker: N · High: N · Medium: N · Low: N · 无问题 |
+| **问题数量** | 本次引入：Blocker: N · High: N · Medium: N · Low: N · 无问题；既有问题：N（另列，不计入） |
 | **代码质量** | 优 / 良 / 需改进 — 一句话 |
 | **风险等级** | 低 / 中 / 高 — 一句话（上线/安全/数据/权限） |
 | **记录检查** | 规模 N 行（排除：无 / …） · 敏感信息 通过 / 命中 · 经验记录 齐全 / 不齐全：<哪项> / 不适用 · 复发待人看：无 / L-xxx（§5.1 #8～#10；人回复本检查点即视为看过） |
@@ -122,6 +122,8 @@ Custom Instructions: <见下>
 ### 一句话摘要
 ### 具体问题（无问题写「无」）
 | # | 严重度 | 位置 | 问题 | 类型 |
+### 既有问题（无则写「无」；不计入本次结论）
+| # | 严重度 | 位置 | 问题 |
 ### 无问题时的说明（✅ 时必填：Bugbot 范围、Security 是否跑、质量、残余风险）
 ### 复用候选（无则写「无」。有候选时正文追加到项目 `.sdlc/upstream-candidates.md`，字段见资产库 §5.2；`review.md` 只列 `UC-<序号>` 和归属 Agent，不复制正文。见审查与发布 AGENT.md 步骤 4、模板 review.md）
 
@@ -138,10 +140,10 @@ Custom Instructions: <见下>
 
 | 条件 | 总体结论 | Agent 建议 |
 |------|----------|-----------|
-| 无 findings | ✅ 可提交 | 确认提交（仍须写质量与残余风险） |
+| 无本次引入的 findings（既有问题另列） | ✅ 可提交 | 确认提交（仍须写质量与残余风险） |
 | 仅 Low / 风格类 | ⚠️ 可提交但有保留 | 确认提交或先修 |
-| 有 Medium | ⚠️ 可提交但有保留 | 先修再提交（你可 override） |
-| 有 High 或 Blocker | ❌ 建议先修 | 先修 review |
+| 有 Medium（无新 Blocker/High） | ⚠️ 可提交但有保留 | 由人决定确认提交或先修（§12） |
+| 有新的 High 或 Blocker | ❌ 建议先修 | 先修 review |
 | 记录检查（§5.1 #8～#10）：敏感信息命中记 Blocker；经验记录缺条目、缺根因或手段、只到第 5 级未写原因、复发未按 memory §5.4 处理记 High；超规模已写明行数与理由记 Medium，未写明记 High | 按上面各行判定，与问题表一致 | 敏感信息命中时快速档也不得「确认提交」 |
 | subagent 失败 | ⏭ Review 未完成 | 重试 / 暂停，**禁止默认 commit** |
 
@@ -262,3 +264,13 @@ CP-05 显式一行：`ℹ️ **Reflection · P1 未触发** — 原因：…（�
 - Review 发现问题后自动修（除非用户说「先修 review」）
 - 用主 Agent 自读 diff 代替 Bugbot
 - subagent 失败时不告知仍 commit（须 ⏭ 并请你选择）
+
+## 12. 审查范围与退出条件
+
+适用于 CP-06、P1 与 CP-08。Custom Instructions 须写入本节。
+
+| 项 | 规则 |
+|---|---|
+| 范围 | 只报本次改动引入的问题。改动前已存在的问题列为「既有问题」，写入审查结论的「既有问题」表；标准库同时登记到进度清单，业务项目登记到项目约定的待办。默认不在本次修；人在 CP-04 授权「一起修」的除外。既有问题不计入本次 Blocker/High |
+| 退出 | 就 findings 而言，无新的 Blocker 或 High 即可提交或合并。Medium 与 Low 由人决定修或留。CP-08 的合并证据、规模、口径接受等其他条件仍按 pr-review §5 |
+| 换方向 | 同一提交修到第 3 轮仍出现新的 High 时，停下问人是否换方向，不再继续补 |

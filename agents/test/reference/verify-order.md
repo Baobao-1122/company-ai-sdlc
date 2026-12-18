@@ -82,13 +82,13 @@ pnpm test:harness:ci
 
 0. **调用 subagent 前** — 由主 Agent 发送 **P1 开场话术**（含 `🔄 Reflection` 标题，code-review §11.2）。测试子 Agent 只交回是否触发及原因
 1. 由主 Agent 按 code-review §3 选 L1/L2 档位
-2. 由主 Agent 启动 **Bugbot** subagent（`Diff: uncommitted changes`，Custom Instructions 同 CP-06）
+2. 由主 Agent 启动 **Bugbot** subagent（`Diff: uncommitted changes`，Custom Instructions 同 CP-06，含 code-review §12）
 3. L2 时再由主 Agent 启动 **Security Review**
 4. **禁止**主 Agent 自读 diff 代替 Bugbot
 5. **不需要**请用户手动切换 Cursor 聊天模型（subagent 已是不同 Agent）
 6. **subagent 返回后** — 由主 Agent 发送 **Reflection 完成**块（code-review §11.3），再进入 CP-05
 
-**有 Blocker/High：** 先修 → 重跑 harness → 再跑 P1（第 2 轮须标注 `🔄 Reflection · 第 2 轮`）→ 再 CP-05；推荐 **Stop**，勿默认「提交」。先修交回研发；重跑与再跑 P1 仍由主 Agent 执行。
+**有新的 Blocker/High：** 先修 → 重跑 harness → 再跑 P1（第 2 轮须标注 `🔄 Reflection · 第 2 轮`）→ 再 CP-05；推荐 **Stop**，勿默认「提交」。先修交回研发；重跑与再跑 P1 仍由主 Agent 执行。范围与退出见审查与发布 [code-review.md](../../review-release/reference/code-review.md) §12。
 
 **未触发：** 主 Agent 在 CP-05 写「ℹ️ Reflection · P1 未触发 — 原因：…」。
 
@@ -101,7 +101,7 @@ pnpm test:harness:ci
 | 3 | 手动验收步骤 | Agent 已给出 | 缺失 |
 | 4 | 数据库结构一致性 | 不涉及数据库结构；或标准档、重型档的 migration 已纳入版本管理、应用至验收环境并通过结构检查与依赖 API 冒烟；或快速档已命中 §1 且变更链未执行（正确停止，不去补做） | 标准档、重型档 schema 已变更但无 migration，或 migration 仅准备未应用、验收库未更新、依赖 API 未验证；快速档已命中 §1 却先做了变更链或仍留在快速档 |
 | 5 | 业务数据抽样对账 | 标准档、重型档：CP-02 写明未命中（含理由），或已按计划完成**只读**核对并给出结论与问题清单（含数字证据）。快速档未命中：说明写了「数据影响面：无」及理由。快速档已命中 §1：不要求对账结论，不补做 | 快速档已命中 §1 或未写「无」却仍按快速档放行；标准档、重型档缺对账证据；核对过程改删了业务数据；只说「已对过」无结论/问题表 |
-| 6 | P1 预 Review（命中 §4 时） | harness ✅ 后已跑 Bugbot（+ Security）；CP-05 含 P1 结论；无 Blocker/High 或已先修。快速档已命中 §1：harness 与 P1 都未跑（正确停止，不是应触发却未跑） | 未命中 §1 却应触发未跑；有 Blocker/High 仍推荐「提交」 |
+| 6 | P1 预 Review（命中 §4 时） | harness ✅ 后已跑 Bugbot（+ Security）；CP-05 含 P1 结论；无新的 Blocker/High 或已先修（范围按 code-review §12）。快速档已命中 §1：harness 与 P1 都未跑（正确停止，不是应触发却未跑） | 未命中 §1 却应触发未跑；有新的 Blocker/High 仍推荐「提交」 |
 | 7 | 配置与硬编码 | 与 CP-02「配置与常量计划」一致；无新增 inline 密钥/env 字面量/散落错误字符串；新增 env 已更 example 与 deploy（若适用） | 计划外写死配置；新增 env 未文档化；错误仍 inline 在业务逻辑 |
 | 8 | npm 依赖与 TS 质量 | 与 CP-02「依赖与库计划」及 CP-03「确认安装」一致；无计划外生产依赖；L4 lint 含 any/空 catch 时须 ✅ | 未经 CP-02/03 的新增包；lint ❌ 仍进入提交 |
 | 9 | 安全冒烟与数据红线 | 未改 API/安全面，或已执行 CP-02 计划的手动项（越权/非法 body 等）；或快速档已命中 §1，安全冒烟未跑（正确停止，不补跑）；**无生产库写操作**；对账仍只读 | 未命中 §1 却改 API 未冒烟；diff/行为触及生产写库；校验脚本含写库 |
@@ -130,7 +130,7 @@ pnpm test:harness:ci
 ### 用例与截图验收
 ### P1 预 Review
 - 快速档已命中 §1：写「不适用」，不补跑 harness 和 P1。不要求先写上「已退回」
-- 未命中 §1：触发：是 / 否（否须写原因）· 档位 · 结论 ✅/⚠️/❌ · 问题数 · commit 前仍须 CP-06
+- 未命中 §1：触发：是 / 否（否须写原因）· 档位 · 结论 ✅/⚠️/❌ · 本次引入问题数 · 既有问题另列（code-review §12）· commit 前仍须 CP-06
 ### Harness 与手动验收
 | 命令 | 结果 | 说明 |
 ### 如何手动验收
@@ -148,7 +148,7 @@ pnpm test:harness:ci
 
 - 未跑命令就声称「已修好」；失败时不说明原因与下一步
 - CP-05 后直接 commit
-- harness 前跑 P1；P1 跳过 Bugbot、主 Agent 自审代替；P1 有 Blocker/High 仍默认推荐「提交」
+- harness 前跑 P1；P1 跳过 Bugbot、主 Agent 自审代替；P1 有新的 Blocker/High 仍默认推荐「提交」
 - **Reflection 轮次未用 🔄 标题告知用户**
 - CP-05 只有选项、无判据/自检/推荐
 - 数据库结构变更未应用到验收环境就声称完成；只准备 migration 文件就进入 API 或页面验收。快速档已命中 §1 时，不把「变更链未做」说成完成，也不把它当成必须补做的失败
