@@ -8,6 +8,7 @@
 | 项目类型声明 | 决定是否启用交互、视觉 |
 | `.sdlc/task-state.yaml`、`.sdlc/history/index.md` | 开工检查 |
 | `.sdlc/specs/<taskId>/*` | 检查各 Agent 交接文件是否齐全 |
+| 子 Agent 结束汇报；研发、测试另读 `.sdlc/specs/<taskId>/runs/<环节>-<序号>.md` | 读取交回的问题；分析后在检查点问人 |
 
 ## 产出
 

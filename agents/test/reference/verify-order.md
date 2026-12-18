@@ -4,7 +4,7 @@
 
 ## 1. 统一执行顺序（硬性）
 
-条件门禁按下列顺序执行；**任一步失败则停止后续步骤（含 harness）**，进入 CP-05 推荐 **Stop**。
+条件门禁按下列顺序执行；**任一步失败则停止后续步骤（含 harness）**，把失败事实交回主对话，由主 Agent 进入 CP-05 推荐 **Stop**。
 
 快速档改了 schema，命中 §3 的数据影响面，或改到权限、金额、对外接口时：不执行下面的结构链、对账和 harness，退回编排重判。命中即成立，不要求 route 或交接已经写上「已退回」。下面的顺序只适用于未命中这些项的快速档，以及标准档、重型档。
 
@@ -24,7 +24,7 @@ CP-05 汇报
 
 **禁止**在只读对账未完成（或失败）时先跑 `test:harness:ci`。Harness 绿不能替代业务结果核对，也不能替代截图验收。**禁止在 harness 之前跑 P1**：先客观门禁，再 Bugbot 互查。
 
-进行中：`📍 阶段 4/5 · 验证门禁` → 完成后 `📍 阶段 4/5 · 验证完成 · 等待你的指示`。
+进行中与完成后的阶段话术由主 Agent 说。测试子 Agent 不写这些话，进展写入 `.sdlc/specs/<taskId>/runs/<环节>-<序号>.md`。
 
 ## 2. 数据库结构变更（条件必跑）
 
@@ -80,17 +80,17 @@ pnpm test:harness:ci
 
 **执行：**
 
-0. **调用 subagent 前** — 必须发送 **P1 开场话术**（含 `🔄 Reflection` 标题，code-review §11.2）
-1. 按 code-review §3 选 L1/L2 档位
-2. 启动 **Bugbot** subagent（`Diff: uncommitted changes`，Custom Instructions 同 CP-06）
-3. L2 时再启动 **Security Review**
+0. **调用 subagent 前** — 由主 Agent 发送 **P1 开场话术**（含 `🔄 Reflection` 标题，code-review §11.2）。测试子 Agent 只交回是否触发及原因
+1. 由主 Agent 按 code-review §3 选 L1/L2 档位
+2. 由主 Agent 启动 **Bugbot** subagent（`Diff: uncommitted changes`，Custom Instructions 同 CP-06）
+3. L2 时再由主 Agent 启动 **Security Review**
 4. **禁止**主 Agent 自读 diff 代替 Bugbot
 5. **不需要**请用户手动切换 Cursor 聊天模型（subagent 已是不同 Agent）
-6. **subagent 返回后** — 必须发送 **Reflection 完成**块（code-review §11.3），再进入 CP-05
+6. **subagent 返回后** — 由主 Agent 发送 **Reflection 完成**块（code-review §11.3），再进入 CP-05
 
-**有 Blocker/High：** 先修 → 重跑 harness → 再跑 P1（第 2 轮须标注 `🔄 Reflection · 第 2 轮`）→ 再 CP-05；推荐 **Stop**，勿默认「提交」。
+**有 Blocker/High：** 先修 → 重跑 harness → 再跑 P1（第 2 轮须标注 `🔄 Reflection · 第 2 轮`）→ 再 CP-05；推荐 **Stop**，勿默认「提交」。先修交回研发；重跑与再跑 P1 仍由主 Agent 执行。
 
-**未触发：** CP-05 须写「ℹ️ Reflection · P1 未触发 — 原因：…」。
+**未触发：** 主 Agent 在 CP-05 写「ℹ️ Reflection · P1 未触发 — 原因：…」。
 
 ## 5. CP-05 判据
 
@@ -110,6 +110,9 @@ pnpm test:harness:ci
 | 12 | 档位与路线（快速档） | 已汇报档位与路线；#5 的快速档条件成立；本次改动未命中权限、金额、schema、对外接口；人未提出重判 | 未汇报；#5 不成立仍按快速档建议提交；或改到权限、金额、schema、对外接口仍留在快速档 |
 
 ## 6. CP-05 输出结构
+
+下面由主 Agent 对人输出。测试子 Agent 只把事实写入 `test-plan.md` 并交回，不输出「请你回复」。
+
 
 ```markdown
 📍 阶段 4/5 · 验证完成 · **等待你的下一步指示**
