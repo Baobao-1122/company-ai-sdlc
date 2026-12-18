@@ -1,7 +1,7 @@
 # 提交前 Rules 检测（CP-06 步骤 0）
 
 > 来源：`docs/commit-rules-audit.md` v1.0、`.cursor/skills/sdlc-review` 步骤 0（基准 `8faa9c7`）
-> 目的：不新增规范正文，在 **每次 commit 前** 激活项目已有的 `.cursor/rules` 与 `scripts/check-*.mjs` guard
+> 目的：不新增规范正文，在 **每次 commit 前** 激活项目已有的 `.cursor/rules` 与 `scripts/check-*.mjs` guard；§5、§6 是审查与发布自带的两项提交前检查
 
 ## 1. 命令约定
 
@@ -48,3 +48,25 @@ pnpm guard:sdlc-commit-rules
 - [ ] 在 `package.json` 增加 `guard:sdlc-commit-rules`
 - [ ] 项目 `docs/qa/` 增加一页索引（链到 `.cursor/rules` 与专项 docs），文件名建议 `sdlc-commit-rules.md`
 - [ ] `AGENTS.md` 执行表增加 CP-06 一行
+
+## 5. 提交规模
+
+单次 diff 过大时审查覆盖不全，因此设上限。行数按增加加删除计；锁文件、生成产物可不计，须在审查结论里写明排除了哪些。
+
+| 范围 | 默认上限 | 统计 |
+|---|---|---|
+| 单次 commit | 200 行 | 按本轮审查的范围统计：新文件先 `git add -N <文件>`，再 `git diff HEAD --shortstat -- <本 commit 的文件>`；排除项用 `':!<路径>'` 写进命令 |
+| 单个 PR | 400 行 | `git diff --shortstat origin/<集成分支>...HEAD -- ':!<排除路径>'`（与 pr-review §7 同一基准；无排除项时省略 `--` 及其后） |
+
+- 项目可在 `AGENTS.md` § CP 判断扩展改上限；未写则用默认值
+- 设计拆分时按上限估算，留出审查修复的余量
+- 超过时先按 code-review §7 拆分。确实拆不开的（例如一条规则必须多文件同步改），在 CP-06 步骤 1「具体问题」写一条 Medium，注明行数和理由，由人决定；PR 超过时按 pr-review §5 写进结论与保留项
+
+## 6. 记录文件敏感信息检查
+
+| 项 | 内容 |
+|---|---|
+| 范围 | 本次 diff 涉及的 `.sdlc/specs/<taskId>/runs/`、`.sdlc/ops-log.md`、`docs/incidents/`、`.sdlc/decisions.md`、`.sdlc/lessons.md`，以及 `.sdlc/specs/<taskId>/` 下的交接文件 |
+| 查什么 | 新增行里的连接串、token、密码、cookie、账号、私钥或 pem 路径、主机地址；只允许写环境名或变量名（存放地图 §4.3） |
+| 怎么查 | 有 guard 时由 `guard:sdlc-commit-rules` 扫描；未接入前由审查与发布 Agent 逐文件查看，并把范围写进 Bugbot Custom Instructions |
+| 命中 | 不提交，退回写入方改成环境名或变量名；审查结论只写文件和行号，不复写原值 |

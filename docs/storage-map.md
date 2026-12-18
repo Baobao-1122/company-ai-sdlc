@@ -7,7 +7,8 @@
 
 | 日期 | 版本 | 说明 |
 |---|---|---|
-| 2026-12-18 | v0.1 | 首版：放置判断、四层总览、标准库与项目各自的文件、三条存放规则、两边流动 |
+| 2026-12-18 | v0.12 | §4.3 敏感信息检查指向审查与发布 `commit-rules.md` §6 |
+| 2026-12-18 | v0.11 | §4.3 指向编排能力包的 `decisions.md`、`lessons.md`、`ops-log.md` 模板；`ops-log.md` 范围以编排 `checkpoints.md` CP-10 为准；变更记录统一新在上 |
 | 2026-12-18 | v0.10 | §4.3 补上不同任务先归档、未收尾须人确认，以及标准档、重型档路线确认前不得进入 CP-01 |
 | 2026-12-18 | v0.9 | 路线写出时所有档位创建或续用 task-state；标准档、重型档路线确认前不得进入 CP-01 |
 | 2026-12-18 | v0.8 | 口头补充提前创建 `route.md` 时同步创建 task-state，并在路线写出或 CP-01 后补齐 |
@@ -17,6 +18,7 @@
 | 2026-12-18 | v0.4 | 写法指向编排 `reference/memory.md` |
 | 2026-12-18 | v0.3 | 按第 2 轮审查修订：候选清单写入方指向 §4.2 对应行；项目类型第 7 步前后的落点；`docs/incidents/` 纳入脱敏与提交前检查 |
 | 2026-12-18 | v0.2 | 按审查修订：候选清单的写入方与 §8.2 一致；标准库 `lessons.md`、`evals.md` 只经复盘后人审写入；`ops-log.md` 脱敏与提交前检查同 `runs/`；迁移目录只排除 `backup/`；`AGENTS.md` 受管区段与扩展区分开；`decisions.md` 与扩展区的分工；CP-10 授权以 `ops-log.md` 为正本；接口文档补研发 |
+| 2026-12-18 | v0.1 | 首版：放置判断、四层总览、标准库与项目各自的文件、三条存放规则、两边流动 |
 
 ## 1. 放在哪里：两个判断
 
@@ -76,15 +78,15 @@
 | `.sdlc/history/`、`index.md` | 已完成任务的归档与索引 | 是 |
 | `.sdlc/specs/<taskId>/` | 交接文件，含 `route.md` 里的人工确认、口头补充；CP-10 授权只在 `route.md` 写指向 `ops-log.md` 的条目 | 是 |
 | `.sdlc/specs/<taskId>/runs/` | 子 Agent 运行进度，脱敏 | 是 |
-| `.sdlc/ops-log.md` | 高风险操作的正本：部署、SSH、生产库写入授权。记时间、操作、授权人、回滚方案、结果 | 是 |
+| `.sdlc/ops-log.md` | CP-10 高风险操作授权的正本，例如部署、SSH、生产库写入、DMS 变更、删库；范围以编排 `reference/checkpoints.md` CP-10 为准。记时间、操作、授权人、回滚方案、结果 | 是 |
 | `.sdlc/retros/` | 阶段复盘报告 | 是 |
 | `.sdlc/standard.lock.json`（第 7 步） | 已安装的标准库与资产版本、受管文件指纹；第 7 步起加项目类型（设计稿 §5.5） | 是 |
 | `.sdlc/migration/<日期>/extensions-review.md` 与迁移记录 | 人要审的差异清单、取舍与丢弃理由（设计稿 §12.2、§12.3） | 是 |
 | `.sdlc/migration/<日期>/backup/` | 迁移前的文件备份 | 否 |
 
-**脱敏：** `runs/`、`ops-log.md`、`docs/incidents/`、`decisions.md`、`lessons.md` 与交接文件用同一套要求（设计稿 §3 进度文件脱敏）：连接串、token、密码、cookie、账号、私钥或 pem 路径、主机地址只写环境名或变量名，不写原值。提交前对这些文件做敏感信息检查，命中即不提交；检查由审查与发布 Agent 在 CP-06 执行，步骤在第 3 批补进审查能力包。
+**脱敏：** `runs/`、`ops-log.md`、`docs/incidents/`、`decisions.md`、`lessons.md` 与交接文件用同一套要求（设计稿 §3 进度文件脱敏）：连接串、token、密码、cookie、账号、私钥或 pem 路径、主机地址只写环境名或变量名，不写原值。提交前对这些文件做敏感信息检查，命中即不提交；检查由审查与发布 Agent 在 CP-06 执行，步骤见审查与发布 [reference/commit-rules.md](../agents/review-release/reference/commit-rules.md) §6。
 
-`decisions.md`、`lessons.md` 何时写、怎么写，以及对话何时精简，见编排 [reference/memory.md](../agents/orchestrator/reference/memory.md)。三个文件的模板在第 3 步随编排与审查能力包补上。
+`decisions.md`、`lessons.md` 何时写、怎么写，以及对话何时精简，见编排 [reference/memory.md](../agents/orchestrator/reference/memory.md)。三个文件的模板在编排能力包 `templates/`：[decisions.md](../agents/orchestrator/templates/decisions.md)、[lessons.md](../agents/orchestrator/templates/lessons.md)、[ops-log.md](../agents/orchestrator/templates/ops-log.md)。
 
 ## 5. 个人与工具
 
