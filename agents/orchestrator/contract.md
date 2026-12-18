@@ -17,7 +17,8 @@
 |---|---|
 | `.sdlc/specs/<taskId>/route.md` | [templates/route.md](templates/route.md) |
 | `.sdlc/task-state.yaml` | [templates/task-state.yaml](templates/task-state.yaml)（schemaVersion 2，新增 `specsDir`、`route`；规范见 [reference/task-state.md](reference/task-state.md)） |
-| `.sdlc/decisions.md`、`.sdlc/lessons.md` | 写法见 [reference/memory.md](reference/memory.md) §4、§5；模板随编排能力包补上 |
+| `.sdlc/decisions.md`、`.sdlc/lessons.md` | [templates/decisions.md](templates/decisions.md)、[templates/lessons.md](templates/lessons.md)；写法见 [reference/memory.md](reference/memory.md) §4、§5 |
+| `route.md` 的「CP-10 指向」 | 编排只写指向并核对；`.sdlc/ops-log.md` 正本由执行操作的人或 Agent 按 [templates/ops-log.md](templates/ops-log.md) 写 |
 | `.sdlc/upstream-candidates.md` | CP-09 人答「会」时追加；字段见 [docs/asset-library.md](../../docs/asset-library.md) §5.2 |
 
 ## 完成标准
@@ -26,6 +27,7 @@
 - 标准档、重型档路线含架构 Agent；快速档“快速档说明”齐全
 - 标准档、重型档有人工确认记录
 - 开工检查结果已写入 `route.md` 的「开工检查」表
+- 有 CP-10 操作时，`route.md` 的「CP-10 指向」与 `ops-log.md` 条目一一对应；没有则写「无」
 
 ## 交给
 
