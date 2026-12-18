@@ -17,7 +17,7 @@
 ## 不做
 
 - 不写需求、交互、视觉、架构、代码、测试，不出审查结论
-- 不替人通过检查点；不自动 commit、push、合并
+- 不替人通过检查点；不自动 commit、push；不把功能分支合并进集成分支。叠分支同步按审查与发布 [release-hygiene.md](../review-release/reference/release-hygiene.md) §1，由主对话执行
 
 ## 运行形式
 
