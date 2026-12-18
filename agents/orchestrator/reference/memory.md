@@ -21,7 +21,7 @@
 | 审查得出结论 | `review.md`；编排只把摘要写入 task-state 的 `reflection.*` | 审查与发布 Agent |
 | 未解决的问题 | task-state 的 `blockers` | 编排 |
 | 发现 bug、被打回、被人纠正 | `.sdlc/lessons.md`（§5） | 编排；审查、测试 Agent 报告 |
-| 启动子 Agent 前 | 编排分配序号与文件范围；`runs/` 由该子 Agent 在运行中写（设计稿 §3） | 编排 / 子 Agent |
+| 启动研发、测试子 Agent 前 | 编排分配序号与文件范围；`runs/` 由该子 Agent 在运行中写；审查、检查、复盘、视觉不写 `runs/`（设计稿 §3） | 编排 / 子 Agent |
 | 要跨天或换对话前 | task-state 的 `notes` 写断点与下一步 | 编排 |
 | 外部资料结论，且影响本任务判断 | 当前环节的交接文件，写结论和来源，不贴原文全文 | 该环节负责的 Agent；编排核对 |
 | 尚未形成决定、但影响本任务判断的口头补充 | `route.md` 的「口头补充」。尚未创建时先创建该文件并写入，同时按 task-state §4、§5 处理：同一任务已有 state 则续用，不从模板重建；不同任务先归档（未收尾须先经人确认），再创建并写入 `taskId` 与 `specsDir`。路线写出时所有档位都创建或续用 task-state，写入 `taskId`、`specsDir`、`route`；快速档同时补齐范围与验收，并设 `cp.cp01: skipped`、`cp.cp02: skipped`、`stage: implement`；标准档、重型档在 CP-01 补齐范围与验收。`notes` 仍只写断点和下一步；`blockers` 只记真正阻塞 | 编排 |

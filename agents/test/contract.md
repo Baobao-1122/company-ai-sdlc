@@ -8,7 +8,7 @@
 | `interaction.md`、`visual.md` | 页面状态、视觉验收点（A 类项目，路线经过时） |
 | `architecture.md` | 只读对账计划、migration 计划（标准档、重型档） |
 | `tasks.md` | 各任务验证命令（标准档、重型档） |
-| `route.md` 的“快速档说明” | 快速档的验收标准与验证命令，替代 `requirements.md`、`tasks.md` |
+| `route.md` 的“快速档说明” | 快速档的验收标准与验证命令，替代 `requirements.md`、`tasks.md`；「文档期清单」一行写明人是否同意用清单代替 harness |
 | 代码 diff | 被测对象 |
 
 ## 产出
@@ -16,6 +16,7 @@
 | 文件 | 模板 |
 |---|---|
 | `.sdlc/specs/<taskId>/test-plan.md` | [templates/test-plan.md](templates/test-plan.md) |
+| `.sdlc/specs/<taskId>/runs/<环节>-<序号>.md` | 每步追加一行，结束时写结束行；发现问题即写入并交回主对话，不直接问人 |
 
 ## 完成标准
 
