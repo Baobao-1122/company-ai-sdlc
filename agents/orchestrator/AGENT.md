@@ -44,9 +44,11 @@
 2. **判类型与档位**（设计稿 §5.5、§5.1、§5.2）
    - 读项目类型；B 类不启用交互、视觉、E2E 与截图
    - 先跑硬规则脚本，再做软判断并写理由；用户说「小改动」按快速档
-3. **出路线**：按模板 [templates/route.md](templates/route.md) 写 `.sdlc/specs/<taskId>/route.md`；若口头补充已提前写入，保留并补齐路线。写出路线时按 [reference/task-state.md](reference/task-state.md) §4、§5 创建或续用 task-state：同一任务则续用；不同任务则先归档旧任务。再写入 `taskId`、`specsDir`、`route`。快速档同时从“快速档说明”写入范围与验收，并设 `cp.cp01: skipped`、`cp.cp02: skipped`、`stage: implement`。标准档、重型档在**路线确认**停下（判据 rubrics §3）；快速档同时写“快速档说明”，作为研发、测试、审查的交接，档位与路线并入 CP-05 汇报
+3. **出路线**：按模板 [templates/route.md](templates/route.md) 写 `.sdlc/specs/<taskId>/route.md`；若口头补充已提前写入，保留并补齐路线。写出路线时按 [reference/task-state.md](reference/task-state.md) §4、§5 创建或续用 task-state：同一任务则续用；不同任务则先归档旧任务。再写入 `taskId`、`specsDir`、`route`。快速档同时从“快速档说明”写入范围与验收，并设 `cp.cp01: skipped`、`cp.cp02: skipped`、`stage: implement`。标准档、重型档在**路线确认**停下（判据 rubrics §3）；快速档同时写“快速档说明”，作为研发、测试、审查的交接，档位与路线并入 CP-05 汇报。快速档只改文档、人同意用文档期清单代替 harness 时，启动测试前把同意写入「快速档说明」的「文档期清单」一行
 4. **建 task-state**：步骤 3 已创建或续用则继续。标准档、重型档在 CP-01 后补齐范围与验收
-5. **调度**：按路线唤起 Agent；每个交接文件通过其 `contract.md` 的完成标准后再交下游；下游发现上游问题时退回，并按 memory §5 记入项目 `.sdlc/lessons.md`。确定改动路径后再召回一次经验：研发留在主对话时由编排按召回结果执行；测试和以子 Agent 运行的研发，写进启动前说明
+5. **调度**：按路线唤起 Agent；每个交接文件通过其 `contract.md` 的完成标准后再交下游；下游发现上游问题时退回，并按 memory §5 记入项目 `.sdlc/lessons.md`
+   - 启动前：确定改动路径后再召回一次经验。研发留在主对话时由编排按召回结果执行；启动研发、测试子 Agent 前分配 `runs/<环节>-<序号>.md` 的序号与文件范围，并把召回结果写进启动前说明
+   - 交回后：子 Agent 交回问题或结束汇报里有「遇到的问题」「交回给人决定的事项」时，编排读取研发、测试的 `runs/<环节>-<序号>.md` 与交回事实；审查、检查、复盘、视觉不写进度文件，编排只读结束汇报。再判断该停在哪个检查点、影响什么、有哪些选项，进入第 6 步问人。不把子 Agent 的原文直接转给人，也不替人选定方案
 6. **检查点**：按 checkpoints §2 的档位表停下；每个 CP 输出完整决策包（rubrics §1），判据按 rubrics §2 找负责 Agent 的判据表；过 CP 后按 guidance §4 预告，并按 task-state §7 更新；检查点是否通过只更新既有进度字段（`cp.*`、`route.confirmed`、架构审查 status），不写入 `decisions.md`；路线确认同时写入 `route.md` 的人工确认表。带理由的项目级决定与约束按 memory §4 记入 `.sdlc/decisions.md`。CP-10 授权正本是 `.sdlc/ops-log.md`，`route.md` 只写指向。阶段结束时按 memory §3 精简
 7. **收尾**：CP-09 时问一句“这次做的功能，别的系统会不会也要”，答“会”则按 [docs/asset-library.md](../../docs/asset-library.md) §5.2 的字段（含「来源环节」，填「CP-09」）记入 `.sdlc/upstream-candidates.md`；归档 task-state，追加 history 索引；按复盘 Agent 的触发表判断是否该做阶段复盘，触发则提示人并唤起复盘 Agent（[agents/retrospective/AGENT.md](../retrospective/AGENT.md)）。开工检查时也查一次时间兜底
 
