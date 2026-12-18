@@ -30,7 +30,7 @@ AI：宣布阶段 → 执行 → 到达 CP → 主动提问 + 给出回复选项
 
 **先讨论、后对齐：** 见 [checkpoints.md](checkpoints.md) §4。
 
-**新 Chat / 「续任务」：** 第一句 Read task-state 和 history 索引并汇报断点（[task-state.md](task-state.md) §3、§8）。
+**新 Chat / 「续任务」：** 第一句 Read task-state、history 索引、`.sdlc/decisions.md`、`.sdlc/ops-log.md`；有 `specsDir` 时再读其中影响判断的交接文件，没有 `specsDir` 但 `route.md` 已存在时仍读这一份。并汇报断点（[task-state.md](task-state.md) §3、§8）；核对 git 后先列「我理解的当前约束和下一步」：当前约束只取 `decisions.md` 里状态为「有效」的条目，「待确认」单独列出并写明尚未生效。不对由人纠正，对的不用回复；待确认不因人不回复而生效（[memory.md](memory.md) §3.3）。
 
 ## 3. 阶段进度条（每条回复开头）
 
@@ -69,7 +69,7 @@ AI：宣布阶段 → 执行 → 到达 CP → 主动提问 + 给出回复选项
 
 ## 5. 人工无需介入的时段（主动说明）
 
-进入阶段 3 且 CP-02 已通过时：
+标准档、重型档进入阶段 3 且 CP-02 已通过时：
 
 ```markdown
 📍 阶段 3/5 · 编码实现
@@ -78,7 +78,18 @@ AI：宣布阶段 → 执行 → 到达 CP → 主动提问 + 给出回复选项
 **预计下次需要你介入：** 验证与 Reflection 完成后 **CP-05**
 ```
 
-这段以 CP-02 已通过为前提，只用于标准档、重型档。快速档命中测试 [verify-order.md](../../test/reference/verify-order.md) §1 的退回条件时，不跑 migration、对账、harness、P1 和安全冒烟，交编排重判。
+这段以 CP-02 已通过为前提，只用于标准档、重型档。
+
+快速档在路线写出并进入 `stage: implement` 时：
+
+```markdown
+📍 阶段 3/5 · 编码实现
+
+**接下来我会自动完成（无需你回复）：** 先核对测试 verify-order §1；未命中才按“快速档说明”改已列文件并跑验证命令 → 若命中 P1，先发 **`🔄 Reflection · P1` 开场话术** 再跑 Bugbot
+**预计下次需要你介入：** 验证完成后 **CP-05**（一并汇报档位与路线）。只改文档时，启动测试前会先问你是否用文档期清单代替 harness。命中 §1 时不改代码，交编排重判
+```
+
+快速档命中测试 [verify-order.md](../../test/reference/verify-order.md) §1 的退回条件时，不改代码，也不跑 migration、对账、harness、P1 和安全冒烟，交编排重判。
 
 验证链的完整顺序与失败处理由测试 Agent 负责，见 [agents/test/reference/verify-order.md](../../test/reference/verify-order.md)。
 
@@ -125,4 +136,4 @@ AI：宣布阶段 → 执行 → 到达 CP → 主动提问 + 给出回复选项
 3. CP 处 **开放式**「你觉得呢？」— 必须给编号选项
 4. 跳过 CP 预告（进入阶段 3 不说明何时再找人）
 5. 用户未回复就进入下一阶段
-6. 把讨论中的「可以」当成 CP-01 或 CP-02 通过；CP-01 前改代码、migration 或数据库
+6. 把讨论中的「可以」当成 CP-01 或 CP-02 通过；标准档、重型档在 CP-01 前改代码、migration 或数据库。快速档跳过 CP-01，路线写出且未命中退回条件后可改已列文件，仍须 CP-05 与 CP-06
