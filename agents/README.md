@@ -35,6 +35,38 @@ agents/<agent>/
 
 机器检查脚本建成后放 `checks/`；在此之前，检查项列在各 `AGENT.md` 的“检查”表。
 
+## 写作约定
+
+各层只写自己该写的内容。一条规则只在负责文件里写全；其他地方只写「何时读 + 去哪读」，不重述正文。
+
+| 层 | 写什么 | 不写什么 |
+|---|---|---|
+| 一直生效的 Rule | 红线正文，以及指向能力包的入口 | 环节步骤、判据表 |
+| `AGENT.md` | 职责、步骤；每步一句，细则用指向 | 规则全文、完成标准清单 |
+| `contract.md` | 读入与产出的文件名、可勾选的完成标准 | 怎么做 |
+| `reference/` | 该环节规则全文、判据表、输出格式 | 其他 Agent 负责的规则正文 |
+| 项目 memory（`decisions.md`、`lessons.md`） | 本项目的决定与经验 | 标准库规则正文 |
+| 设计稿 | 为什么这样定；机制尚未落地时的细则 | 已落地后的规则正文（改为指向能力包） |
+
+跨 Agent 的主题，归**执行该判断的 Agent**。改规则前先查主题负责文件表，只改负责文件，其余改指向。
+
+### 主题负责文件表
+
+| 主题 | 负责文件 | 其他地方 |
+|---|---|---|
+| 文档期清单 | [test/reference/doc-phase-checklist.md](test/reference/doc-phase-checklist.md) | 编排启动测试前、架构 CP-02 推荐：何时读 + 指向 |
+| `runs/` 与交回 | 设计稿 §3「子 Agent 运行可见性」（待第 3 步落地入口） | 能力包只写原则和「待第 3 步」 |
+| task-state | [orchestrator/reference/task-state.md](orchestrator/reference/task-state.md) | 其余写指向 |
+| 红线 | 对应 Rule（`data-redlines`、`security-baseline`、`ci-security`、`git-commit`） | 能力包只写「遵守 X 红线（Rule）」+ 本环节何时检查 |
+| 提交与 PR 规模 | [review-release/reference/commit-rules.md](review-release/reference/commit-rules.md) §5 | PR 审查写指向 |
+| 经验记录 | [orchestrator/reference/memory.md](orchestrator/reference/memory.md) §5 | 审查只核对是否齐全 |
+| 审查范围与退出 | [review-release/reference/code-review.md](review-release/reference/code-review.md) §12 | P1、PR 审查写指向 |
+| 检查点与回复选项 | [orchestrator/reference/checkpoints.md](orchestrator/reference/checkpoints.md) | 各 Agent 只写何时停、指向该表 |
+| 叠分支同步 | [review-release/reference/release-hygiene.md](review-release/reference/release-hygiene.md) §1 | 编排与审查步骤写指向 |
+| 修复只改问题本身 | [development/reference/implement.md](development/reference/implement.md) §5 | 新增规则时的停顿与回复指向 checkpoints CP-04 |
+
+机制还没落地时，由设计稿负责细则。落地时把细则搬进能力包，设计稿改成指向。
+
 ## 项目类型
 
 | 类型 | 说明 | 不启用 |
@@ -52,3 +84,4 @@ agents/<agent>/
 4. **红线不在能力包里**：数据红线、安全基线、CI 安全、提交规范保持一直生效的 Rule，能力包只引用。
 5. **能力包只放环节做法**：某类系统功能、技术栈或行业的做法进资产库（[docs/asset-library.md](../docs/asset-library.md) §2）；项目专属内容不进标准库。
 6. **来源只写代号**：经验与评测的来源写项目代号与任务序号，不写真实项目名、任务名、地名（同上 §6）。
+7. **改规则前先查负责文件**：按上面「主题负责文件表」找到负责文件，只改那一处；其他地方只改指向。
