@@ -48,7 +48,7 @@
 | **CP-05** | 实现+验证后 | 标准档、重型档：编码完成且验证命令已有明确结果；涉及 schema 时数据库变更链已执行或已确认环境阻塞；命中数据影响面时已完成只读对账并给出结论与问题；改 API/安全面时已完成**安全冒烟**。快速档未命中 §1：编码完成、验证命令有结果，并附档位与路线。快速档改了 schema，命中数据影响面，或改到权限、金额、对外接口：不补跑变更链、对账、harness、P1、安全冒烟，退回重判，不要求先写上「已退回」（测试 `verify-order.md` §1、§5 #9、#12）。任何档位都**无擅自写生产库** | **停止**；汇报结果，任一步失败时推荐 **Stop** | 「提交」/「继续改：…」/「下一项」/「暂停」 |
 | **CP-06** | **每次 commit 前** | ① Code Review ② commit 计划 | 标准档、重型档**两步都停**；快速档合为一步；见审查与发布 [code-review.md](../../review-release/reference/code-review.md) | 步骤1：「确认提交/先修/忽略」步骤2：「确认提交」 |
 | **CP-07** | 推送前 | 任何 `git push` 前 | 汇报分支与远端 | 「推送」 |
-| **CP-08** | 合并 dev / PR | merge、PR merge、push dev 前 | 按审查与发布 [pr-review.md](../../review-release/reference/pr-review.md)：Bugbot 整分支 diff，输出 PR 审查结论；命中项目声明的可验算业务结果时写出人工判断块并停下 | 未命中：「去 GitHub Merge」/「先修 PR」。命中：先「口径接受」或「口径不接受：…」 |
+| **CP-08** | 合并 dev / PR | merge、PR merge、push dev 前 | 按审查与发布 [pr-review.md](../../review-release/reference/pr-review.md)：Bugbot 整分支 diff，输出 PR 审查结论；命中项目声明的可验算业务结果时写出人工判断块并停下 | 按 [pr-review.md](../../review-release/reference/pr-review.md) §6.2 |
 | **CP-09** | 下一需求项 | 当前任务在 CP-05 已完成 | **停止**；问一句复用候选（见编排 `AGENT.md` 步骤 7）；用户指定下一项后，先归档当前 task-state（见 [task-state.md](task-state.md) §5），再从开工检查开始 | 「做下一项 FU-xxx」 |
 | **CP-10** | 高风险操作 | deploy、SSH、**生产库写操作**、DMS 变更、删库 | **停止** | 负责人明确授权 |
 

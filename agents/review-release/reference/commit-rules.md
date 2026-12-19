@@ -60,13 +60,14 @@ pnpm guard:sdlc-commit-rules
 
 - 项目可在 `AGENTS.md` § CP 判断扩展改上限；未写则用默认值
 - 设计拆分时按上限估算，留出审查修复的余量
-- 超过时先按 code-review §7 拆分。确实拆不开的（例如一条规则必须多文件同步改），在 CP-06 步骤 1「具体问题」写一条 Medium，注明行数和理由，由人决定；PR 超过时按 pr-review §5 写进结论与保留项
+- 超过时先拆分，方法见 `web-git-commit-standard` 的拆分提交工作流（资产库技术栈层，同 code-review §5.4；第 2b 步入库后改指向入库后的提交规范）
+- 确实拆不开的（例如一条规则必须多文件同步改），注明行数和理由。级别：写明行数与理由记 Medium，由人决定；未写明记 High。commit 写进 CP-06 步骤 1「具体问题」；PR 写进 pr-review §5 结论与保留项
 
 ## 6. 记录文件敏感信息检查
 
 | 项 | 内容 |
 |---|---|
 | 范围 | 本次 diff 涉及的 `.sdlc/specs/<taskId>/runs/`、`.sdlc/ops-log.md`、`docs/incidents/`、`.sdlc/decisions.md`、`.sdlc/lessons.md`，以及 `.sdlc/specs/<taskId>/` 下的交接文件 |
-| 查什么 | 新增行里的连接串、token、密码、cookie、账号、私钥或 pem 路径、主机地址；只允许写环境名或变量名（存放地图 §4.3） |
+| 查什么 | 范围内文件的全文（不只本次新增行）里的连接串、token、密码、cookie、账号、私钥或 pem 路径、主机地址；只允许写环境名或变量名（存放地图 §4.3） |
 | 怎么查 | 有 guard 时由 `guard:sdlc-commit-rules` 扫描；未接入前由审查与发布 Agent 逐文件查看，并把范围写进 Bugbot Custom Instructions |
 | 命中 | 不提交，退回写入方改成环境名或变量名；审查结论只写文件和行号，不复写原值 |
