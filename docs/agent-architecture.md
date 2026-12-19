@@ -1,7 +1,7 @@
 # AI-Native 研发流程：多 Agent 架构设计
 
 > **文档 ID：** `AGENT-ARCH-v0`
-> **状态：** 设计草稿。未过 CP-01，不改 Rule、Skill、脚本
+> **状态：** 设计稿。过渡期以旧流程为准，合入 `main` 前不改现行 Rule、Skill、脚本
 > **受众：** 标准库维护人、各业务项目负责人、Cursor Agent
 > **关系：** 本文定义新流程的形态；[ai-native-optimization.md](ai-native-optimization.md) 中的同步、资产库、分档、规格目录等机制，作为本文的配套能力
 
@@ -341,9 +341,9 @@ agents/<agent>/
 
 ## 9. 红线与机器拦截
 
-- **一直生效的 Rule 只留红线**：数据红线（无 CP-10 授权禁止对生产库做任何写操作；校验、对账一律只读，含非生产的业务表；非生产验收库仅按 migration 链与测试需要读写，以 `data-redlines.mdc` 为准）、安全基线、CI 安全、提交规范（每次 commit 前必须 Code Review；危险 git 操作逐项确认，见下一条）。项目可追加项目级红线（如 mock 数据写库隔离），写在 `AGENTS.md` 的项目扩展区（[storage-map.md](storage-map.md) §4.1）。其余规则进入各 Agent 能力包，按需加载。
-- **危险 git 操作逐项确认**（切换后写入 `git-commit` 受管区段，第 7 步）：`git restore .`、`git checkout -- .`、`git clean`、`git stash` 后丢弃、`git reset --hard`、`git worktree remove`、`git branch -D`、`git push --delete`、`git push --force`。执行前先列出会丢弃的文件或会删除的分支，人逐项点名后才执行，执行前在仓库外留备份；未提交改动默认是进行中的工作，不当作脏数据。哪些分支、工作区受保护由项目写在 `AGENTS.md` 项目扩展区（本仓库为重构分支与工作区，见覆盖表 §6）。
-- **Cursor 钩子**：用 `beforeShellExecution` 拦截危险命令，如在受保护分支 commit、命令中带生产库连接、对生产库执行写语句，以及上一条的危险 git 操作。钩子设 `failClosed: true`，钩子出错时也拦截。
+- **一直生效的 Rule 只留红线**：数据红线（无 CP-10 授权禁止对生产库做任何写操作；校验、对账一律只读，含非生产的业务表；非生产验收库仅按 migration 链与测试需要读写，以 `data-redlines.mdc` 为准）、安全基线、CI 安全（按路径生效）、提交规范（每次 commit 前必须 Code Review；危险 git 操作逐项确认，见下一条）。项目可追加项目级红线（如 mock 数据写库隔离），写在 `AGENTS.md` 的项目扩展区（[storage-map.md](storage-map.md) §4.1）。其余规则进入各 Agent 能力包，按需加载。
+- **危险 git 操作逐项确认**（切换后写入 `git-commit` 受管区段，第 7 步）：`git restore .`、`git checkout -- .`、`git clean`、`git stash` 后丢弃、`git reset --hard`、`git worktree remove`、`git branch -D`、`git push --delete`、`git push --force`、`git push -f`。执行前先列出将受影响的对象：会丢弃的文件、会删除的分支、会移除的工作区、会改写的远程历史；人逐项点名后才执行，执行前在仓库外留备份；未提交改动默认是进行中的工作，不当作脏数据。哪些分支、工作区受保护由项目写在 `AGENTS.md` 项目扩展区（本仓库为重构分支与工作区，见 [ai-native-migration-coverage.md](ai-native-migration-coverage.md) §6）。
+- **Cursor 钩子**：用 `beforeShellExecution` 拦截危险命令，如在受保护分支 commit、命令中带生产库连接、对生产库执行写语句。上一条的危险 git 操作改为提示并停下，等人逐项点名。钩子设 `failClosed: true`，钩子出错时也拦截。
 - **子 Agent 只读**：审查类与复盘子 Agent 设 `readonly: true`；架构审查沿用“前后比对 `git status`，越权改动还原并作废”的做法。
 - **子 Agent 权限启动时定死**（借鉴 DeepSeek Harness）：权限与模型在启动时按计划设定，运行中不得放宽；遇到权限不够或范围外的需要时，不重试、不绕行，把限制写进结果交回主对话，由主对话决定或问人。
 - **授权一次一批**（借鉴 DeepSeek Harness）：人工授权只对所批的那一次操作有效，不设“以后都允许”；拿不到明确答复时按拒绝处理。CP-10 等高风险授权逐次取得。本条管权限放宽与高风险操作。模型升级（§5.7）只影响花费，授权写在本任务的模型计划里，只对本任务有效，任务结束即失效；本任务没有这份授权则不升级。快速档的这份授权由项目默认计划生成，不用每个任务再问一次。
@@ -361,10 +361,11 @@ agents/<agent>/
 
 | 旧文件 | 去向 | 方式 |
 |---|---|---|
-| `data-redlines.mdc`、`security-baseline.mdc`、`ci-security.mdc` | 一直生效的红线 | 原样复制 |
+| `data-redlines.mdc`、`security-baseline.mdc` | 一直生效的红线 | 原样复制 |
+| `ci-security.mdc` | 按路径生效的红线 | 原样复制 |
 | `sdlc-workflow.mdc` | 编排入口 Rule | 重写：只保留“开工先交给编排”与检查点总规则，细则移入编排能力包 |
 | `general-principles.mdc`、`docs-sync.mdc` | 研发能力包；按路径挂载 | 复制后改为按路径生效 |
-| `git-commit.mdc` | 一直生效的红线 | 原样复制；保持一直生效，不改为按需加载 |
+| `git-commit.mdc` | 一直生效的红线 | 原样复制；保持一直生效，不改为按需加载；第 7 步写入危险 git 操作逐项确认 |
 | `nextjs-middleware-response.mdc` | 技术栈层资产 | 复制，按路径挂载 |
 
 ### 10.2 Skill
@@ -420,7 +421,7 @@ agents/<agent>/
 | 4 | 测试 Agent 独立：从验收标准出用例、与研发分开运行；按阶段定义测试范围 | 每条验收标准有对应用例 |
 | 5 | 新建交互、视觉（先合为产品设计 Agent），从试点项目提炼首批资产（[asset-library.md](asset-library.md) §8.5） | 新页面需求有交互稿与视觉约定 |
 | 6 | 提升闭环与评测：候选清单、复盘 Agent 首次阶段复盘、各 Agent 评测集、度量（按模型分开统计，与所用工具的用量记录核对）；评估回放工具（如 DeepSeek Harness 稳定版，隔离环境） | 改能力包前能回放评测 |
-| 7 | 同步与迁移：锁定文件、安装升级命令、漂移检查（见 ai-native-optimization §3.5）；迁移脚本（§12.3）；模型档位写入项目配置，入口按模型计划安装；授权一次一批（§9）；安装命令按工具选择入口集（先只实现 Cursor），红线正文只留一份，能力包中的工具专有写法清零（§4.3） | 业务项目一条命令安装与升级；试点项目完成迁移 |
+| 7 | 同步与迁移：锁定文件、安装升级命令、漂移检查（见 ai-native-optimization §3.5）；迁移脚本（§12.3）；模型档位写入项目配置，入口按模型计划安装；授权一次一批（§9）；危险 git 操作写入 `git-commit` 受管区段（§9）；安装命令按工具选择入口集（先只实现 Cursor），红线正文只留一份，能力包中的工具专有写法清零（§4.3） | 业务项目一条命令安装与升级；试点项目完成迁移 |
 
 ### 11.2 待定问题
 
@@ -531,6 +532,7 @@ agents/<agent>/
 
 | 日期 | 版本 | 说明 |
 |------|------|------|
+| 2026-12-19 | v0.32 | 按 D32、D38～D42 修订：CI 安全改为按路径生效；危险 git 列出对象与钩子措辞；补文件名与 `git push -f`；§10.1、§11.1 与 §9 对齐；文首状态去掉过时的「未过 CP-01」 |
 | 2026-12-19 | v0.31 | v0.30 日期改为提交日 |
 | 2026-12-19 | v0.30 | §9 新增危险 git 操作逐项确认（切换后归 `git-commit` 受管区段，受保护分支由项目扩展区声明）；钩子拦截示例同步 |
 | 2026-12-18 | v0.29 | §6 写明路线写出时所有档位创建或续用 task-state；标准档、重型档路线确认前不得进入 CP-01 |
