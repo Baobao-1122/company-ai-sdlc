@@ -131,6 +131,8 @@ pnpm test:harness:ci
 ### P1 预 Review
 - 快速档已命中 §1：写「不适用」，不补跑 harness 和 P1。不要求先写上「已退回」
 - 未命中 §1：触发：是 / 否（否须写原因）· 档位 · 结论 ✅/⚠️/❌ · 本次引入问题数 · 既有问题另列（code-review §12）· commit 前仍须 CP-06
+### 复发待人看
+无 / L-xxx（编排 [memory.md](../../orchestrator/reference/memory.md) §5.4）
 ### Harness 与手动验收
 | 命令 | 结果 | 说明 |
 ### 如何手动验收

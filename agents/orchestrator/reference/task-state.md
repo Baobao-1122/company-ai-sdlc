@@ -28,7 +28,7 @@ v2 在 v1 基础上新增 `specsDir`、`route`；v1 实例缺这两个字段时�
 | `drafts` | object[] | CP-01 确认的设计草稿：`path`、`summary`。没有草稿为 `[]`（见 [checkpoints.md](checkpoints.md) §4） |
 | `previousTask` | object \| null | 上一个任务：`path`（归档文件）、`handoff`（交给本任务的尾巴，如未提交的代码；没有写「无」）。第一个任务为 `null` |
 | `context` | object[] | 本任务要读的背景文档：`path`、`why`（一句话：读它要知道什么）。只列和本任务有关的，按需读（见 §3） |
-| `cp.*` | enum | `pending` \| `passed` \| `skipped` |
+| `cp.*` | enum | `pending` \| `passed` \| `skipped`。`cp.design` 为设计确认（交互/视觉，[checkpoints.md](checkpoints.md) §2）；实例缺这一项，或现已适用设计确认但仍为 `skipped` 时，按 `pending` 处理 |
 | `verify.*` | mixed | harness、对账、P1 audit 等客观门禁 |
 | `reflection.*` | mixed | P1 / CP-06 结论摘要（非完整 Bugbot 日志） |
 | `blockers` | string[] | 非空 → Agent 默认推荐 Stop |
@@ -56,13 +56,17 @@ v2 在 v1 基础上新增 `specsDir`、`route`；v1 实例缺这两个字段时�
 
 ## 4. 创建
 
+创建与续用规则只写在本节，别处写指向。
+
 | 时机 | 动作 |
 |------|------|
-| 口头补充须提前创建 `route.md` 时 | 若已有 task-state：同一任务则续用，只补写 `route.md`，不从模板重建。不同任务则先按 §5 归档。未收尾任务须先经人确认收尾或挂起。尚无 state 或归档之后，才从模板创建，填入 `taskId`、`branch`、`specsDir`、`stage`、`previousTask`、`context`；`route`、`scope`、`acceptance` 可先空；`drafts` 保持 `[]` |
-| 路线写出后（所有档位） | 尚未创建则先按 §5 归档旧任务，再从模板创建并填入 `taskId`、`branch`、`specsDir`、`route`、`stage`、`previousTask`、`context`。已提前创建则续用并写入 `route`。快速档同时从“快速档说明”写入 `scope`、`acceptance`，并设 `cp.cp01: skipped`、`cp.cp02: skipped`、`stage: implement`。标准档、重型档此时 `scope`、`acceptance` 可先空，CP-01 输出对齐表后再写；`drafts` 在 CP-01 确认后再写 |
+| 口头补充须提前创建 `route.md` 时 | 若已有 task-state：同一任务则续用，只补写 `route.md`，不从模板重建。不同任务则先按 §5 归档。尚无 state 或归档之后，才从模板创建，填入 `taskId`、`branch`、`specsDir`、`stage`、`previousTask`、`context`；`route`、`scope`、`acceptance` 可先空；`drafts` 保持 `[]` |
+| 路线写出后（所有档位） | 尚未创建则先按 §5 归档旧任务（同一任务不归档），再从模板创建并填入 `taskId`、`branch`、`specsDir`、`route`、`stage`、`previousTask`、`context`。已提前创建则续用并写入 `route`。快速档、B 类时设 `cp.design: skipped`。标准档此时保持 `pending`，CP-01 确认后再按是否改界面重写；重型档 A 类保持 `pending`。快速档同时从“快速档说明”写入 `scope`、`acceptance`，并设 `cp.cp01: skipped`、`cp.cp02: skipped`、`stage: implement`。标准档、重型档此时 `scope`、`acceptance` 可先空，CP-01 输出对齐表后再写；`drafts` 在 CP-01 确认后再写 |
 | 用户明确「小改动」 | 按快速档处理：同一任务则续用；不同任务则先按 §5 归档。再按上一行创建或续用，写入 `taskId`、`specsDir`、`route`，并在 `notes` 写明理由 |
 
 ## 5. 归档（不覆盖、不删除）
+
+旧任务未收尾（编排 [AGENT.md](../AGENT.md) 步骤 1 的三种情况）时，须先经人确认收尾或挂起，再归档。
 
 创建前若 `.sdlc/task-state.yaml` 已存在且 `taskId` 不同，先把它**移动**到 `.sdlc/history/{taskId}-{YYYYMMDD}.yaml`（日期取移动当天；同名已存在时加 `-2`、`-3`），再从模板创建。
 
@@ -94,11 +98,12 @@ v2 在 v1 基础上新增 `specsDir`、`route`；v1 实例缺这两个字段时�
 | 事件 | 字段 |
 |------|------|
 | 创建任务 | 全文件初始化 |
-| 路线写出 | `route.projectType`、`route.tier`；快速档同时 `scope`、`acceptance`，`cp.cp01: skipped`、`cp.cp02: skipped`、`stage: implement` |
+| 路线写出 | `route.projectType`、`route.tier`；快速档、B 类时 `cp.design: skipped`；标准档保持 `pending`，CP-01 后再按是否改界面重写；快速档同时 `scope`、`acceptance`，`cp.cp01: skipped`、`cp.cp02: skipped`、`stage: implement` |
 | 路线确认通过 | `route.confirmed: true` |
-| CP-01「确认」 | `cp.cp01: passed`，`stage: design`，`drafts` 按确认的清单写入 |
+| CP-01「确认」 | `cp.cp01: passed`，`stage: design`，`drafts` 按确认的清单写入；按已确认范围重写 `cp.design`：适用设计确认则 `pending`，否则 `skipped` |
 | CP-01 跳过（快速档、小改动） | `cp.cp01: skipped`、`cp.cp02: skipped`、`stage: implement`，`notes` 理由 |
-| 快速档退回重判、升为标准档或重型档 | 随新路线写 `route.tier`；`cp.cp01: pending`、`cp.cp02: pending`、`cp.cp05: pending`、`stage: requirements`，`route.confirmed: false`，`verify.*` 与 `reflection.*` 回到模板初始值，`notes` 写原因 |
+| 快速档退回重判、升为标准档或重型档 | 随新路线写 `route.tier`；`cp.cp01: pending`、`cp.cp02: pending`、`cp.cp05: pending`、`stage: requirements`，`route.confirmed: false`；新路线适用设计确认时 `cp.design: pending`，否则 `skipped`；`verify.*` 与 `reflection.*` 回到模板初始值；`scope`、`acceptance` 清空，CP-01 后按 `requirements.md` 重写；已有的 `test-plan.md`、`review.md` 不删除，文件开头标「作废：升档前的快速档产物」。退回原因按 [memory.md](memory.md) §5 记入 `.sdlc/lessons.md`，`notes` 只留断点和下一步 |
+| 设计确认「确认设计」 | `cp.design: passed` |
 | 架构审查「通过」 | `extensions.architectureReview.status: pending_confirm` |
 | 用户「确认通过」 | `extensions.architectureReview.status: reviewed`，然后才可输出 CP-02 |
 | 架构审查「要改」 | `extensions.architectureReview.status: changes_requested` |
@@ -150,12 +155,16 @@ Task State 是 Agent 维护的任务档案。人工介入点仍是 CP，不新�
 **建议下一步：** …（按 stage + cp + verify 推断）
 ```
 
+从上往下逐行核对，多行同时成立时取第一行。
+
 | state 条件 | 建议下一步 |
 |------------|-----------|
+| 用户提的新任务与 state 的 `taskId` 不同 | 先汇报旧任务断点；用户确认切换后按 §5 归档，不覆盖 |
 | `route` 缺失，或 `route.tier` 为空 | 先判档（v1 实例，或口头补充提前创建、路线尚未写出） |
 | `route.tier` 为 standard 或 heavy，且 `cp.cp01: skipped` 或 `cp.cp02: skipped` | 按 §7「快速档退回重判、升为标准档或重型档」重置，再走路线确认，不得进入编码 |
 | 标准档、重型档 `route.tier` 已写出且 `route.confirmed` 不为 true | 停在路线确认，等人确认。不得进入 CP-01 |
 | `stage: requirements` 且 `cp.cp01: pending`，且标准档、重型档的 `route.confirmed` 为 true | 继续 CP-01 或等人确认 |
+| `cp.cp01: passed`，适用设计确认（仅 A 类：标准档改到界面时，或重型档），且 `cp.design` 不为 `passed` | 继续交互、视觉，或停在设计确认等人「确认设计」。不得进入架构审查或 CP-02 |
 | `extensions.architectureReview.status: pending_confirm` 且 `cp.cp02: pending` | 停在架构审查，等用户「确认通过」。不得输出 CP-02 |
 | `extensions.architectureReview.status: changes_requested` 且 `cp.cp02: pending` | 停在架构审查，等用户「按审查改方案」或「维持方案」。不得输出 CP-02 |
 | `extensions.architectureReview.status: revising` 且 `cp.cp02: pending` | 用户已选「按审查改方案」。继续改方案并再审，不得再次询问该选择，不得输出 CP-02 |
@@ -167,7 +176,6 @@ Task State 是 Agent 维护的任务档案。人工介入点仍是 CP，不新�
 | `stage: verify` 且 `harnessPass: null` | 跑 harness / 对账。快速档须未命中上面的 §1；标准档、重型档按完整验证顺序执行 |
 | `harnessPass: true` 且 `cp.cp05: pending` | CP-05 汇报 |
 | 用户已说「提交」且 `cp.cp06: pending` | CP-06 Reflection + commit |
-| 用户提的新任务与 state 的 `taskId` 不同 | 先汇报旧任务断点；用户确认切换后按 §5 归档，不覆盖 |
 
 ## 9. 项目 extensions
 

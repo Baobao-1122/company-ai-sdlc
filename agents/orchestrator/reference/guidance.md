@@ -89,7 +89,7 @@ AI：宣布阶段 → 执行 → 到达 CP → 主动提问 + 给出回复选项
 **预计下次需要你介入：** 验证完成后 **CP-05**（一并汇报档位与路线）。只改文档时，启动测试前会先问你是否用文档期清单代替 harness。命中 §1 时不改代码，交编排重判
 ```
 
-快速档命中测试 [verify-order.md](../../test/reference/verify-order.md) §1 的退回条件时，不改代码，也不跑 migration、对账、harness、P1 和安全冒烟，交编排重判。
+快速档命中测试 [verify-order.md](../../test/reference/verify-order.md) §1 的退回条件时，不改代码，也不跑 migration、对账、harness、P1 和安全冒烟，交编排重判；编排按 [task-state.md](task-state.md) §7「快速档退回重判、升为标准档或重型档」重置进度字段。
 
 验证链的完整顺序与失败处理由测试 Agent 负责，见 [agents/test/reference/verify-order.md](../../test/reference/verify-order.md)。
 

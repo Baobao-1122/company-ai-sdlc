@@ -7,6 +7,7 @@
 
 | 日期 | 版本 | 说明 |
 |---|---|---|
+| 2026-12-19 | v0.13 | 按 D8 修订：§4.3 task-state 创建与续用改为指向编排 `task-state.md` §4、§5 |
 | 2026-12-18 | v0.12 | §4.3 敏感信息检查指向审查与发布 `commit-rules.md` §6 |
 | 2026-12-18 | v0.11 | §4.3 指向编排能力包的 `decisions.md`、`lessons.md`、`ops-log.md` 模板；`ops-log.md` 范围以编排 `checkpoints.md` CP-10 为准；变更记录统一新在上 |
 | 2026-12-18 | v0.10 | §4.3 补上不同任务先归档、未收尾须人确认，以及标准档、重型档路线确认前不得进入 CP-01 |
@@ -74,7 +75,7 @@
 
 | 位置 | 内容 | 进 git |
 |---|---|---|
-| `.sdlc/task-state.yaml` | 当前任务的进度与断点。口头补充须提前创建 `route.md` 时，同一任务已有 state 则续用，尚无 state 才创建并写入 `taskId` 与 `specsDir`；不同任务先归档，未收尾须先经人确认。路线写出时所有档位都创建或续用并写入档位，快速档同时补齐范围与验收并进入实现阶段。标准档、重型档在路线确认通过前不得进入 CP-01，范围与验收在 CP-01 补齐 | 是 |
+| `.sdlc/task-state.yaml` | 当前任务的进度与断点。创建、续用与归档见编排 [task-state.md](../agents/orchestrator/reference/task-state.md) §4、§5 | 是 |
 | `.sdlc/history/`、`index.md` | 已完成任务的归档与索引 | 是 |
 | `.sdlc/specs/<taskId>/` | 交接文件，含 `route.md` 里的人工确认、口头补充；CP-10 授权只在 `route.md` 写指向 `ops-log.md` 的条目 | 是 |
 | `.sdlc/specs/<taskId>/runs/` | 子 Agent 运行进度，脱敏 | 是 |

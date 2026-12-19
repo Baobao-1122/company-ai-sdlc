@@ -266,7 +266,7 @@ agents/<agent>/
 | `review.md` | 审查与发布 | 审查结论、问题清单、复用候选（只写 `.sdlc/upstream-candidates.md` 的条目编号与归属 Agent，正文以候选清单为准） | 有结论；有复用候选判断；提交前敏感信息检查（`runs/`、`ops-log.md`、`docs/incidents/`、`decisions.md`、`lessons.md`、交接文件）通过 |
 | `runs/<环节>-<序号>.md` | 运行该环节的可写子 Agent（研发、测试） | 每步一行：做了什么、改动文件、命令类别、结果；凭据只写变量名（§3 子 Agent 运行可见性） | 有结束行；本次运行新增的改动（按内容与启动前快照比较）都在分配范围内，共用工作区并行时为各范围合集 |
 
-`.sdlc/task-state.yaml` 继续记录进度与断点，并新增指向当前 specs 目录的字段。口头补充须提前创建 `route.md` 时，同一任务已有 task-state 则续用，不从模板重建；尚无 state 时才创建并写入 `taskId` 与 `specsDir`。创建前按归档规则处理旧任务。路线写出时所有档位都创建或续用 task-state，写入 `route`；快速档同时补齐范围与验收，并进入实现阶段；标准档、重型档在路线确认通过前不得进入 CP-01，范围与验收在 CP-01 补齐。
+`.sdlc/task-state.yaml` 继续记录进度与断点，并新增指向当前 specs 目录的字段。何时创建、何时续用、何时先归档，见编排 [task-state.md](../agents/orchestrator/reference/task-state.md) §4。标准档、重型档在路线确认通过前不得进入 CP-01。
 
 **影响判断的输入必须落文件**（借鉴 DeepSeek Harness“模型可见即已记录”）：Agent 做判断所依据的输入，包括人的口头补充、检查点的回复、读到的外部资料结论，须写入文件，不只留在聊天里。检查点是否通过写入对应交接文件或 task-state 的既有进度字段；项目级决定与约束写入 `.sdlc/decisions.md`；CP-10 授权正本是 `.sdlc/ops-log.md`，`route.md` 只写指向（存放见 [storage-map.md](storage-map.md) §4.1、§4.3，写法见编排 [reference/memory.md](../agents/orchestrator/reference/memory.md)）。这样换对话能续做，评测（§8.3）也能用同样的输入回放同一环节。
 
@@ -532,6 +532,7 @@ agents/<agent>/
 
 | 日期 | 版本 | 说明 |
 |------|------|------|
+| 2026-12-19 | v0.33 | 按 D8 修订：§6 task-state 创建与续用改为指向编排 `task-state.md` §4 |
 | 2026-12-19 | v0.32 | 按 D32、D38～D42 修订：CI 安全改为按路径生效；危险 git 列出对象与钩子措辞；补文件名与 `git push -f`；§10.1、§11.1 与 §9 对齐；文首状态去掉过时的「未过 CP-01」 |
 | 2026-12-19 | v0.31 | v0.30 日期改为提交日 |
 | 2026-12-19 | v0.30 | §9 新增危险 git 操作逐项确认（切换后归 `git-commit` 受管区段，受保护分支由项目扩展区声明）；钩子拦截示例同步 |
