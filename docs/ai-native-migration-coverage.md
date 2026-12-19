@@ -19,6 +19,7 @@
 | 2026-12-17 | v1.9 | 放行门槛改为命中 §1 本身；测试步骤、审查顺序和恢复规则不再要求先写上「已退回」 |
 | 2026-12-17 | v1.10 | 恢复时先重判、不补跑；「已退回」只作记录。架构审查开头的快速档例外标为扩展 |
 | 2026-12-17 | v1.11 | 覆盖表里跳过验证的前提改为已命中 §1；「已退回」不再当门槛 |
+| 2026-12-18 | v1.12 | 新增 §6 红线：4 份红线 Rule、`nextjs-middleware-response`、CI 安全配套与本仓库 `AGENTS.md` 硬性规程逐条写落点、检查环节、能力包现有引用；§5 补危险 git 操作逐项确认；统计 114 条，未覆盖 0 |
 
 ## 怎么读
 
@@ -143,7 +144,8 @@
 | 编排类 | 42 | 39 | 3 | 0 |
 | 需求、架构、研发 | 21 | 21 | 0 | 0 |
 | 测试、审查与发布 | 30 | 30 | 0 | 0 |
-| **合计** | **93** | **90** | **3** | **0** |
+| 红线（§6） | 21 | 21 | 0 | 0 |
+| **合计** | **114** | **111** | **3** | **0** |
 
 ## 5. 新增内容（不在旧规则里，CP-05 需人审）
 
@@ -162,3 +164,32 @@
 | 快速档命中 §1 时，变更链、对账、harness、P1、安全冒烟都不补跑；恢复时按命中条件重判，不依赖「已退回」已经落盘 | 测试 `verify-order.md` §4、§5 #9、§6；`templates/test-plan.md`；测试 `AGENT.md`、`contract.md`；研发 `AGENT.md`、`implement.md` §1、`contract.md`；编排 `task-state.md` §8、`checkpoints.md` §5 harness 行、§7、CP-05、`guidance.md` §5；审发 `code-review.md` §1、§4、§5.1 #6、§6、§9、§10；审发 `contract.md` | PR #15 审查 |
 | 发布分支卫生 | 审发 `reference/release-hygiene.md` §2～§6 | 甲（经验 RR4） |
 | 数据项目合并前必查项示例 | 审发 `reference/pr-review.md` §2.2 | 乙（经验 RR5） |
+| 危险 git 操作逐项确认：切换后写入 `git-commit` 受管区段；本仓库的分支保护留在 `AGENTS.md` | [agent-architecture.md](agent-architecture.md) §9（第 7 步写入 Rule） | 本仓库 `AGENTS.md` 重构分支保护通用化 |
+
+## 6. 红线
+
+本节所列红线不迁入能力包。切换后仍是一直生效（或按路径生效）的 Rule，正文只有一份，各工具的规则文件由安装命令生成（[agent-architecture.md](agent-architecture.md) §4.3、§9）。§1～§3 里类型为「红线」的流程门禁不在本节，仍按各节落点。本节逐条写落点、由哪个环节检查，以及能力包里现在的引用位置；第 2c 步 D20 按最后一列把重述收成「遵守 X 红线（Rule）」加本环节何时检查。
+
+| 旧文件 | 条款 | 切换后落点 | 检查环节 | 能力包现有引用 |
+|---|---|---|---|---|
+| `data-redlines.mdc` | 无 CP-10 授权不对生产库写；连接串与命令不默认指向生产；口头要求不算授权 | Rule `data-redlines`，一直生效 | 研发编码；审发 CP-06 安全审查；编排 CP-10 | 编排 `checkpoints.md` §3 CP-05、§5 红线段、`rubrics.md` §8 #4、§10；研发 `AGENT.md`「不做」、`implement.md` §2 第 4 步、§6；测试 `verify-order.md` §5 #9、§6；架构 `design-blocks.md` §1 #9、§3.5；需求 `cp01.md` §1 #4 |
+| `data-redlines.mdc` | 生产连接串、账号、密码不进 CI 配置与 GitHub Secrets / Variables / Environments | 同上；与 `ci-security` 并列 | 审发 CP-06（L2）、CP-08 | 审发 `code-review.md` §4、§5.1 #7；`pr-review.md` §2.1 |
+| `data-redlines.mdc` | 非生产本地库、验收库按 migration 链与测试需要读写 | 同上 | 架构 CP-02；测试结构链 | 架构 `design-blocks.md` §3.1；测试 `verify-order.md` §2 |
+| `data-redlines.mdc` | 校验、对账、reconcile 只读；发现错误只报告，修数另开任务 | 同上 | 架构 CP-02；测试只读对账；审发 CP-06 | 架构 `design-blocks.md` §3.2；测试 `verify-order.md` §3、§5 #5；审发 `code-review.md` §9；编排 `checkpoints.md` §5 红线段 |
+| `security-baseline.mdc` | 参数化查询，不拼接 SQL | Rule `security-baseline`，一直生效 | 研发编码；审发 CP-06 安全审查 | 研发 `implement.md` §2 第 4 步；审发 `code-review.md` §4 |
+| `security-baseline.mdc` | 日志不输出密码、token、cookie、私钥、卡号 | 同上 | 研发编码；审发 CP-06 | 同上；记录文件另见审发 `commit-rules.md` §6 |
+| `security-baseline.mdc` | 权限、计价、额度、订单状态、持久化在服务端校验与执行 | 同上 | 架构 CP-02 安全块；审发 CP-06 | 架构 `design-blocks.md` §1 #9、§3.5；审发 `code-review.md` §4 |
+| `security-baseline.mdc` | API 输入在边界用 Zod 等 schema 校验 | 同上 | 架构 CP-02；研发编码；测试安全冒烟 | 架构 `design-blocks.md` §3.5；测试 `verify-order.md` §5 #9 |
+| `security-baseline.mdc` | 命中 `app/api/**`、auth、middleware 时 L2 + 安全审查 | 同上 | 审发 CP-06 | 审发 `code-review.md` §2、§3 |
+| `ci-security.mdc` | 改工作流须在 CP-01/CP-02 写明，未过 CP 不改 | Rule `ci-security`，按路径生效 | 需求 CP-01；架构 CP-02 | 无 |
+| `ci-security.mdc` | commit 前 L2 + 安全审查，`guard:ci-workflow-security` 通过 | 同上 | 审发 CP-06 | 审发 `code-review.md` §4、§5.1 #7 |
+| `ci-security.mdc` | 写法 R1～R11 与 R13（只读权限、触发方式、action 锁哈希、连接串只连本机） | 同上；检查脚本拦截 | 审发 CP-06 | 审发 `code-review.md` §5.1 #7 |
+| `ci-security.mdc` | 禁止：环境凭据进 CI、CI 连真实环境或部署、`curl … \| sh` 与 CI 里新增依赖、放宽检查、Agent 改仓库设置 | 同上 | 审发 CP-06、CP-08；编排 CP-10 | 审发 `code-review.md` §4、§5.1 #7；`pr-review.md` §2.1 |
+| `docs/ci-security.md`、`templates/ci/`、`check-ci-workflow-security.example.mjs` | R1～R16 全文、仓库设置只读核对、工作流与检查脚本模板 | 红线配套，原文件保留，安装命令复制（设计稿 §10.3） | 审发 CP-06、CP-08 | 审发 `code-review.md` §4；`pr-review.md` §2.1 |
+| `git-commit.mdc` | message 格式与禁用 message | Rule `git-commit`，一直生效 | 审发 CP-06 步骤 2 | 审发 `code-review.md` §5.2 |
+| `git-commit.mdc` | 一 commit 一事 | 同上 | 审发 CP-06 步骤 2 | 审发 `code-review.md` §5.2、§7 |
+| `git-commit.mdc` | 提交前顺序：harness → Code Review → CP-06 两步；无 `console.log`、无注释废码；未要求不 push | 同上 | 测试 CP-05；审发 CP-06、CP-07 | 审发 `code-review.md` §1；测试 `verify-order.md` §1 |
+| `git-commit.mdc` | 分支约定；禁止跳过 Code Review | 同上 | 审发 CP-06、CP-07、CP-08 | 审发 `release-hygiene.md` §1、`code-review.md` §1 |
+| `nextjs-middleware-response.mdc` | 改写 Response 不丢 `Content-Type`、body 透传、不双写会话 Cookie | 技术栈层资产（第 5 步），按路径挂载（设计稿 §10.1）；项目技术栈不适用时不安装（设计稿 §12.6） | 审发 CP-06 | 审发 `code-review.md` §4、§5.1 #5、§8 |
+| `AGENTS.md`（本仓库） | 重构分支与工作区保护：清理范围排除、危险操作逐项确认、未提交改动不是脏数据、防丢 | 本仓库 `AGENTS.md` 项目扩展区；通用部分见 §5「危险 git 操作逐项确认」 | 主对话执行 git 操作前 | 无 |
+| `AGENTS.md`（本仓库） | 不在本仓库加业务依赖或 `.env`；改 `templates/` 后检查接入脚本 | 本仓库 `AGENTS.md` 项目扩展区 | 研发编码 | 无 |
