@@ -7,7 +7,7 @@
 
 ## 当前位置
 
-第 1、2 步已完成，PR #14、#16～#18 合入集成分支。第 2c 步进行中：PR 1 已合入（[PR #19](https://github.com/Baobao-1122/company-ai-sdlc/pull/19)，`29b65cf`）；PR 2 已合入（[PR #20](https://github.com/Baobao-1122/company-ai-sdlc/pull/20)，`062f63a`）；PR 3 分 3a、3b、3c 三个 PR，3a 已合入（[PR #21](https://github.com/Baobao-1122/company-ai-sdlc/pull/21)，`f8e8cdf`），3b 已合入（[PR #22](https://github.com/Baobao-1122/company-ai-sdlc/pull/22)，`980f0a3`），3c（红线去重）进行中。
+第 1、2、2c 步已完成。第 2c 步 PR 1～3 已合入：PR 1（[PR #19](https://github.com/Baobao-1122/company-ai-sdlc/pull/19)，`29b65cf`）、PR 2（[PR #20](https://github.com/Baobao-1122/company-ai-sdlc/pull/20)，`062f63a`）、3a（[PR #21](https://github.com/Baobao-1122/company-ai-sdlc/pull/21)，`f8e8cdf`）、3b（[PR #22](https://github.com/Baobao-1122/company-ai-sdlc/pull/22)，`980f0a3`）、3c（[PR #23](https://github.com/Baobao-1122/company-ai-sdlc/pull/23)，`883bd4c`）。下一步第 3 步。
 
 ---
 
@@ -131,6 +131,28 @@ PR #16～#18 审查反复出现「同一条规则写在多处、措辞对不上�
 
 **完成标准：** D1～D42 逐条关闭（PR 正文写明每条对应提交）；跨 Agent 主题在负责文件表里只有一处写全。
 
+- [x] 第 2c 步完成：D1～D42 已关闭；PR #19～#23 已合入集成分支（3c 合并提交 `883bd4c`）
+
+**2c 审查既有 Low（只登记，本次不修）：**
+
+| 编号 | 来源 | 问题 | 处理 |
+|---|---|---|---|
+| R1 | PR #23 既有 | `agents/visual/AGENT.md` 仍写本机路径 `~/.cursor/skills/frontend-design` | 登记，本次不修。D30 只改了 README 视觉行 |
+| R2 | PR #23 既有 | `agents/README.md` 维护规则第 4 条、清单第 1 步完成标准把 CI 安全写成一直生效；`ci-security` 实际按路径生效 | 登记，本次不修。D32 只改了设计稿 |
+
+## 审查既有 Low（3a、3b 及更早留下，只登记，本次不修）
+
+| 编号 | 来源 | 问题 | 处理 |
+|---|---|---|---|
+| R3 | 3b 既有 | 编排 `task-state.md` 与模板写 `notes` 只写断点，但小改动、跳过 CP-01 等行仍写「`notes` 写理由」 | 登记，本次不修 |
+| R4 | 3b 既有 | 编排 `task-state.md` 升档重置行拨回了 `cp.cp01`、`cp.cp02`、`cp.cp05`，没有拨回 `cp.cp06` | 登记，本次不修 |
+| R5 | 3b 既有 | 编排 `templates/lessons.md`「现象」只列审查打回、验证失败、人纠正、线上事故；memory §5.1 还有退回重判、CI 失败 | 登记，本次不修 |
+| R6 | 3b 既有 | 审查 `templates/review.md`「复发待人看」没有指向 memory §5.4 | 登记，本次不修 |
+| R7 | 3b 既有 | 编排 `AGENT.md` 第 6 步 CP-10 正本一句没有指向 memory §2 | 登记，本次不修 |
+| R8 | 3b 既有 | 编排 `templates/decisions.md` 文首「不记」未列本任务范围调整；memory §4 已列 | 登记，本次不修 |
+| R9 | 3a/3b 既有 | 审查 `code-review.md` §5.3 仍写「人回复本检查点即视为看过」 | 登记，本次不修 |
+| R10 | 第 1 步既有 | `docs/agent-architecture.md` 568 行，超过单文件 300 行 | 登记，本次不修 |
+
 ## 第 3 步 · 编排 Agent
 
 - [ ] 主 Agent 即对话框：负责编排与人工沟通；子 Agent 只交回结果，不直接问人。写进编排能力包与设计稿 §3，并写明三点：判断依据落文件，不只留在对话里；测试、审查、复盘仍用子 Agent；主对话不能中途换模型，用强模型，执行类工作交子 Agent（2026-12-17 讨论定，CP-01 确认）
@@ -246,3 +268,4 @@ PR #16～#18 审查反复出现「同一条规则写在多处、措辞对不上�
 | 2026-12-19 | v1.27 | 当前位置改为 3b 已合入、3c 进行中；关闭 D16、D20、D30 |
 | 2026-12-19 | v1.28 | 按 3c 验证修订：D20 补收漏列的重述，关闭说明改为 9 个能力包文件 |
 | 2026-12-19 | v1.29 | 按 3c CP-06 审查修订：研发禁止项点名红线 Rule；架构模板安全行补回 CP-10 |
+| 2026-12-19 | v1.30 | 第 2c 步收尾：3c 已合入（PR #23，`883bd4c`）；登记既有 Low R1～R10，本次不修 |
