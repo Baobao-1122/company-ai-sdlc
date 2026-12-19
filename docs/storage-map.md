@@ -7,6 +7,7 @@
 
 | 日期 | 版本 | 说明 |
 |---|---|---|
+| 2026-12-19 | v0.14 | 按 D16 修订：§4.3 `runs/` 限研发、测试子 Agent |
 | 2026-12-19 | v0.13 | 按 D8 修订：§4.3 task-state 创建与续用改为指向编排 `task-state.md` §4、§5 |
 | 2026-12-18 | v0.12 | §4.3 敏感信息检查指向审查与发布 `commit-rules.md` §6 |
 | 2026-12-18 | v0.11 | §4.3 指向编排能力包的 `decisions.md`、`lessons.md`、`ops-log.md` 模板；`ops-log.md` 范围以编排 `checkpoints.md` CP-10 为准；变更记录统一新在上 |
@@ -78,7 +79,7 @@
 | `.sdlc/task-state.yaml` | 当前任务的进度与断点。创建、续用与归档见编排 [task-state.md](../agents/orchestrator/reference/task-state.md) §4、§5 | 是 |
 | `.sdlc/history/`、`index.md` | 已完成任务的归档与索引 | 是 |
 | `.sdlc/specs/<taskId>/` | 交接文件，含 `route.md` 里的人工确认、口头补充；CP-10 授权只在 `route.md` 写指向 `ops-log.md` 的条目 | 是 |
-| `.sdlc/specs/<taskId>/runs/` | 子 Agent 运行进度，脱敏 | 是 |
+| `.sdlc/specs/<taskId>/runs/` | 研发、测试子 Agent 运行进度，脱敏 | 是 |
 | `.sdlc/ops-log.md` | CP-10 高风险操作授权的正本，例如部署、SSH、生产库写入、DMS 变更、删库；范围以编排 `reference/checkpoints.md` CP-10 为准。记时间、操作、授权人、回滚方案、结果 | 是 |
 | `.sdlc/retros/` | 阶段复盘报告 | 是 |
 | `.sdlc/standard.lock.json`（第 7 步） | 已安装的标准库与资产版本、受管文件指纹；第 7 步起加项目类型（设计稿 §5.5） | 是 |
