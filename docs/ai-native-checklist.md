@@ -7,7 +7,7 @@
 
 ## 当前位置
 
-第 1 步已完成，[PR #14](https://github.com/Baobao-1122/company-ai-sdlc/pull/14) 合入集成分支（`8faa9c7`）。第 2 步进行中：分支 `feat/ai-native-migrate`，CP-01、CP-02 已过，迁移与覆盖表已完成，待 CP-05。
+第 1、2 步已完成，PR #14、#16～#18 合入集成分支。第 2c 步进行中：PR 1 已合入（[PR #19](https://github.com/Baobao-1122/company-ai-sdlc/pull/19)，`29b65cf`）；PR 2 在分支 `feat/ai-native-rule-sources` 上进行。
 
 ---
 
@@ -59,7 +59,7 @@
 - [x] 审查与发布：`sdlc-review`、`sdlc-pr-review`、`code-review.md`、`pr-review.md`、`commit-rules-audit.md`；发布分支卫生（项目甲）；数据项目合并前清单（项目乙）。commit 规则检查脚本回灌放第 3 步
 - [x] 编排：`sdlc-workflow`、`sdlc-task-state`、`human-checkpoints.md`、`decision-rubrics.md`、`agent-active-guidance.md`；task-state schema v2
 - [x] 旧规则覆盖表 [ai-native-migration-coverage.md](ai-native-migration-coverage.md)：93 条，未覆盖 0
-- [ ] CP-05、CP-06，按 Agent 拆分提交；推送并开 PR 合入集成分支
+- [x] CP-05、CP-06，按 Agent 拆分提交；推送并开 PR 合入集成分支（PR #16～#18）
 
 **完成标准：** 覆盖表 100%，红线原文保留。新结构下跑通标准档任务放到第 7 步，在项目丁上做。
 
@@ -71,15 +71,15 @@
 
 PR #16～#18 审查反复出现「同一条规则写在多处、措辞对不上」，先立约定、再清存量，之后再做第 3 步（2026-12-18 讨论定，CP-02 已过）。分支 `feat/ai-native-rule-sources`，从集成分支拉出，分 3 个 PR。
 
-**PR 1 · 约定**
-- [ ] `agents/README.md` 新增「写作约定」：各层只写什么；一条规则只在负责文件写全，其余写「何时读 + 去哪读」；跨 Agent 主题归执行判断的 Agent，附主题负责文件表；未落地机制由设计稿负责，落地后设计稿改指向
-- [ ] 审查范围与退出条件（审查与发布 `code-review.md`、Bugbot 指令模板）：只报本次引入；既有问题单列入待办；无新 Blocker/High 即可提交；同一提交第 3 轮仍有新 High 时停下问人换方向
-- [ ] 修复规矩（研发 `implement.md`）：动手前搜关键词列影响面；修复只改问题本身，要新增规则时停下按 CP-04 问人
-- [ ] 叠分支同步：`release-hygiene.md` §1 下层每多一个提交过 CP-06 后即合进上层；`pr-review.md` 开审前用 `git merge-tree` 预检冲突；审查与发布 `lessons.md` 记两条（PR #16/#17 冲突、多轮反复修复）
+**PR 1 · 约定**（[PR #19](https://github.com/Baobao-1122/company-ai-sdlc/pull/19)，合并提交 `29b65cf`；审查留下的问题见 D25～D31）
+- [x] `agents/README.md` 新增「写作约定」：各层只写什么；一条规则只在负责文件写全，其余写「何时读 + 去哪读」；跨 Agent 主题归执行判断的 Agent，附主题负责文件表；未落地机制由设计稿负责，落地后设计稿改指向（`f13af79`）
+- [x] 审查范围与退出条件（审查与发布 `code-review.md`、Bugbot 指令模板）：只报本次引入；既有问题单列入待办；无新 Blocker/High 即可提交；同一提交第 3 轮仍有新 High 时停下问人换方向（`8291025`）
+- [x] 修复规矩（研发 `implement.md`）：动手前搜关键词列影响面；修复只改问题本身，要新增规则时停下按 CP-04 问人（`8052cae`）
+- [x] 叠分支同步：`release-hygiene.md` §1 下层每多一个提交过 CP-06 后即合进上层；`pr-review.md` 开审前用 `git merge-tree` 预检冲突；审查与发布 `lessons.md` 记两条（PR #16/#17 冲突、多轮反复修复）（`8052cae`）
 
 **PR 2 · 红线**
-- [ ] 覆盖表补「红线」一节：`data-redlines`、`security-baseline`、`ci-security`、`git-commit` 与本仓库 `AGENTS.md` 硬性规程，逐条写切换后落点
-- [ ] 设计稿 §9 红线清单加「危险 git 操作逐项确认」；本仓库重构分支保护留在 `AGENTS.md` 项目扩展区
+- [ ] 覆盖表补「红线」一节：`data-redlines`、`security-baseline`、`ci-security`、`git-commit`、`nextjs-middleware-response`、`docs/ci-security.md` 与本仓库 `AGENTS.md` 硬性规程，逐条写切换后落点、哪个环节检查、能力包现有引用（供 D20 使用）
+- [ ] 设计稿 §9 红线清单加「危险 git 操作逐项确认」，切换后归 `git-commit` 受管区段，钩子拦截示例同步；本仓库重构分支保护留在 `AGENTS.md` 项目扩展区
 
 **PR 3 · 去重与遗留问题**（审查已报、按约定延后到此修；超 400 行按能力包拆 PR）
 
@@ -109,8 +109,16 @@ PR #16～#18 审查反复出现「同一条规则写在多处、措辞对不上�
 | D22 | 第 3 批待办 | 「复发待人看」只在 CP-06 模板里有；memory §5.4 允许在 CP-05、CP-08 汇报，测试 CP-05 模板与 `pr-review` §5 结论模板没有这一栏 | 两个模板各补一栏，指向 memory §5.4 |
 | D23 | 第 3 批待办 | 编排 `rubrics.md`、`checkpoints.md` 的 CP-10 没有「`ops-log.md` 已写正本」核对项，也没写回滚 | 补核对项与回滚，正文指向 memory |
 | D24 | A2 修复 Low | 编排第 5 步「测试 doc-phase-checklist」未加链接 | 加相对链接 |
+| D25 | PR #19 Medium | `pr-review` §2 第 6 条：冲突合并产生新提交后只要求重跑验证，没有再跑 merge-tree | 新提交后重新 fetch，再跑 merge-tree，通过后再继续 |
+| D26 | PR #19 Low | `release-hygiene` §1 叠分支同步命令 `git merge --no-ff --no-commit` 没写下层分支名 | 写成 `git merge --no-ff --no-commit <下层分支>` |
+| D27 | PR #19 Low | `release-hygiene` §1 合并结果只写一次「确认提交」 | 改为按 CP-06 完整执行（快速档一步，标准档、重型档两步），指向 code-review §5 |
+| D28 | PR #19 Low | `pr-review` §5 ✅/⚠️/❌ 标记仍复述 findings 退出条件 | findings 条件改为指向 code-review §12，§5 只留合并证据、规模、口径 |
+| D29 | PR #19 Low | 测试 `verify-order` §4 第 2 步写「含 code-review §12」，没写全文 | 改为「含 code-review §12 全文」 |
+| D30 | PR #19 既有 | `agents/README.md` Agent 一览的视觉行写了本机路径 `~/.cursor/skills/frontend-design` | 只写 Skill 名，注明第 2b 步入库 |
+| D31 | PR #19 既有 | 审查与发布 `code-review.md` §3「模板见 `templates/review-policy.example.md`」从 `reference/` 解析不到 | 改为指向仓库根 `templates/` 的相对链接 |
+| D32 | PR 2 自查既有 | 设计稿 §9、§10.1 把 `ci-security.mdc` 写成一直生效，Rule 实际按路径生效（`alwaysApply: false`） | 设计稿两处改为「按路径生效的红线」；覆盖表 §6 按实际写法，随本 PR 覆盖表提交落地 |
 
-**完成标准：** D1～D24 逐条关闭（PR 正文写明每条对应提交）；跨 Agent 主题在负责文件表里只有一处写全。
+**完成标准：** D1～D32 逐条关闭（PR 正文写明每条对应提交）；跨 Agent 主题在负责文件表里只有一处写全。
 
 ## 第 3 步 · 编排 Agent
 
@@ -175,7 +183,7 @@ PR #16～#18 审查反复出现「同一条规则写在多处、措辞对不上�
 ## 合并到 main
 
 - [ ] 第 1～3 步完成；试点项目快速、标准、重型各至少一个任务跑通；迁移脚本可用
-- [ ] 第 2c 步 D1～D24、第 3 步 S1～S3 全部关闭；各 PR 审查保留项中没有未登记的 Medium 及以上问题
+- [ ] 第 2c 步 D1～D32、第 3 步 S1～S3 全部关闭；各 PR 审查保留项中没有未登记的 Medium 及以上问题
 - [ ] `main` 打 tag `sdlc-legacy-final`
 - [ ] 集成分支对 `main` 提 PR，走 `sdlc-pr-review`
 
@@ -207,3 +215,4 @@ PR #16～#18 审查反复出现「同一条规则写在多处、措辞对不上�
 | 2026-12-17 | v1.8 | 新增已定决策与第 3 步事项：子 Agent 运行可见性（试行），含进度文件脱敏与并行核对 |
 | 2026-12-17 | v1.9 | 第 3 步新增事项：主 Agent 即对话框，子 Agent 只交回结果 |
 | 2026-12-18 | v1.10 | 新增第 2c 步（规则落点与单一正文，3 个 PR）并登记 PR #17、#18 及合并审查延后的问题与早先待办 D1～D24；第 3 步登记 S1～S3；合并到 main 前须全部关闭 |
+| 2026-12-18 | v1.11 | 更新当前位置；第 2 步提交项与第 2c 步 PR 1 勾选（PR #19）；登记 PR #19 审查留下的问题 D25～D31 与设计稿既有问题 D32 |
