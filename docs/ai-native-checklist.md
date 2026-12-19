@@ -7,7 +7,7 @@
 
 ## 当前位置
 
-第 1、2 步已完成，PR #14、#16～#18 合入集成分支。第 2c 步进行中：PR 1 已合入（[PR #19](https://github.com/Baobao-1122/company-ai-sdlc/pull/19)，`29b65cf`）；PR 2 在分支 `feat/ai-native-rule-sources` 上进行。
+第 1、2 步已完成，PR #14、#16～#18 合入集成分支。第 2c 步进行中：PR 1 已合入（[PR #19](https://github.com/Baobao-1122/company-ai-sdlc/pull/19)，`29b65cf`）；PR 2 三项已提交（`f51b8a9`、`e196e9b`、`f358546`），审查留下的问题已写入 D33～D42，待本清单提交后开 PR。
 
 ---
 
@@ -77,9 +77,10 @@ PR #16～#18 审查反复出现「同一条规则写在多处、措辞对不上�
 - [x] 修复规矩（研发 `implement.md`）：动手前搜关键词列影响面；修复只改问题本身，要新增规则时停下按 CP-04 问人（`8052cae`）
 - [x] 叠分支同步：`release-hygiene.md` §1 下层每多一个提交过 CP-06 后即合进上层；`pr-review.md` 开审前用 `git merge-tree` 预检冲突；审查与发布 `lessons.md` 记两条（PR #16/#17 冲突、多轮反复修复）（`8052cae`）
 
-**PR 2 · 红线**
-- [ ] 覆盖表补「红线」一节：`data-redlines`、`security-baseline`、`ci-security`、`git-commit`、`nextjs-middleware-response`、`docs/ci-security.md` 与本仓库 `AGENTS.md` 硬性规程，逐条写切换后落点、哪个环节检查、能力包现有引用（供 D20 使用）
-- [ ] 设计稿 §9 红线清单加「危险 git 操作逐项确认」，切换后归 `git-commit` 受管区段，钩子拦截示例同步；本仓库重构分支保护留在 `AGENTS.md` 项目扩展区
+**PR 2 · 红线**（审查留下的问题见 D33～D42）
+- [x] 覆盖表补「红线」一节：`data-redlines`、`security-baseline`、`ci-security`、`git-commit`、`nextjs-middleware-response`、`docs/ci-security.md` 与本仓库 `AGENTS.md` 硬性规程，逐条写切换后落点、哪个环节检查、能力包现有引用（供 D20 使用）（`e196e9b`）
+- [x] 设计稿 §9 红线清单加「危险 git 操作逐项确认」，切换后归 `git-commit` 受管区段，钩子拦截示例同步；本仓库重构分支保护留在 `AGENTS.md` 项目扩展区（`f358546`）
+- [x] 登记 PR 1 完成与审查遗留问题 D25～D32（`f51b8a9`）
 
 **PR 3 · 去重与遗留问题**（审查已报、按约定延后到此修；超 400 行按能力包拆 PR）
 
@@ -116,9 +117,19 @@ PR #16～#18 审查反复出现「同一条规则写在多处、措辞对不上�
 | D29 | PR #19 Low | 测试 `verify-order` §4 第 2 步写「含 code-review §12」，没写全文 | 改为「含 code-review §12 全文」 |
 | D30 | PR #19 既有 | `agents/README.md` Agent 一览的视觉行写了本机路径 `~/.cursor/skills/frontend-design` | 只写 Skill 名，注明第 2b 步入库 |
 | D31 | PR #19 既有 | 审查与发布 `code-review.md` §3「模板见 `templates/review-policy.example.md`」从 `reference/` 解析不到 | 改为指向仓库根 `templates/` 的相对链接 |
-| D32 | PR 2 自查既有 | 设计稿 §9、§10.1 把 `ci-security.mdc` 写成一直生效，Rule 实际按路径生效（`alwaysApply: false`） | 设计稿两处改为「按路径生效的红线」；覆盖表 §6 按实际写法，随本 PR 覆盖表提交落地 |
+| D32 | PR 2 自查既有 | 设计稿 §9、§10.1 把 `ci-security.mdc` 写成一直生效，Rule 实际按路径生效（`alwaysApply: false`） | 设计稿两处改为「按路径生效的红线」；覆盖表 §6 已按实际写法落地（`e196e9b`） |
+| D33 | PR 2 覆盖表 Medium | §6 开头写「本节所列红线……仍是 Rule」，但 Next.js 行是技术栈层资产、CI 配套行是原文件保留、两条 `AGENTS.md` 行是项目扩展 | 开头改为按落点分类说明，与各行一致 |
+| D34 | PR 2 覆盖表 Medium | `ci-security.mdc` 缺条款「新工作流从 `templates/ci/db-tests.workflow.example.yml` 起步」；变更记录写逐条、统计写未覆盖 0 | 补一行，统计与变更记录同步 |
+| D35 | PR 2 覆盖表 Medium | Next.js 行落点写「第 5 步」；设计稿 §10.1 只写技术栈层资产；清单第 5 步是交互、视觉与首批资产 | 落点改为与设计稿 §10.1 一致，不写未约定的步骤号 |
+| D36 | PR 2 覆盖表 Low | 生产库写操作行的检查环节未列测试 CP-05 | 补测试 CP-05 |
+| D37 | PR 2 覆盖表 Low | 写法行写检查脚本拦截 R1～R11 与 R13；规范写脚本覆盖 R1～R11 与 R13 连接串主机，R13 凭据靠 Review | 按规范改写法行 |
+| D38 | PR 2 设计稿 Medium | §9 执行前列出对象只写会丢弃的文件或会删除的分支；`git worktree remove` 丢弃工作区，`git push --force` 改写远程历史 | 列出对象补上工作区与远程 |
+| D39 | PR 2 设计稿 Medium | 钩子句把危险 git 操作写成「拦截」；这些操作在人逐项点名后允许执行，一律拦截会挡住已批准的操作 | 改为「提示并停下，等人逐项点名」 |
+| D40 | PR 2 设计稿 Low | 「见覆盖表 §6」未写文件名 | 写成 [ai-native-migration-coverage.md](ai-native-migration-coverage.md) §6 |
+| D41 | PR 2 设计稿 Low | 危险操作清单有 `git push --force`，没有 `git push -f` | 补上 `git push -f` |
+| D42 | PR 2 设计稿 Low | §9 写第 7 步写入 `git-commit` 受管区段；§10.1 仍写原样复制，§11.1 第 7 步未提此事 | §10.1、§11.1 与 §9 对齐 |
 
-**完成标准：** D1～D32 逐条关闭（PR 正文写明每条对应提交）；跨 Agent 主题在负责文件表里只有一处写全。
+**完成标准：** D1～D42 逐条关闭（PR 正文写明每条对应提交）；跨 Agent 主题在负责文件表里只有一处写全。
 
 ## 第 3 步 · 编排 Agent
 
@@ -183,7 +194,7 @@ PR #16～#18 审查反复出现「同一条规则写在多处、措辞对不上�
 ## 合并到 main
 
 - [ ] 第 1～3 步完成；试点项目快速、标准、重型各至少一个任务跑通；迁移脚本可用
-- [ ] 第 2c 步 D1～D32、第 3 步 S1～S3 全部关闭；各 PR 审查保留项中没有未登记的 Medium 及以上问题
+- [ ] 第 2c 步 D1～D42、第 3 步 S1～S3 全部关闭；各 PR 审查保留项中没有未登记的 Medium 及以上问题
 - [ ] `main` 打 tag `sdlc-legacy-final`
 - [ ] 集成分支对 `main` 提 PR，走 `sdlc-pr-review`
 
@@ -216,3 +227,4 @@ PR #16～#18 审查反复出现「同一条规则写在多处、措辞对不上�
 | 2026-12-17 | v1.9 | 第 3 步新增事项：主 Agent 即对话框，子 Agent 只交回结果 |
 | 2026-12-18 | v1.10 | 新增第 2c 步（规则落点与单一正文，3 个 PR）并登记 PR #17、#18 及合并审查延后的问题与早先待办 D1～D24；第 3 步登记 S1～S3；合并到 main 前须全部关闭 |
 | 2026-12-18 | v1.11 | 更新当前位置；第 2 步提交项与第 2c 步 PR 1 勾选（PR #19）；登记 PR #19 审查留下的问题 D25～D31 与设计稿既有问题 D32 |
+| 2026-12-19 | v1.12 | 勾选第 2c 步 PR 2；登记覆盖表与设计稿审查留下的问题 D33～D42 |
