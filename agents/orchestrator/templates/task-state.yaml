@@ -44,6 +44,7 @@ drafts: []
 # 人工卡点（pending | passed | skipped）；skipped 须在 notes 写明理由
 cp:
   cp01: pending
+  design: pending # 设计确认；不适用时 skipped，理由见 route.md 路线表
   cp02: pending
   cp05: pending
   cp06: pending
