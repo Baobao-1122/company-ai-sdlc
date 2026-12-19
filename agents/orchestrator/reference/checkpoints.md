@@ -50,7 +50,7 @@
 | **CP-07** | 推送前 | 任何 `git push` 前 | 汇报分支与远端 | 「推送」 |
 | **CP-08** | 合并 dev / PR | merge、PR merge、push dev 前 | 按审查与发布 [pr-review.md](../../review-release/reference/pr-review.md)：Bugbot 整分支 diff，输出 PR 审查结论；命中项目声明的可验算业务结果时写出人工判断块并停下 | 按 [pr-review.md](../../review-release/reference/pr-review.md) §6.2 |
 | **CP-09** | 下一需求项 | 当前任务在 CP-05 已完成 | **停止**；问一句复用候选（见编排 `AGENT.md` 步骤 7）；用户指定下一项后，先归档当前 task-state（见 [task-state.md](task-state.md) §5），再从开工检查开始 | 「做下一项 FU-xxx」 |
-| **CP-10** | 高风险操作 | deploy、SSH、**生产库写操作**、DMS 变更、删库 | **停止** | 负责人明确授权 |
+| **CP-10** | 高风险操作 | deploy、SSH、**生产库写操作**、DMS 变更、删库 | **停止**；按 [memory.md](memory.md) §2 与 [rubrics.md](rubrics.md) §8 核对 | 负责人明确授权 |
 
 ## 4. CP-01 之前的设计草稿
 

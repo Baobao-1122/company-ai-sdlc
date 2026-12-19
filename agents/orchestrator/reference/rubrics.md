@@ -94,6 +94,7 @@ Agent 在 `⏸ CP-xx` 前**必须**按序输出：
 | 2 | 授权 | 负责人明确口头/书面授权 | 无授权；Agent 自行改生产数据 |
 | 3 | 回滚 | 有回滚或备份说明 | 无 |
 | 4 | 数据红线 | 非 CP-10 场景下未对生产执行写操作 | 任何未经 CP-10 的生产 INSERT/UPDATE/DELETE/DDL |
+| 5 | 正本 | 已按编排 [memory.md](memory.md) §2 写入正本 | 未写正本 |
 
 见 Rule **`data-redlines.mdc`**。
 

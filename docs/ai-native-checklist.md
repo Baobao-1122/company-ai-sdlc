@@ -86,30 +86,30 @@ PR #16～#18 审查反复出现「同一条规则写在多处、措辞对不上�
 
 | 编号 | 来源 | 问题 | 修法 |
 |---|---|---|---|
-| D1 | PR #18 Medium | 经验记录触发条件 4 处不一致（`agents/review-release/reference/code-review.md` §5.1 #10、`agents/orchestrator/reference/memory.md` §5.1、`agents/review-release/AGENT.md`、`agents/review-release/contract.md`） | 以 memory §5.1 为准，其余写指向 |
+| D1 | PR #18 Medium | 经验记录触发条件 4 处不一致（`agents/review-release/reference/code-review.md` §5.1 #10、`agents/orchestrator/reference/memory.md` §5.1、`agents/review-release/AGENT.md`、`agents/review-release/contract.md`） | 已关闭：code-review §5.1 #10、审查 `AGENT.md`、`contract.md`、memory §2 改为指向 memory §5.1 |
 | D2 | PR #18 Medium | PR 超规模未写理由判 ❌，问题表无对应级别 | 已关闭：commit-rules §5 写定 Medium / High 两级，code-review §5.3 改为指向 |
 | D3 | PR #18 Medium | `commit-rules` §5「按 code-review §7 拆分」，§7 无拆分方法 | 已关闭：第 2b 步未合入，先指向 `web-git-commit-standard`，注明入库后改指向 |
-| D4 | PR #18 Low | `lessons.md` 模板写「并入」 | 改「并入 L-xxx」 |
-| D5 | PR #18 Low | 编排 `AGENT.md` 检查行「code-review §5.1 #10」无路径 | 写全能力包路径 |
+| D4 | PR #18 Low | `lessons.md` 模板写「并入」 | 已关闭：`lessons.md` 模板「出现次数」行改为「并入 L-xxx」 |
+| D5 | PR #18 Low | 编排 `AGENT.md` 检查行「code-review §5.1 #10」无路径 | 已关闭：编排 `AGENT.md` 检查行写全审查与发布 `code-review.md` 路径 |
 | D6 | PR #18 Low | `pr-review` 规模命令总带排除参数 | 已关闭：pr-review §7 改为按 commit-rules §5 统计，不再自带命令 |
 | D7 | PR #18 Low | `commit-rules` §6 敏感信息只查新增行 | 已关闭：commit-rules §6 改为查范围内文件全文 |
 | D8 | PR #17 Low | task-state 创建与续用规则写在 5 处 | 已关闭：task-state §4 写全（未收尾须人确认移到 §5），编排 `AGENT.md`、`memory.md`、存放地图、设计稿 §6 改为指向 |
-| D9 | PR #17 Low | memory「调整范围」进 `decisions.md` 与「检查点回复不写」冲突 | 写明任务级进 task-state、项目级约束进 decisions |
-| D10 | PR #17 Low | 「由编排按召回结果执行」与编排不写代码矛盾，见编排 `AGENT.md` 第 5 步与 `memory.md` §5.5 两处 | 两处都改「主对话中的研发按召回结果执行」 |
+| D9 | PR #17 Low | memory「调整范围」进 `decisions.md` 与「检查点回复不写」冲突 | 已关闭：memory §2 拆开任务级范围调整与项目级约束；§4「不记」补任务级范围调整 |
+| D10 | PR #17 Low | 「由编排按召回结果执行」与编排不写代码矛盾，见编排 `AGENT.md` 第 5 步与 `memory.md` §5.5 两处 | 已关闭：编排 `AGENT.md` 第 5 步与 memory §5.5 均改为「主对话中的研发按召回结果执行」 |
 | D11 | PR #17 既有 | task-state §8 未写多行匹配取第一行；缺 A 类设计确认恢复行 | 已关闭：§8 写明取第一行；新增 `cp.design` 进度字段（schema、模板、§7）并补恢复行 |
 | D12 | PR #17 合并 | 升档重置行「`notes` 写原因」与「`notes` 只写断点」冲突；退回重判须按 memory §5 记 lessons | 已关闭：重置行改为原因按 memory §5 记 lessons，`notes` 只留断点 |
 | D13 | PR #17 合并 | 升档后快速档的 `scope`、`acceptance` 与旧 `test-plan.md`、`review.md` 未作废 | 已关闭：重置行写明 `scope`、`acceptance` 清空，旧 `test-plan.md`、`review.md` 标「作废」不删 |
 | D14 | PR #17 Low | 命中 verify-order §1 自动退回重判时，编排第 3 步、`guidance.md` 未指向 §7 重置行 | 已关闭：两处补指向 |
-| D15 | A1/B 合并 | 文档期清单同意只写 `route.md`，memory §2、§4 未列 | 补一行并列入「不记」 |
+| D15 | A1/B 合并 | 文档期清单同意只写 `route.md`，memory §2、§4 未列 | 已关闭：memory §2 按档位写文档期清单落点，§4「不记」列入 |
 | D16 | 既有 | `docs/storage-map.md` 写 `runs/` 为「子 Agent 运行进度」 | 限研发、测试 |
-| D17 | 既有 | 测试 `AGENT.md`「输出 CP-05 汇报内容」与「只交回事实」矛盾 | 改为交回事实 |
-| D18 | 既有 | P1 由主 Agent 执行、编排更新 task-state `reflection.p1`，但 memory §2「审查结论 → `review.md`」未区分 P1 | memory §2 写明 P1 结论落点为 `reflection.p1` |
-| D19 | 既有 | `test-plan.md` 模板缺 P1 触发原因列 | 补列 |
+| D17 | 既有 | 测试 `AGENT.md`「输出 CP-05 汇报内容」与「只交回事实」矛盾 | 已关闭：测试 `AGENT.md` 改为把 CP-05 所需事实交回主对话 |
+| D18 | 既有 | P1 由主 Agent 执行、编排更新 task-state `reflection.p1`，但 memory §2「审查结论 → `review.md`」未区分 P1 | 已关闭：memory §2 写明 P1 结论落点为 `reflection.p1`，不写入 `review.md` |
+| D19 | 既有 | `test-plan.md` 模板缺 P1 触发原因列 | 已关闭：`test-plan.md` 触发判定表补「触发原因」列 |
 | D20 | 讨论 | 红线在 11 个能力包文件里被重述 | 收成「遵守 X 红线（Rule）」+ 本环节何时检查 |
 | D21 | 讨论 | `pr-review.md`、`code-review.md` 开头「节号与旧文档一致」 | 已关闭：两处删除 |
-| D22 | 第 3 批待办 | 「复发待人看」只在 CP-06 模板里有；memory §5.4 允许在 CP-05、CP-08 汇报，测试 CP-05 模板与 `pr-review` §5 结论模板没有这一栏 | 两个模板各补一栏，指向 memory §5.4 |
-| D23 | 第 3 批待办 | 编排 `rubrics.md`、`checkpoints.md` 的 CP-10 没有「`ops-log.md` 已写正本」核对项，也没写回滚 | 补核对项与回滚，正文指向 memory |
-| D24 | A2 修复 Low | 编排第 5 步「测试 doc-phase-checklist」未加链接 | 加相对链接 |
+| D22 | 第 3 批待办 | 「复发待人看」只在 CP-06 模板里有；memory §5.4 允许在 CP-05、CP-08 汇报，测试 CP-05 模板与 `pr-review` §5 结论模板没有这一栏 | 已关闭：verify-order §6 与 pr-review §5 各补「复发待人看」，指向 memory §5.4 |
+| D23 | 第 3 批待办 | 编排 `rubrics.md`、`checkpoints.md` 的 CP-10 没有「`ops-log.md` 已写正本」核对项，也没写回滚 | 已关闭：memory §2 写明正本含回滚；rubrics §8、checkpoints CP-10 改为指向 |
+| D24 | A2 修复 Low | 编排第 5 步「测试 doc-phase-checklist」未加链接 | 已关闭：编排第 5 步改为指向测试 `doc-phase-checklist.md` |
 | D25 | PR #19 Medium | `pr-review` §2 第 6 条：冲突合并产生新提交后只要求重跑验证，没有再跑 merge-tree | 已关闭：pr-review §2 第 6 条补重新 fetch 与再跑 merge-tree |
 | D26 | PR #19 Low | `release-hygiene` §1 叠分支同步命令 `git merge --no-ff --no-commit` 没写下层分支名 | 已关闭：命令补 `<下层分支>` |
 | D27 | PR #19 Low | `release-hygiene` §1 合并结果只写一次「确认提交」 | 已关闭：release-hygiene §1 改为按 code-review §5 完整走 CP-06 |
@@ -236,3 +236,6 @@ PR #16～#18 审查反复出现「同一条规则写在多处、措辞对不上�
 | 2026-12-19 | v1.18 | 按 3a CP-06 第 3 轮审查修订：编排 checkpoints、guidance 的 CP-08 回复改为指向 pr-review §6.2 |
 | 2026-12-19 | v1.19 | 3a 已合入（PR #21）；3b 第 1 个 commit 关闭 D8、D11～D14 |
 | 2026-12-19 | v1.20 | 按 3b CP-06 第 1 轮审查修订：§8 换任务行移到表首；设计确认恢复行写明仅 A 类 |
+| 2026-12-19 | v1.21 | 3b 第 2 个 commit 关闭 D1、D4、D5、D9、D10、D15、D17～D19、D22～D24 |
+| 2026-12-19 | v1.22 | 按 3b commit 2 CP-06 第 1 轮审查修订：文档期清单按档位落点；CP-10 回滚写入 memory §2，判据与检查点改为指向 |
+| 2026-12-19 | v1.23 | 按 3b commit 2 CP-06 第 2 轮审查修订：rubrics §8 #5 与两处「复发待人看」去掉复述，只留指向 |

@@ -102,6 +102,7 @@ Bugbot（及适用时的 Security Review）完成后，聊天和 PR 正文使用
 - 规模：<n> 行（排除：无 / <锁文件或生成产物>）；超过上限时写理由（commit-rules §5）
 - 可验算业务结果：未命中 / 命中（<项目声明的类别>）
 - 发现：本次引入 Blocker <n> · High <n> · Medium <n> · Low <n>；既有问题 <n>（另列，不计入）
+- 复发待人看：无 / L-xxx（编排 [memory.md](../../orchestrator/reference/memory.md) §5.4）
 
 ### 合并证据
 - 项目验证命令：<命令与结果>

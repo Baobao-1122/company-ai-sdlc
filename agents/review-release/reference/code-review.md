@@ -92,7 +92,7 @@ Custom Instructions: <见下>
 | 7 | CI 工作流（若 diff 命中 `.github/**`、`scripts/check-ci-workflow-security.mjs` 或 `harness.config.ts`） | `guard:ci-workflow-security` 通过；Security Review 已跑；无密钥、无真实环境连接、无部署步骤；检查脚本与 harness 里的检查步骤没有被删除或放宽 | 检查脚本不通过；未跑 Security；出现 secrets、vars、environment、`pull_request_target`、写权限、未锁哈希的 action 或真实环境凭据；检查规则或 harness 检查步骤被删除、放宽 |
 | 8 | 提交规模（commit-rules §5） | 未超上限；或超过但已写明行数与理由，人已接受 | 超过且未说明 |
 | 9 | 记录文件敏感信息（commit-rules §6） | 范围内文件无原值 | 有原值 |
-| 10 | 经验记录（若本次含审查打回、验证失败或人纠正后的修复） | 项目 `.sdlc/lessons.md` 有对应条目；已修条目有根因和防再犯手段，只到第 5 级的写明原因；复发已按编排 memory §5.4 处理（升级；或第 1 级补了用例，并已在本次或之前的人工检查点汇报里列出，见 §5.3「复发待人看」） | 缺条目；已修条目缺根因或手段；只到第 5 级未写原因；复发未按 memory §5.4 处理 |
+| 10 | 经验记录（若本次命中编排 [memory.md](../../orchestrator/reference/memory.md) §5.1 的记录情形） | 项目 `.sdlc/lessons.md` 有对应条目；已修条目有根因和防再犯手段，只到第 5 级的写明原因；复发已按编排 memory §5.4 处理（升级；或第 1 级补了用例，并已在本次或之前的人工检查点汇报里列出，见 §5.3「复发待人看」） | 缺条目；已修条目缺根因或手段；只到第 5 级未写原因；复发未按 memory §5.4 处理 |
 
 ### 5.2 判据 · 步骤 2 Commit 确认
 

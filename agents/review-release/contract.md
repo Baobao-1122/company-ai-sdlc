@@ -9,7 +9,7 @@
 | `route.md` 的“快速档说明” | 快速档对照实现与规格 |
 | `test-plan.md` | 验证证据。标准档、重型档命中数据影响时核验对账结论。快速档已命中测试 verify-order §1 时，不要求对账结论，不在快速档补做 |
 | 项目 `AGENTS.md` 审查关注点 | Bugbot 提示 |
-| `.sdlc/lessons.md` | 本次含打回或修复时核对经验记录（code-review §5.1 #10） |
+| `.sdlc/lessons.md` | 本次命中编排 [memory.md](../orchestrator/reference/memory.md) §5.1 时核对经验记录（code-review §5.1 #10） |
 
 ## 产出
 
