@@ -82,7 +82,7 @@ pnpm test:harness:ci
 
 0. **调用 subagent 前** — 由主 Agent 发送 **P1 开场话术**（含 `🔄 Reflection` 标题，code-review §11.2）。测试子 Agent 只交回是否触发及原因
 1. 由主 Agent 按 code-review §3 选 L1/L2 档位
-2. 由主 Agent 启动 **Bugbot** subagent（`Diff: uncommitted changes`，Custom Instructions 同 CP-06，含 code-review §12）
+2. 由主 Agent 启动 **Bugbot** subagent（`Diff: uncommitted changes`，Custom Instructions 同 CP-06，含 code-review §12 全文）
 3. L2 时再由主 Agent 启动 **Security Review**
 4. **禁止**主 Agent 自读 diff 代替 Bugbot
 5. **不需要**请用户手动切换 Cursor 聊天模型（subagent 已是不同 Agent）

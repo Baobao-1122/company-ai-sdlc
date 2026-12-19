@@ -125,8 +125,8 @@ AI：宣布阶段 → 执行 → 到达 CP → 主动提问 + 给出回复选项
 | `⏸ CP-06 · 步骤 2/2` | 回复「确认提交」 |
 | `⏸ CP-07` | 回复「推送」 |
 | `🔄 Reflection · CP-08 …` | **PR Reflection**，不用管，等 CP-08 步骤 1 |
-| `⏸ CP-08 · 步骤 1/2` | 未命中可验算结果：「去 GitHub Merge / 先修 PR」。命中：先「口径接受」或「口径不接受：…」 |
-| CP-08 步骤 1 之后 | 默认自己在 GitHub Merge；要 Agent 合并须在下一条消息明确授权（[pr-review.md](../../review-release/reference/pr-review.md) §6.2） |
+| `⏸ CP-08 · 步骤 1/2` | 按审查与发布 [pr-review.md](../../review-release/reference/pr-review.md) §6.2 回复 |
+| CP-08 步骤 1 之后 | 默认自己在 GitHub Merge；要 Agent 合并须在下一条消息明确授权。结论为 ⏭ 时不合并（[pr-review.md](../../review-release/reference/pr-review.md) §6.2） |
 | 任何 `⏸ CP-10` | 谨慎，需负责人授权 |
 
 ## 8. 禁止

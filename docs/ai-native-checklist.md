@@ -7,7 +7,7 @@
 
 ## 当前位置
 
-第 1、2 步已完成，PR #14、#16～#18 合入集成分支。第 2c 步进行中：PR 1 已合入（[PR #19](https://github.com/Baobao-1122/company-ai-sdlc/pull/19)，`29b65cf`）；PR 2 已开 [PR #20](https://github.com/Baobao-1122/company-ai-sdlc/pull/20)，D32～D42 已在本 PR 修复，待提交。
+第 1、2 步已完成，PR #14、#16～#18 合入集成分支。第 2c 步进行中：PR 1 已合入（[PR #19](https://github.com/Baobao-1122/company-ai-sdlc/pull/19)，`29b65cf`）；PR 2 已合入（[PR #20](https://github.com/Baobao-1122/company-ai-sdlc/pull/20)，`062f63a`）；PR 3 分 3a、3b、3c 三个 PR，3a（审查与发布）进行中。
 
 ---
 
@@ -77,22 +77,22 @@ PR #16～#18 审查反复出现「同一条规则写在多处、措辞对不上�
 - [x] 修复规矩（研发 `implement.md`）：动手前搜关键词列影响面；修复只改问题本身，要新增规则时停下按 CP-04 问人（`8052cae`）
 - [x] 叠分支同步：`release-hygiene.md` §1 下层每多一个提交过 CP-06 后即合进上层；`pr-review.md` 开审前用 `git merge-tree` 预检冲突；审查与发布 `lessons.md` 记两条（PR #16/#17 冲突、多轮反复修复）（`8052cae`）
 
-**PR 2 · 红线**（D32～D42 已在本 PR 修复）
+**PR 2 · 红线**（[PR #20](https://github.com/Baobao-1122/company-ai-sdlc/pull/20)，合并提交 `062f63a`；D32～D42 已在本 PR 关闭）
 - [x] 覆盖表补「红线」一节：`data-redlines`、`security-baseline`、`ci-security`、`git-commit`、`nextjs-middleware-response`、`docs/ci-security.md` 与本仓库 `AGENTS.md` 硬性规程，逐条写切换后落点、哪个环节检查、能力包现有引用（供 D20 使用）（`e196e9b`）
 - [x] 设计稿 §9 红线清单加「危险 git 操作逐项确认」，切换后归 `git-commit` 受管区段，钩子拦截示例同步；本仓库重构分支保护留在 `AGENTS.md` 项目扩展区（`f358546`）
 - [x] 登记 PR 1 完成与审查遗留问题 D25～D32（`f51b8a9`）
 
-**PR 3 · 去重与遗留问题**（审查已报、按约定延后到此修；超 400 行按能力包拆 PR）
+**PR 3 · 去重与遗留问题**（审查已报、按约定延后到此修；按负责文件拆为 3a 审查与发布：D2、D3、D6、D7、D21、D25～D29、D31；3b 编排与测试：D1、D4、D5、D8～D15、D17～D19、D22～D24；3c 红线去重：D16、D20、D30）
 
 | 编号 | 来源 | 问题 | 修法 |
 |---|---|---|---|
 | D1 | PR #18 Medium | 经验记录触发条件 4 处不一致（`agents/review-release/reference/code-review.md` §5.1 #10、`agents/orchestrator/reference/memory.md` §5.1、`agents/review-release/AGENT.md`、`agents/review-release/contract.md`） | 以 memory §5.1 为准，其余写指向 |
-| D2 | PR #18 Medium | PR 超规模未写理由判 ❌，问题表无对应级别 | 规模级别收成一处，补「未写理由记 High」 |
-| D3 | PR #18 Medium | `commit-rules` §5「按 code-review §7 拆分」，§7 无拆分方法 | 指向拆分方法：第 2b 步已合入则指向入库后的提交规范，未合入则先指向 `web-git-commit-standard`（同 code-review §5.4 写法） |
+| D2 | PR #18 Medium | PR 超规模未写理由判 ❌，问题表无对应级别 | 已关闭：commit-rules §5 写定 Medium / High 两级，code-review §5.3 改为指向 |
+| D3 | PR #18 Medium | `commit-rules` §5「按 code-review §7 拆分」，§7 无拆分方法 | 已关闭：第 2b 步未合入，先指向 `web-git-commit-standard`，注明入库后改指向 |
 | D4 | PR #18 Low | `lessons.md` 模板写「并入」 | 改「并入 L-xxx」 |
 | D5 | PR #18 Low | 编排 `AGENT.md` 检查行「code-review §5.1 #10」无路径 | 写全能力包路径 |
-| D6 | PR #18 Low | `pr-review` 规模命令总带排除参数 | 无排除时省略，与 commit-rules §5 一致 |
-| D7 | PR #18 Low | `commit-rules` §6 敏感信息只查新增行 | 记录文件查全文 |
+| D6 | PR #18 Low | `pr-review` 规模命令总带排除参数 | 已关闭：pr-review §7 改为按 commit-rules §5 统计，不再自带命令 |
+| D7 | PR #18 Low | `commit-rules` §6 敏感信息只查新增行 | 已关闭：commit-rules §6 改为查范围内文件全文 |
 | D8 | PR #17 Low | task-state 创建与续用规则写在 5 处 | 全文留 task-state §4，其余写指向 |
 | D9 | PR #17 Low | memory「调整范围」进 `decisions.md` 与「检查点回复不写」冲突 | 写明任务级进 task-state、项目级约束进 decisions |
 | D10 | PR #17 Low | 「由编排按召回结果执行」与编排不写代码矛盾，见编排 `AGENT.md` 第 5 步与 `memory.md` §5.5 两处 | 两处都改「主对话中的研发按召回结果执行」 |
@@ -106,17 +106,17 @@ PR #16～#18 审查反复出现「同一条规则写在多处、措辞对不上�
 | D18 | 既有 | P1 由主 Agent 执行、编排更新 task-state `reflection.p1`，但 memory §2「审查结论 → `review.md`」未区分 P1 | memory §2 写明 P1 结论落点为 `reflection.p1` |
 | D19 | 既有 | `test-plan.md` 模板缺 P1 触发原因列 | 补列 |
 | D20 | 讨论 | 红线在 11 个能力包文件里被重述 | 收成「遵守 X 红线（Rule）」+ 本环节何时检查 |
-| D21 | 讨论 | `pr-review.md`、`code-review.md` 开头「节号与旧文档一致」 | 删除 |
+| D21 | 讨论 | `pr-review.md`、`code-review.md` 开头「节号与旧文档一致」 | 已关闭：两处删除 |
 | D22 | 第 3 批待办 | 「复发待人看」只在 CP-06 模板里有；memory §5.4 允许在 CP-05、CP-08 汇报，测试 CP-05 模板与 `pr-review` §5 结论模板没有这一栏 | 两个模板各补一栏，指向 memory §5.4 |
 | D23 | 第 3 批待办 | 编排 `rubrics.md`、`checkpoints.md` 的 CP-10 没有「`ops-log.md` 已写正本」核对项，也没写回滚 | 补核对项与回滚，正文指向 memory |
 | D24 | A2 修复 Low | 编排第 5 步「测试 doc-phase-checklist」未加链接 | 加相对链接 |
-| D25 | PR #19 Medium | `pr-review` §2 第 6 条：冲突合并产生新提交后只要求重跑验证，没有再跑 merge-tree | 新提交后重新 fetch，再跑 merge-tree，通过后再继续 |
-| D26 | PR #19 Low | `release-hygiene` §1 叠分支同步命令 `git merge --no-ff --no-commit` 没写下层分支名 | 写成 `git merge --no-ff --no-commit <下层分支>` |
-| D27 | PR #19 Low | `release-hygiene` §1 合并结果只写一次「确认提交」 | 改为按 CP-06 完整执行（快速档一步，标准档、重型档两步），指向 code-review §5 |
-| D28 | PR #19 Low | `pr-review` §5 ✅/⚠️/❌ 标记仍复述 findings 退出条件 | findings 条件改为指向 code-review §12，§5 只留合并证据、规模、口径 |
-| D29 | PR #19 Low | 测试 `verify-order` §4 第 2 步写「含 code-review §12」，没写全文 | 改为「含 code-review §12 全文」 |
+| D25 | PR #19 Medium | `pr-review` §2 第 6 条：冲突合并产生新提交后只要求重跑验证，没有再跑 merge-tree | 已关闭：pr-review §2 第 6 条补重新 fetch 与再跑 merge-tree |
+| D26 | PR #19 Low | `release-hygiene` §1 叠分支同步命令 `git merge --no-ff --no-commit` 没写下层分支名 | 已关闭：命令补 `<下层分支>` |
+| D27 | PR #19 Low | `release-hygiene` §1 合并结果只写一次「确认提交」 | 已关闭：release-hygiene §1 改为按 code-review §5 完整走 CP-06 |
+| D28 | PR #19 Low | `pr-review` §5 ✅/⚠️/❌ 标记仍复述 findings 退出条件 | 已关闭：pr-review §5 标记表只留合并证据、覆盖、规模、口径，findings 指向 code-review §12 与 §5.3 |
+| D29 | PR #19 Low | 测试 `verify-order` §4 第 2 步写「含 code-review §12」，没写全文 | 已关闭：改为「含 code-review §12 全文」 |
 | D30 | PR #19 既有 | `agents/README.md` Agent 一览的视觉行写了本机路径 `~/.cursor/skills/frontend-design` | 只写 Skill 名，注明第 2b 步入库 |
-| D31 | PR #19 既有 | 审查与发布 `code-review.md` §3「模板见 `templates/review-policy.example.md`」从 `reference/` 解析不到 | 改为指向仓库根 `templates/` 的相对链接 |
+| D31 | PR #19 既有 | 审查与发布 `code-review.md` §3「模板见 `templates/review-policy.example.md`」从 `reference/` 解析不到 | 已关闭：改为相对链接 `../../../templates/review-policy.example.md` |
 | D32 | PR 2 自查既有 | 设计稿 §9、§10.1 把 `ci-security.mdc` 写成一直生效，Rule 实际按路径生效（`alwaysApply: false`） | 已关闭：设计稿两处改为「按路径生效的红线」；覆盖表 §6 已按实际写法落地（`e196e9b`） |
 | D33 | PR 2 覆盖表 Medium | §6 开头写「本节所列红线……仍是 Rule」，但 Next.js 行是技术栈层资产、CI 配套行是原文件保留、两条 `AGENTS.md` 行是项目扩展 | 已关闭：开头改为按落点分类说明，与各行一致 |
 | D34 | PR 2 覆盖表 Medium | `ci-security.mdc` 缺条款「新工作流从 `templates/ci/db-tests.workflow.example.yml` 起步」；变更记录写逐条、统计写未覆盖 0 | 已关闭：补一行，统计与变更记录同步 |
@@ -230,3 +230,7 @@ PR #16～#18 审查反复出现「同一条规则写在多处、措辞对不上�
 | 2026-12-19 | v1.12 | 勾选第 2c 步 PR 2；登记覆盖表与设计稿审查留下的问题 D33～D42 |
 | 2026-12-19 | v1.13 | 当前位置改为 PR 2 已开 PR #20；v1.11 日期改为提交日 |
 | 2026-12-19 | v1.14 | 关闭 D32～D42；第 2 步覆盖表条数改为现统计 115；PR 1 说明补 D32 |
+| 2026-12-19 | v1.15 | PR 2 已合入（PR #20）；PR 3 拆为 3a、3b、3c；关闭 3a 的 D2、D3、D6、D7、D21、D25～D29、D31 |
+| 2026-12-19 | v1.16 | 按 3a CP-06 审查修订：PR 结论补 ⏭ 档位；规模定级改为指向 commit-rules §5；叠分支句去掉复述 |
+| 2026-12-19 | v1.17 | 按 3a CP-06 第 2 轮审查修订：pr-review §6 判据、步骤与推荐接上 ⏭，审查未完成不得合并 |
+| 2026-12-19 | v1.18 | 按 3a CP-06 第 3 轮审查修订：编排 checkpoints、guidance 的 CP-08 回复改为指向 pr-review §6.2 |

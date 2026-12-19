@@ -1,6 +1,6 @@
 # Code Review（每次 commit 前必跑）
 
-> 来源：`docs/code-review.md` v1.8、`.cursor/skills/sdlc-review`、`docs/stages/05-release.md`、`docs/decision-rubrics.md` §3 CP-06（基准 `8faa9c7`）。§1～§11 节号与旧文档一致；§12 为新增
+> 来源：`docs/code-review.md` v1.8、`.cursor/skills/sdlc-review`、`docs/stages/05-release.md`、`docs/decision-rubrics.md` §3 CP-06（基准 `8faa9c7`）。§12 为新增
 > 执行方式：Cursor Bugbot / Security Review subagent（只读）
 
 ## 1. 硬性规则
@@ -52,7 +52,7 @@ Agent 根据**本次待提交 diff** 自动选档，并在 Review 前告知你�
 | `.github/**`（CI 工作流及其配置）、`scripts/check-ci-workflow-security.mjs`、`harness.config.ts` | L2 |
 | 项目自定义（如核心业务模块目录） | L2 |
 
-模板见 `templates/review-policy.example.md`。
+模板见 [templates/review-policy.example.md](../../../templates/review-policy.example.md)。
 
 ## 4. Subagent 调用
 
@@ -144,7 +144,7 @@ Custom Instructions: <见下>
 | 仅 Low / 风格类 | ⚠️ 可提交但有保留 | 确认提交或先修 |
 | 有 Medium（无新 Blocker/High） | ⚠️ 可提交但有保留 | 由人决定确认提交或先修（§12） |
 | 有新的 High 或 Blocker | ❌ 建议先修 | 先修 review |
-| 记录检查（§5.1 #8～#10）：敏感信息命中记 Blocker；经验记录缺条目、缺根因或手段、只到第 5 级未写原因、复发未按 memory §5.4 处理记 High；超规模已写明行数与理由记 Medium，未写明记 High | 按上面各行判定，与问题表一致 | 敏感信息命中时快速档也不得「确认提交」 |
+| 记录检查（§5.1 #8～#10）：敏感信息命中记 Blocker；经验记录缺条目、缺根因或手段、只到第 5 级未写原因、复发未按 memory §5.4 处理记 High；超规模按 [commit-rules](commit-rules.md) §5 定级 | 按上面各行判定，与问题表一致 | 敏感信息命中时快速档也不得「确认提交」 |
 | subagent 失败 | ⏭ Review 未完成 | 重试 / 暂停，**禁止默认 commit** |
 
 **禁止：** 缺少「审查结论」表；结论与 findings 表格矛盾；用「自行判断」代替明确结论。
