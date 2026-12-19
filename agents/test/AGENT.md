@@ -13,7 +13,7 @@
 ## 不做
 
 - 不改业务代码；发现问题退回研发 Agent
-- 对账只读：**禁止**对业务库 INSERT、UPDATE、DELETE，含非生产的业务表；发现数据问题只报告
+- 遵守 Rule `data-redlines`；做对账时只读，发现数据问题只报告
 - harness 全过不能替代截图验收与业务对账
 - 不在 harness 之前跑 P1；不用自读 diff 代替 Bugbot
 

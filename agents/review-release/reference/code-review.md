@@ -69,9 +69,9 @@ Diff: uncommitted changes
 Custom Instructions: <见下>
 ```
 
-**Custom Instructions（必填项由项目定义）：** 项目 AGENTS.md 中的审查关注点；**须包含** `guard:sdlc-commit-rules` 终端输出的 `applicable_rules` 对应 `.cursor/rules` / 专项 docs；须对照 `security-baseline.mdc` 与 `data-redlines.mdc`（禁止生产库写、SQL 拼接、日志敏感信息、未校验 body）；对照 `requirements.md`、`architecture.md`（快速档为快速档说明）检查实现与规格一致；diff 涉及记录文件时，写入 [commit-rules](commit-rules.md) §6 的检查范围与查什么。**须写入 §12 全文**（范围、退出、换方向）。
+**Custom Instructions（必填项由项目定义）：** 项目 AGENTS.md 中的审查关注点；**须包含** `guard:sdlc-commit-rules` 终端输出的 `applicable_rules` 对应 `.cursor/rules` / 专项 docs；须对照红线 Rule `security-baseline`、`data-redlines` 全文；对照 `requirements.md`、`architecture.md`（快速档为快速档说明）检查实现与规格一致；diff 涉及记录文件时，写入 [commit-rules](commit-rules.md) §6 的检查范围与查什么。**须写入 §12 全文**（范围、退出、换方向）。
 
-**Security Review 默认追加（L2）：** 对照 Rule `security-baseline.mdc`（SQL 参数化、日志脱敏、服务端权限/计价、Zod 边界）与 **`data-redlines.mdc`**（**禁止** diff 或脚本对**生产库**写操作；对账/reconcile 须只读）。diff 命中 `.github/**`、`scripts/check-ci-workflow-security.mjs` 或 `harness.config.ts` 时再对照 **`ci-security.mdc`** 与 `docs/ci-security.md` R1～R16，要求 `guard:ci-workflow-security` 通过，并确认检查规则和 harness 检查步骤没有被删除或放宽。
+**Security Review 默认追加（L2）：** 对照 Rule `security-baseline` 与 **`data-redlines`** 全文，检查 diff 与其中的脚本。diff 命中 `.github/**`、`scripts/check-ci-workflow-security.mjs` 或 `harness.config.ts` 时再对照 Rule **`ci-security`** 与 `docs/ci-security.md` R1～R16，要求 `guard:ci-workflow-security` 通过，并确认检查规则和 harness 检查步骤没有被删除或放宽。
 
 **Next.js 项目必加（命中 §3 middleware/proxy/auth Cookie 路径时）：** 禁止为改 Header/Cookie 而 `response.text()` 后再 `new Response(string)` 且未拷贝 `Content-Type`（默认 `text/plain` → 整页源码）；只改 Cookie 须透传 `response.body`；禁止 middleware 与 `/api/auth` 双写同一会话 Cookie。详见 §8 与 Rule `nextjs-middleware-response.mdc`。
 
@@ -205,7 +205,7 @@ Custom Instructions: <见下>
 | 3 | 是否把「结构检查通过」当成「业务结果正确」 | 标准档、重型档混淆 → 要求补业务对账证据。快速档已命中 §1 时不补对账 |
 | 4 | 发现问题后是否声称已在校验步骤中修数 | 有 → **Stop**；修数须另任务另授权 |
 
-**原则：** 校验 = 核对；产出 = 结论 + 问题；**禁止**改删业务数据。
+**原则：** 遵守 Rule `data-redlines` 的对账只读条款；本节是 CP-06 对它的检查。
 
 ## 10. P1 预 Review
 
