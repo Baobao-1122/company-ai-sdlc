@@ -12,7 +12,7 @@
 | [orchestrator](orchestrator/) | 编排 | 主对话 | `route.md` | `sdlc-workflow.mdc`、`sdlc-task-state`、`human-checkpoints.md`、`decision-rubrics.md`、`agent-active-guidance.md`、`task-state.md` |
 | [requirements](requirements/) | 需求 | 主对话 | `requirements.md` | `sdlc-requirements`、`stages/01`、`docs/product-templates/` |
 | [interaction](interaction/) | 交互设计 | 主对话出方案，子 Agent 检查 | `interaction.md` | 新建 |
-| [visual](visual/) | 视觉设计 | 子 Agent | `visual.md` | 新建；`~/.cursor/skills/frontend-design` |
+| [visual](visual/) | 视觉设计 | 子 Agent | `visual.md` | 新建；Skill `frontend-design`（第 2b 步入库） |
 | [architecture](architecture/) | 架构 | 主对话出方案，子 Agent 审查 | `architecture.md`、`tasks.md` | `sdlc-design`、`sdlc-architecture`、`stages/02`、`tech-stack-selection.md`；乙：数据分层 |
 | [development](development/) | 研发 | 用执行时子 Agent；用强时默认主对话，可并行 | 代码、migration、文档同步 | `sdlc-implement`、`stages/03`、`general-principles.mdc`、`docs-sync.mdc` |
 | [test](test/) | 测试 | 子 Agent，与研发分开 | `test-plan.md` | `sdlc-verify`、`stages/04`、`code-review.md` §10；甲：E2E；乙、丙：文档期清单 |

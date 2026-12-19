@@ -22,6 +22,8 @@
 | 2026-12-19 | v1.12 | 新增 §6 红线：4 份红线 Rule、`nextjs-middleware-response`、CI 安全配套与本仓库 `AGENTS.md` 硬性规程逐条写落点、检查环节、能力包现有引用；§5 补危险 git 操作逐项确认；统计 114 条，未覆盖 0 |
 | 2026-12-19 | v1.13 | v1.12 日期改为提交日 |
 | 2026-12-19 | v1.14 | 按 D33～D37 修订 §6 开头、补 CI 起步条款、改正 Next.js 落点与检查环节、R13 写法；统计 115 条，未覆盖 0 |
+| 2026-12-19 | v1.15 | 按 D20 把能力包里的红线重述收为「遵守 Rule」加本环节何时检查；§6 开头写明收与留的范围；统计不变 |
+| 2026-12-19 | v1.16 | 按 3c 验证补收漏列重述；§6 开头与最后一列同步；统计不变 |
 
 ## 怎么读
 
@@ -170,14 +172,14 @@
 
 ## 6. 红线
 
-本节所列条款不迁入能力包。落点分四类：一直生效或按路径生效的 Rule；技术栈层资产；红线配套原文件；本仓库 `AGENTS.md` 项目扩展。Rule 与资产的正文只有一份，各工具的规则文件由安装命令生成（[agent-architecture.md](agent-architecture.md) §4.3、§9）。§1～§3 里类型为「红线」的流程门禁不在本节，仍按各节落点。本节逐条写落点、由哪个环节检查，以及能力包里现在的引用位置；第 2c 步 D20 按最后一列把重述收成「遵守 X 红线（Rule）」加本环节何时检查。
+本节所列条款不迁入能力包。落点分四类：一直生效或按路径生效的 Rule；技术栈层资产；红线配套原文件；本仓库 `AGENTS.md` 项目扩展。Rule 与资产的正文只有一份，各工具的规则文件由安装命令生成（[agent-architecture.md](agent-architecture.md) §4.3、§9）。§1～§3 里类型为「红线」的流程门禁不在本节，仍按各节落点。本节逐条写落点、由哪个环节检查，以及能力包里现在的引用位置；第 2c 步 D20 已把重述收成「遵守 X 红线（Rule）」加本环节何时检查：编排 `checkpoints.md` §5 红线段与 `rubrics.md` §9 示例、研发 `AGENT.md`「不做」与 `implement.md` §1、§3、§6、架构 `design-blocks.md` §3.2 与 §3.5、架构 `templates/architecture.md` 业务数据与安全两行、测试 `AGENT.md`「不做」、测试 `templates/test-plan.md` 对账计划、审发 `code-review.md` §4 与 §9 原则。判据表的 Allow/Stop 行、汇报模板栏和审查必查项属于本环节检查，保留。最后一列补上本次新收的引用位置。
 
 | 旧文件 | 条款 | 切换后落点 | 检查环节 | 能力包现有引用 |
 |---|---|---|---|---|
-| `data-redlines.mdc` | 无 CP-10 授权不对生产库写；连接串与命令不默认指向生产；口头要求不算授权 | Rule `data-redlines`，一直生效 | 研发编码；测试 CP-05；审发 CP-06 安全审查；编排 CP-10 | 编排 `checkpoints.md` §3 CP-05、§5 红线段、`rubrics.md` §8 #4、§10；研发 `AGENT.md`「不做」、`implement.md` §2 第 4 步、§6；测试 `verify-order.md` §5 #9、§6；架构 `design-blocks.md` §1 #9、§3.5；需求 `cp01.md` §1 #4 |
+| `data-redlines.mdc` | 无 CP-10 授权不对生产库写；连接串与命令不默认指向生产；口头要求不算授权 | Rule `data-redlines`，一直生效 | 研发编码；测试 CP-05；审发 CP-06 安全审查；编排 CP-10 | 编排 `checkpoints.md` §3 CP-05、§5 红线段、`rubrics.md` §8 #4、§10；研发 `AGENT.md`「不做」、`implement.md` §2 第 4 步、§6；测试 `verify-order.md` §5 #9、§6；架构 `design-blocks.md` §1 #9、§3.5、`templates/architecture.md`；需求 `cp01.md` §1 #4 |
 | `data-redlines.mdc` | 生产连接串、账号、密码不进 CI 配置与 GitHub Secrets / Variables / Environments | 同上；与 `ci-security` 并列 | 审发 CP-06（L2）、CP-08 | 审发 `code-review.md` §4、§5.1 #7；`pr-review.md` §2.1 |
 | `data-redlines.mdc` | 非生产本地库、验收库按 migration 链与测试需要读写 | 同上 | 架构 CP-02；测试结构链 | 架构 `design-blocks.md` §3.1；测试 `verify-order.md` §2 |
-| `data-redlines.mdc` | 校验、对账、reconcile 只读；发现错误只报告，修数另开任务 | 同上 | 架构 CP-02；测试只读对账；审发 CP-06 | 架构 `design-blocks.md` §3.2；测试 `verify-order.md` §3、§5 #5；审发 `code-review.md` §9；编排 `checkpoints.md` §5 红线段 |
+| `data-redlines.mdc` | 校验、对账、reconcile 只读；发现错误只报告，修数另开任务 | 同上 | 架构 CP-02；测试只读对账；审发 CP-06 | 架构 `design-blocks.md` §3.2、`templates/architecture.md`；测试 `AGENT.md`「不做」、`verify-order.md` §3、§5 #5、`templates/test-plan.md`；研发 `implement.md` §1、§3、§6；审发 `code-review.md` §9；编排 `checkpoints.md` §5 红线段 |
 | `security-baseline.mdc` | 参数化查询，不拼接 SQL | Rule `security-baseline`，一直生效 | 研发编码；审发 CP-06 安全审查 | 研发 `implement.md` §2 第 4 步；审发 `code-review.md` §4 |
 | `security-baseline.mdc` | 日志不输出密码、token、cookie、私钥、卡号 | 同上 | 研发编码；审发 CP-06 | 同上；记录文件另见审发 `commit-rules.md` §6 |
 | `security-baseline.mdc` | 权限、计价、额度、订单状态、持久化在服务端校验与执行 | 同上 | 架构 CP-02 安全块；审发 CP-06 | 架构 `design-blocks.md` §1 #9、§3.5；审发 `code-review.md` §4 |

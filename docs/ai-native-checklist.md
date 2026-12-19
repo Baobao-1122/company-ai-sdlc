@@ -7,7 +7,7 @@
 
 ## 当前位置
 
-第 1、2 步已完成，PR #14、#16～#18 合入集成分支。第 2c 步进行中：PR 1 已合入（[PR #19](https://github.com/Baobao-1122/company-ai-sdlc/pull/19)，`29b65cf`）；PR 2 已合入（[PR #20](https://github.com/Baobao-1122/company-ai-sdlc/pull/20)，`062f63a`）；PR 3 分 3a、3b、3c 三个 PR，3a 已合入（[PR #21](https://github.com/Baobao-1122/company-ai-sdlc/pull/21)，`f8e8cdf`），3b（编排与测试）进行中。
+第 1、2 步已完成，PR #14、#16～#18 合入集成分支。第 2c 步进行中：PR 1 已合入（[PR #19](https://github.com/Baobao-1122/company-ai-sdlc/pull/19)，`29b65cf`）；PR 2 已合入（[PR #20](https://github.com/Baobao-1122/company-ai-sdlc/pull/20)，`062f63a`）；PR 3 分 3a、3b、3c 三个 PR，3a 已合入（[PR #21](https://github.com/Baobao-1122/company-ai-sdlc/pull/21)，`f8e8cdf`），3b 已合入（[PR #22](https://github.com/Baobao-1122/company-ai-sdlc/pull/22)，`980f0a3`），3c（红线去重）进行中。
 
 ---
 
@@ -101,11 +101,11 @@ PR #16～#18 审查反复出现「同一条规则写在多处、措辞对不上�
 | D13 | PR #17 合并 | 升档后快速档的 `scope`、`acceptance` 与旧 `test-plan.md`、`review.md` 未作废 | 已关闭：重置行写明 `scope`、`acceptance` 清空，旧 `test-plan.md`、`review.md` 标「作废」不删 |
 | D14 | PR #17 Low | 命中 verify-order §1 自动退回重判时，编排第 3 步、`guidance.md` 未指向 §7 重置行 | 已关闭：两处补指向 |
 | D15 | A1/B 合并 | 文档期清单同意只写 `route.md`，memory §2、§4 未列 | 已关闭：memory §2 按档位写文档期清单落点，§4「不记」列入 |
-| D16 | 既有 | `docs/storage-map.md` 写 `runs/` 为「子 Agent 运行进度」 | 限研发、测试 |
+| D16 | 既有 | `docs/storage-map.md` 写 `runs/` 为「子 Agent 运行进度」 | 已关闭：storage-map §4.3 `runs/` 行改为研发、测试子 Agent |
 | D17 | 既有 | 测试 `AGENT.md`「输出 CP-05 汇报内容」与「只交回事实」矛盾 | 已关闭：测试 `AGENT.md` 改为把 CP-05 所需事实交回主对话 |
 | D18 | 既有 | P1 由主 Agent 执行、编排更新 task-state `reflection.p1`，但 memory §2「审查结论 → `review.md`」未区分 P1 | 已关闭：memory §2 写明 P1 结论落点为 `reflection.p1`，不写入 `review.md` |
 | D19 | 既有 | `test-plan.md` 模板缺 P1 触发原因列 | 已关闭：`test-plan.md` 触发判定表补「触发原因」列 |
-| D20 | 讨论 | 红线在 11 个能力包文件里被重述 | 收成「遵守 X 红线（Rule）」+ 本环节何时检查 |
+| D20 | 讨论 | 红线在 11 个能力包文件里被重述 | 已关闭：9 个能力包文件里的重述收为「遵守 X 红线（Rule）」+ 本环节何时检查；判据行、模板栏、审查必查项属于检查，保留（覆盖表 §6 开头列明） |
 | D21 | 讨论 | `pr-review.md`、`code-review.md` 开头「节号与旧文档一致」 | 已关闭：两处删除 |
 | D22 | 第 3 批待办 | 「复发待人看」只在 CP-06 模板里有；memory §5.4 允许在 CP-05、CP-08 汇报，测试 CP-05 模板与 `pr-review` §5 结论模板没有这一栏 | 已关闭：verify-order §6 与 pr-review §5 各补「复发待人看」，指向 memory §5.4 |
 | D23 | 第 3 批待办 | 编排 `rubrics.md`、`checkpoints.md` 的 CP-10 没有「`ops-log.md` 已写正本」核对项，也没写回滚 | 已关闭：memory §2 写明正本含回滚；rubrics §8、checkpoints CP-10 改为指向 |
@@ -115,7 +115,7 @@ PR #16～#18 审查反复出现「同一条规则写在多处、措辞对不上�
 | D27 | PR #19 Low | `release-hygiene` §1 合并结果只写一次「确认提交」 | 已关闭：release-hygiene §1 改为按 code-review §5 完整走 CP-06 |
 | D28 | PR #19 Low | `pr-review` §5 ✅/⚠️/❌ 标记仍复述 findings 退出条件 | 已关闭：pr-review §5 标记表只留合并证据、覆盖、规模、口径，findings 指向 code-review §12 与 §5.3 |
 | D29 | PR #19 Low | 测试 `verify-order` §4 第 2 步写「含 code-review §12」，没写全文 | 已关闭：改为「含 code-review §12 全文」 |
-| D30 | PR #19 既有 | `agents/README.md` Agent 一览的视觉行写了本机路径 `~/.cursor/skills/frontend-design` | 只写 Skill 名，注明第 2b 步入库 |
+| D30 | PR #19 既有 | `agents/README.md` Agent 一览的视觉行写了本机路径 `~/.cursor/skills/frontend-design` | 已关闭：视觉行改为 Skill `frontend-design`，注明第 2b 步入库 |
 | D31 | PR #19 既有 | 审查与发布 `code-review.md` §3「模板见 `templates/review-policy.example.md`」从 `reference/` 解析不到 | 已关闭：改为相对链接 `../../../templates/review-policy.example.md` |
 | D32 | PR 2 自查既有 | 设计稿 §9、§10.1 把 `ci-security.mdc` 写成一直生效，Rule 实际按路径生效（`alwaysApply: false`） | 已关闭：设计稿两处改为「按路径生效的红线」；覆盖表 §6 已按实际写法落地（`e196e9b`） |
 | D33 | PR 2 覆盖表 Medium | §6 开头写「本节所列红线……仍是 Rule」，但 Next.js 行是技术栈层资产、CI 配套行是原文件保留、两条 `AGENTS.md` 行是项目扩展 | 已关闭：开头改为按落点分类说明，与各行一致 |
@@ -243,3 +243,6 @@ PR #16～#18 审查反复出现「同一条规则写在多处、措辞对不上�
 | 2026-12-19 | v1.24 | 按 3b CP-08 审查修订：标准档 `cp.design` 延到 CP-01 再定；恢复行在适用且未 passed 时重开设计确认 |
 | 2026-12-19 | v1.25 | 第 3 步登记 S4：task-state 缺设计拆分完成信号，CP-02「调整范围」回退延到第 3 步 |
 | 2026-12-19 | v1.26 | 按 S4 登记 CP-06 审查修订：列表标题与合并到 main 改为 S1～S4；S4 中断表述收窄为三种终态 |
+| 2026-12-19 | v1.27 | 当前位置改为 3b 已合入、3c 进行中；关闭 D16、D20、D30 |
+| 2026-12-19 | v1.28 | 按 3c 验证修订：D20 补收漏列的重述，关闭说明改为 9 个能力包文件 |
+| 2026-12-19 | v1.29 | 按 3c CP-06 审查修订：研发禁止项点名红线 Rule；架构模板安全行补回 CP-10 |

@@ -16,7 +16,7 @@
 - 不顺手修范围外的问题
 - 修复时不自行新增规则
 - 不新增 CP-02 未声明的生产依赖
-- 无 CP-10 授权不对生产库做任何写操作
+- 不违反红线：遵守 Rule `data-redlines`、`security-baseline`；执行 migration 或脚本前核对连接不指向生产
 - 实现完不自动 commit
 
 ## 运行形式
