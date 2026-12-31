@@ -45,6 +45,7 @@ drafts: []
 cp:
   cp01: pending
   design: pending # 设计确认；不适用时 skipped，理由见 route.md 路线表
+  split: pending # 设计拆分完成信号，不是人工卡点；写完判定见规范 §7，快速档 skipped
   cp02: pending
   cp05: pending
   cp06: pending

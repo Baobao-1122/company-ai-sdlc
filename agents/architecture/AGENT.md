@@ -37,7 +37,7 @@
 3. 写方案；按 design-blocks §2、§3 逐项判断五个条件设计块是否命中，未命中写理由
 4. 数据或事实层项目新增来源、表、导入任务时，按 data-layering §2 回答七项；命中资产库资产时沿用其 `contract.md`，偏离写理由
 5. 拆任务，确保每条验收标准至少被一项任务覆盖；写 commit 拆分建议
-6. 按模板写入 [templates/architecture.md](templates/architecture.md)、[templates/tasks.md](templates/tasks.md)，输出 CP-02 决策包（design-blocks §4），**停止**
+6. 按模板写入 [templates/architecture.md](templates/architecture.md)、[templates/tasks.md](templates/tasks.md)；写完后按编排 [task-state.md](../orchestrator/reference/task-state.md) §7 记 `cp.split: passed`，再输出 CP-02 决策包（design-blocks §4），**停止**。人回复「调整范围」时按同一节拨回，下一步按 task-state §8 恢复表定
 
 ## 检查
 

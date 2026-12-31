@@ -21,7 +21,7 @@
 
 项目 `AGENTS.md` § CP 判断扩展有 CP-02 行时追加。
 
-**前置：** 架构审查已按 [architecture-review.md](architecture-review.md) 判断并写下 status；`pending_confirm`、`changes_requested`、`revising` 时不得输出 CP-02。
+**前置：** 架构审查已按 [architecture-review.md](architecture-review.md) 判断并写下 status；`pending_confirm`、`changes_requested`、`revising` 时不得输出 CP-02。设计拆分须已写完，task-state 记 `cp.split: passed`（编排 [task-state.md](../../orchestrator/reference/task-state.md) §7）。
 
 ## 2. 基本内容（每次必写）
 

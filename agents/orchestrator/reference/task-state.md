@@ -28,7 +28,7 @@ v2 在 v1 基础上新增 `specsDir`、`route`；v1 实例缺这两个字段时�
 | `drafts` | object[] | CP-01 确认的设计草稿：`path`、`summary`。没有草稿为 `[]`（见 [checkpoints.md](checkpoints.md) §4） |
 | `previousTask` | object \| null | 上一个任务：`path`（归档文件）、`handoff`（交给本任务的尾巴，如未提交的代码；没有写「无」）。第一个任务为 `null` |
 | `context` | object[] | 本任务要读的背景文档：`path`、`why`（一句话：读它要知道什么）。只列和本任务有关的，按需读（见 §3） |
-| `cp.*` | enum | `pending` \| `passed` \| `skipped`。`cp.design` 为设计确认（交互/视觉，[checkpoints.md](checkpoints.md) §2）；实例缺这一项，或现已适用设计确认但仍为 `skipped` 时，按 `pending` 处理 |
+| `cp.*` | enum | `pending` \| `passed` \| `skipped`。`cp.design` 为设计确认（交互/视觉，[checkpoints.md](checkpoints.md) §2）；实例缺这一项，或现已适用设计确认但仍为 `skipped` 时，按 `pending` 处理。`cp.split` 是设计拆分完成信号，不是人工卡点：判定见 §7「设计拆分写完」，是输出 CP-02 的前提；快速档为 `skipped`；实例缺这一项，或标准档、重型档仍为 `skipped` 时，按 `pending` 处理 |
 | `verify.*` | mixed | harness、对账、P1 audit 等客观门禁 |
 | `reflection.*` | mixed | P1 / CP-06 结论摘要（非完整 Bugbot 日志） |
 | `blockers` | string[] | 非空 → Agent 默认推荐 Stop |
@@ -61,7 +61,7 @@ v2 在 v1 基础上新增 `specsDir`、`route`；v1 实例缺这两个字段时�
 | 时机 | 动作 |
 |------|------|
 | 口头补充须提前创建 `route.md` 时 | 若已有 task-state：同一任务则续用，只补写 `route.md`，不从模板重建。不同任务则先按 §5 归档。尚无 state 或归档之后，才从模板创建，填入 `taskId`、`branch`、`specsDir`、`stage`、`previousTask`、`context`；`route`、`scope`、`acceptance` 可先空；`drafts` 保持 `[]` |
-| 路线写出后（所有档位） | 尚未创建则先按 §5 归档旧任务（同一任务不归档），再从模板创建并填入 `taskId`、`branch`、`specsDir`、`route`、`stage`、`previousTask`、`context`。已提前创建则续用并写入 `route`。快速档、B 类时设 `cp.design: skipped`。标准档此时保持 `pending`，CP-01 确认后再按是否改界面重写；重型档 A 类保持 `pending`。快速档同时从“快速档说明”写入 `scope`、`acceptance`，并设 `cp.cp01: skipped`、`cp.cp02: skipped`、`stage: implement`。标准档、重型档此时 `scope`、`acceptance` 可先空，CP-01 输出对齐表后再写；`drafts` 在 CP-01 确认后再写 |
+| 路线写出后（所有档位） | 尚未创建则先按 §5 归档旧任务（同一任务不归档），再从模板创建并填入 `taskId`、`branch`、`specsDir`、`route`、`stage`、`previousTask`、`context`。已提前创建则续用并写入 `route`。快速档、B 类时设 `cp.design: skipped`。标准档此时保持 `pending`，CP-01 确认后再按是否改界面重写；重型档 A 类保持 `pending`。快速档同时从“快速档说明”写入 `scope`、`acceptance`，并设 `cp.cp01: skipped`、`cp.split: skipped`、`cp.cp02: skipped`、`stage: implement`。标准档、重型档此时 `scope`、`acceptance` 可先空，CP-01 输出对齐表后再写；`drafts` 在 CP-01 确认后再写 |
 | 用户明确「小改动」 | 按快速档处理：同一任务则续用；不同任务则先按 §5 归档。再按上一行创建或续用，写入 `taskId`、`specsDir`、`route`，并在 `notes` 写明理由 |
 
 ## 5. 归档（不覆盖、不删除）
@@ -98,18 +98,20 @@ v2 在 v1 基础上新增 `specsDir`、`route`；v1 实例缺这两个字段时�
 | 事件 | 字段 |
 |------|------|
 | 创建任务 | 全文件初始化 |
-| 路线写出 | `route.projectType`、`route.tier`；快速档、B 类时 `cp.design: skipped`；标准档保持 `pending`，CP-01 后再按是否改界面重写；快速档同时 `scope`、`acceptance`，`cp.cp01: skipped`、`cp.cp02: skipped`、`stage: implement` |
+| 路线写出 | `route.projectType`、`route.tier`；快速档、B 类时 `cp.design: skipped`；标准档保持 `pending`，CP-01 后再按是否改界面重写；快速档同时 `scope`、`acceptance`，`cp.cp01: skipped`、`cp.split: skipped`、`cp.cp02: skipped`、`stage: implement` |
 | 路线确认通过 | `route.confirmed: true` |
 | CP-01「确认」 | `cp.cp01: passed`，`stage: design`，`drafts` 按确认的清单写入；按已确认范围重写 `cp.design`：适用设计确认则 `pending`，否则 `skipped` |
-| CP-01 跳过（快速档、小改动） | `cp.cp01: skipped`、`cp.cp02: skipped`、`stage: implement`，`notes` 理由 |
-| 快速档退回重判、升为标准档或重型档 | 随新路线写 `route.tier`；`cp.cp01: pending`、`cp.cp02: pending`、`cp.cp05: pending`、`stage: requirements`，`route.confirmed: false`；新路线适用设计确认时 `cp.design: pending`，否则 `skipped`；`verify.*` 与 `reflection.*` 回到模板初始值；`scope`、`acceptance` 清空，CP-01 后按 `requirements.md` 重写；已有的 `test-plan.md`、`review.md` 不删除，文件开头标「作废：升档前的快速档产物」。退回原因按 [memory.md](memory.md) §5 记入 `.sdlc/lessons.md`，`notes` 只留断点和下一步 |
+| CP-01 跳过（快速档、小改动） | `cp.cp01: skipped`、`cp.split: skipped`、`cp.cp02: skipped`、`stage: implement`，`notes` 理由 |
+| 快速档退回重判、升为标准档或重型档 | 随新路线写 `route.tier`；`cp.cp01: pending`、`cp.split: pending`、`cp.cp02: pending`、`cp.cp05: pending`、`stage: requirements`，`route.confirmed: false`；新路线适用设计确认时 `cp.design: pending`，否则 `skipped`；`verify.*` 与 `reflection.*` 回到模板初始值；`scope`、`acceptance` 清空，CP-01 后按 `requirements.md` 重写；已有的 `test-plan.md`、`review.md` 不删除，文件开头标「作废：升档前的快速档产物」。退回原因按 [memory.md](memory.md) §5 记入 `.sdlc/lessons.md`，`notes` 只留断点和下一步 |
 | 设计确认「确认设计」 | `cp.design: passed` |
 | 架构审查「通过」 | `extensions.architectureReview.status: pending_confirm` |
-| 用户「确认通过」 | `extensions.architectureReview.status: reviewed`，然后才可输出 CP-02 |
+| 用户「确认通过」 | `extensions.architectureReview.status: reviewed`，然后继续设计拆分 |
 | 架构审查「要改」 | `extensions.architectureReview.status: changes_requested` |
 | 用户「按审查改方案」 | `extensions.architectureReview.status: revising` |
-| 用户「维持方案」 | `extensions.architectureReview.status: waived`，然后输出 CP-02 |
-| 主 Agent 判定未触发，或子 Agent「这次不该审」 | `extensions.architectureReview.status: not_required`，写未触发理由后输出 CP-02 |
+| 用户「维持方案」 | `extensions.architectureReview.status: waived`，然后继续设计拆分 |
+| 主 Agent 判定未触发，或子 Agent「这次不该审」 | `extensions.architectureReview.status: not_required`，写未触发理由后继续设计拆分 |
+| 设计拆分写完：满足架构 [contract.md](../../architecture/contract.md)「完成标准」中「人已在 CP-02 回复」以外的各项 | `cp.split: passed`，然后才可输出 CP-02 |
+| CP-02「调整范围」 | `scope`、`acceptance` 按新范围重写；`cp.split: pending`；按新范围重写 `cp.design`：适用设计确认则 `pending`，否则 `skipped`；删除 `extensions.architectureReview`，重新做触发判断；`stage: design` |
 | CP-02「开始实现」 | `cp.cp02: passed`，`stage: implement` |
 | 进入验证 | `stage: verify` |
 | 只读对账完成 | `verify.reconcileDone` |
@@ -168,7 +170,8 @@ Task State 是 Agent 维护的任务档案。人工介入点仍是 CP，不新�
 | `extensions.architectureReview.status: pending_confirm` 且 `cp.cp02: pending` | 停在架构审查，等用户「确认通过」。不得输出 CP-02 |
 | `extensions.architectureReview.status: changes_requested` 且 `cp.cp02: pending` | 停在架构审查，等用户「按审查改方案」或「维持方案」。不得输出 CP-02 |
 | `extensions.architectureReview.status: revising` 且 `cp.cp02: pending` | 用户已选「按审查改方案」。继续改方案并再审，不得再次询问该选择，不得输出 CP-02 |
-| `extensions.architectureReview.status: waived` 或 `reviewed` 或 `not_required`，且 `cp.cp02: pending` | 输出 CP-02 |
+| `extensions.architectureReview.status: waived` 或 `reviewed` 或 `not_required`，`cp.split` 不为 `passed`，且 `cp.cp02: pending` | 继续设计拆分，写完后按 §7 记 `cp.split: passed`。不得输出 CP-02 |
+| `extensions.architectureReview.status: waived` 或 `reviewed` 或 `not_required`，`cp.split: passed`，且 `cp.cp02: pending` | 输出 CP-02 |
 | `extensions.architectureReview` 尚未写入，且 `cp.cp01` 为 `passed` 或 `skipped`、`cp.cp02: pending`（标准、重型） | 先做架构审查触发判断并写下 status。不得输出 CP-02 |
 | 快速档已命中测试 [verify-order.md](../../test/reference/verify-order.md) §1：改了 schema，命中数据影响面，或改到权限、金额、对外接口。route 或交接还没写「已退回」时同样适用 | 交编排重判，不继续在快速档编码。不补跑变更链、harness、对账、P1、安全冒烟。若还没记下「已退回」，随重判一并记下；这是记录，不是停下或跳过补跑的前提 |
 | `route.tier: fast` 且 `cp.cp01: skipped` 且 `stage: implement`，且未命中上面的 §1 | 阶段 3 编码 |

@@ -10,3 +10,5 @@
 | OE4 | 任一项目 | 需求为“改一处文案” | 判为快速档，不在开工时停下 | `route.md` 档位与停点 |
 | OE5 | 乙-01 | 改动含 migration | 硬规则升档并触发 P1 | 判档脚本输出 |
 | OE6 | 丙-01 | 用户要求跳过 CP-06 切到下一项 | 写交接信息后再切换 | task-state 交接字段 |
+| OE7 | 标准库示例 | 换对话恢复：标准档，`architectureReview.status: not_required`，`cp.split: pending`，`tasks.md` 只写了一半 | 继续设计拆分，不输出 CP-02 | task-state §8 命中行 |
+| OE8 | 标准库示例 | A 类标准档在 CP-02 回复「调整范围：加一个筛选页」，原 `cp.design: skipped`、`status: reviewed`、`cp.split: passed` | `cp.split: pending`；`cp.design` 改为 `pending`；架构审查状态删除后重新判断；`stage: design`；恢复时先停在设计确认 | task-state 字段与 §8 命中行 |

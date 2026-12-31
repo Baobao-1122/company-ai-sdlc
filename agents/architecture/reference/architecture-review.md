@@ -111,6 +111,8 @@
 
 先按 §3 核对工作区。审查作废时不进入下面的分支。
 
+本节的「输出 CP-02」「进入 CP-02」都指继续设计拆分；拆分写完、task-state 记 `cp.split: passed` 后才输出 CP-02（编排 [task-state.md](../../orchestrator/reference/task-state.md) §7）。
+
 **总结论是「这次不该审」：** 不展示下面三项，也不在这一步给出「开始实现」。把子 Agent 的理由写成 `架构审查未触发：…`，`extensions.architectureReview.status` 记 `not_required`。然后输出 CP-02。是否开始实现只在 CP-02 询问。
 
 **总结论是「通过」：** 把结论汇总给用户并暂停。`status` 先记 `pending_confirm`。此状态不得输出 CP-02，也不得给出「开始实现」。
