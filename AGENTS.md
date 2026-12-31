@@ -48,6 +48,7 @@
 | `.cursor/skills/sdlc-*` | SDLC 阶段 Skill（含 `sdlc-task-state`、`sdlc-pr-review`、条件触发的 `sdlc-architecture`） |
 | `templates/task-state.template.yaml` | 业务项目 `.sdlc/task-state.yaml` 模板 |
 | `scripts/init-project-sdlc.sh` | 项目一键接入 |
+| `scripts/check-docs.mjs` | 标准库文档静态检查：相对链接与锚点、链接后的 § 引用、行数、密钥、真实项目名、能力包必备文件 |
 | `agents/` | 多 Agent 能力包骨架（未启用）：每个 Agent 的职责、交接约定、经验、评测、交接文件模板 |
 | `templates/cursor-agents/` | 子 Agent 入口示例（安装到业务项目 `.cursor/agents/`；本仓库不启用） |
 
@@ -57,6 +58,7 @@
 2. 改 `templates/` 后，检查 `init-project-sdlc.sh` 是否需要同步
 3. 不在此仓库添加业务项目依赖或 `.env`
 4. 用户问「项目怎么接入」→ 读 [docs/project-onboarding.md](docs/project-onboarding.md) 并按 §1 决策树 + §6 模板执行
+5. CP-05 前跑 `node scripts/check-docs.mjs --base origin/feat/ai-native-sdlc`（重构合并到 `main` 后去掉 `--base`），结果写进 CP-05：❌ 先修，⚠️ 须已登记。真实项目名名单放在仓库外，用环境变量 `SDLC_DENYLIST_FILE` 指定；未设置时输出「未检查真实项目名」，CP-05 照实写
 
 ## Git 提交
 
