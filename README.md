@@ -99,7 +99,9 @@ company-ai-sdlc/
 ├── tools/
 │   └── diagram-renderer/     # 共享 Mermaid SVG / 高清 PNG 渲染工具
 └── scripts/
-    └── init-project-sdlc.sh  # 一键接入脚本
+    ├── init-project-sdlc.sh  # 一键接入脚本
+    ├── check-docs.mjs        # 标准库文档静态检查（CP-05 前本机跑）
+    └── lib/                  # 检查脚本的模块
 ```
 
 ## 与现有 Skill 的关系

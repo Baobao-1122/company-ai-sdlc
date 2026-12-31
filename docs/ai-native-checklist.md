@@ -7,7 +7,7 @@
 
 ## 当前位置
 
-第 1、2、2c 步已完成。第 2c 步 PR 1～3 已合入：PR 1（[PR #19](https://github.com/Baobao-1122/company-ai-sdlc/pull/19)，`29b65cf`）、PR 2（[PR #20](https://github.com/Baobao-1122/company-ai-sdlc/pull/20)，`062f63a`）、3a（[PR #21](https://github.com/Baobao-1122/company-ai-sdlc/pull/21)，`f8e8cdf`）、3b（[PR #22](https://github.com/Baobao-1122/company-ai-sdlc/pull/22)，`980f0a3`）、3c（[PR #23](https://github.com/Baobao-1122/company-ai-sdlc/pull/23)，`883bd4c`）。第 3 步进行中：3-1（S4、S3 与本步计划调整）。
+第 1、2、2c 步已完成。第 2c 步 PR 1～3 已合入：PR 1（[PR #19](https://github.com/Baobao-1122/company-ai-sdlc/pull/19)，`29b65cf`）、PR 2（[PR #20](https://github.com/Baobao-1122/company-ai-sdlc/pull/20)，`062f63a`）、3a（[PR #21](https://github.com/Baobao-1122/company-ai-sdlc/pull/21)，`f8e8cdf`）、3b（[PR #22](https://github.com/Baobao-1122/company-ai-sdlc/pull/22)，`980f0a3`）、3c（[PR #23](https://github.com/Baobao-1122/company-ai-sdlc/pull/23)，`883bd4c`）。第 3 步进行中：3-1 已合入（[PR #27](https://github.com/Baobao-1122/company-ai-sdlc/pull/27)，`cd892e6`）；3-2 标准库文档静态检查：3-2a 链接检查已合入（[PR #28](https://github.com/Baobao-1122/company-ai-sdlc/pull/28)，`8480959`），3-2b 内容检查进行中。
 
 ---
 
@@ -159,6 +159,7 @@ PR #16～#18 审查反复出现「同一条规则写在多处、措辞对不上�
 | R15 | PR #27 既有 | 编排 `rubrics.md` §2 判据索引缺「设计确认」 | 登记，3-6 一起改 |
 | R16 | PR #27 Low | 编排 `checkpoints.md` §3「文档期清单询问」没有「暂停」选项，回复不明确时按跑 harness 处理，人回「暂停」也会去跑 harness | 登记，3-6 与 R13 一起定（改规则，需过 CP-04） |
 | R17 | PR #27 Low | 编排 `task-state.md` 没有字段记「用文档期清单代替 harness 且全部通过」；§8 按 `harnessPass` 恢复会建议重跑 harness，到不了 CP-05 | 登记，3-6 与 R13 一起定（改规则，需过 CP-04） |
+| R18 | 3-2 检查发现 | 现行 `docs/code-review.md` 336 行、`docs/project-onboarding.md` 583 行、`scripts/init-project-sdlc.sh` 353 行，超过单文件 300 行 | 登记，过渡期不改现行文件；第 7 步重写安装命令、合并到 main 时一并处理 |
 
 ## 第 3 步 · 编排 Agent
 
@@ -179,7 +180,7 @@ PR #16～#18 审查反复出现「同一条规则写在多处、措辞对不上�
 - [ ] 判档硬规则脚本（以项目甲的 P1、E2E 触发检查为底子）
 - [ ] 开工检查：未收尾任务、项目类型、红线与引用命令
 - [ ] `route.md` 生成；按档位启用检查点（只改能力包；同步改现行文档移到「合并到 main」）
-- [ ] 标准库文档静态检查（3-2；2026-12-31 讨论登记，参照 docs-as-code 做法）：不装依赖的检查脚本，查相对链接与锚点、「§x」指向的章节存在、新文件不超过 300 行、无真实项目名、无密钥、能力包必备文件齐全；先在本机 CP-05 前跑，是否接 CI 另按 `ci-security` 决定；只放确定性强、不常变的检查。需先过 CP-04
+- [x] 标准库文档静态检查（3-2；2026-12-31 讨论登记，参照 docs-as-code 做法）：不装依赖的检查脚本，查相对链接与锚点、「§x」指向的章节存在、新文件不超过 300 行、无真实项目名、无密钥、能力包必备文件齐全；先在本机 CP-05 前跑，是否接 CI 另按 `ci-security` 决定；只放确定性强、不常变的检查。需先过 CP-04。已完成（3-2）：`scripts/check-docs.mjs` 与 `scripts/lib/`，本仓库 `AGENTS.md` 执行规程第 5 条要求 CP-05 前跑。取舍：只查 `agents/`、`docs/` 与根目录两份说明的链接，`templates/`、`.cursor/` 是安装到项目的路径，不查；§ 只查紧跟链接的写法，`` `文件.md` §N `` 与单独 §N 不查；超长文件与项目名命中在基准上已有的只提示；密钥命中不分新旧一律报错；不含数字的密码不报，以免把 `z.string()` 这类代码误报
 - [ ] 子 Agent 入口约定：权限与模型启动时定死，越权需要写进结果交回主对话；检查点回复与口头补充落文件（设计稿 §6、§9）
 - [ ] 子 Agent 运行可见性（试行）：启动前说明、研发与测试写 `runs/` 进度文件（脱敏，提交前做敏感信息检查）、结束汇报核对实际模型与改动文件（以启动前内容快照为起点，并行时按分配范围，共用工作区按各范围合集）；入口示例同步补后台运行、进度文件、脱敏与只改分配范围；跑一段时间后在阶段复盘中调整（设计稿 §3）
 - [ ] 模型计划：`route.md` 模型计划、项目默认计划、切换与升级规则、`🤖` 标记、task-state 的 `route.models` 与 `modelLog`（设计稿 §5.7）
@@ -249,6 +250,7 @@ PR #16～#18 审查反复出现「同一条规则写在多处、措辞对不上�
 - [ ] 第 1～3 步完成；试点项目快速、标准、重型各至少一个任务跑通；迁移脚本可用
 - [ ] 第 2c 步 D1～D42、第 3 步 S1～S6 全部关闭；各 PR 审查保留项中没有未登记的 Medium 及以上问题
 - [ ] 同步改现行 `human-checkpoints.md`、`decision-rubrics.md`（2026-12-31 从第 3 步移来：过渡期改了等于新流程提前生效）
+- [ ] 本仓库 `AGENTS.md` 执行规程第 5 条的检查命令去掉 `--base`（默认基准改回 `origin/main`）；去掉前先处理 R10、R11：设计稿与本清单在 `main` 上不存在，会被当成超过 300 行的新文件报 ❌
 - [ ] `main` 打 tag `sdlc-legacy-final`
 - [ ] 集成分支对 `main` 提 PR，走 `sdlc-pr-review`
 
@@ -321,3 +323,5 @@ PR #16～#18 审查反复出现「同一条规则写在多处、措辞对不上�
 | 2026-12-31 | v1.35 | 关闭 S3：快速档文档期清单询问列入检查点 |
 | 2026-12-31 | v1.36 | 按 PR #27 审查：checkpoints §5 harness 行补指向文档期清单询问；登记 R13～R15 |
 | 2026-12-31 | v1.37 | 第 7 步登记项目特有内容的填写规范与接入确认，第 6 步阶段复盘加指向；登记 R16、R17 |
+| 2026-12-31 | v1.38 | 关闭 3-2：新增 `scripts/check-docs.mjs`，写明检查范围与取舍；当前位置改为 3-1、3-2a 已合入，3-2b 进行中；合并到 main 加检查命令去掉 `--base`；登记 R18 |
+| 2026-12-31 | v1.39 | 按 3-2b CP-06 审查：合并到 main 一项补去掉 `--base` 前先处理 R10、R11；取舍补密钥不分新旧、不含数字的密码不报；完成说明补 `scripts/lib/` |
