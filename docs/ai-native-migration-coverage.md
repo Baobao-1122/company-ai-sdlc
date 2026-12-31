@@ -25,6 +25,7 @@
 | 2026-12-19 | v1.15 | 按 D20 把能力包里的红线重述收为「遵守 Rule」加本环节何时检查；§6 开头写明收与留的范围；统计不变 |
 | 2026-12-19 | v1.16 | 按 3c 验证补收漏列重述；§6 开头与最后一列同步；统计不变 |
 | 2026-12-31 | v1.17 | Task State 两行补 S4：设计拆分写完记 `cp.split`，输出 CP-02 看它；CP-02「调整范围」拨回；统计不变 |
+| 2026-12-31 | v1.18 | `human-checkpoints.md` §2 行补快速档文档期清单询问与 CP-02 的 `cp.split` 前置；统计不变 |
 
 ## 怎么读
 
@@ -46,7 +47,7 @@
 | `sdlc-workflow.mdc` | 禁止 | 红线 | 编排 `reference/checkpoints.md` §8、`reference/guidance.md` §8 | 扩展（「小改动」改为由编排判定的快速档，见 §5） |
 | `sdlc-workflow.mdc` | 质量门禁（schema 链、只读对账、验证顺序、commit 前门禁） | 红线 | 架构 `reference/design-blocks.md` §3.1、§3.2；测试 `reference/verify-order.md` §1～§3；审发 `reference/code-review.md` §1 | 扩展（快速档按 §1 退回时不跑结构链、对账、harness 与 P1，见 §5） |
 | `human-checkpoints.md` | §1 总则 | 流程 | 编排 `reference/checkpoints.md` §1 | 原文 |
-| `human-checkpoints.md` | §2 暂停点一览 | 判据 | 编排 `reference/checkpoints.md` §2、§3 | 扩展（按档位启用、负责 Agent 列；CP-05 承认快速档退回不补跑） |
+| `human-checkpoints.md` | §2 暂停点一览 | 判据 | 编排 `reference/checkpoints.md` §2、§3 | 扩展（按档位启用、负责 Agent 列；CP-05 承认快速档退回不补跑；列入快速档文档期清单询问；CP-02 须 `cp.split: passed`） |
 | `human-checkpoints.md` | §2.1 CP-01 之前的设计草稿 | 红线 | 编排 `reference/checkpoints.md` §4 | 原文 |
 | `human-checkpoints.md` | §3 可自动执行 | 红线 | 编排 `reference/checkpoints.md` §5 | 扩展（快速档由编排判档后可改代码；命中 §1 时 harness 不在 CP-05 前执行） |
 | `human-checkpoints.md` | §4 标准流程与 CP 位置 | 流程 | 编排 `reference/checkpoints.md` §6 | 改写（标准档） |
