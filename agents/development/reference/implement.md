@@ -5,7 +5,7 @@
 
 ## 1. 开场（收到「开始实现」后第一句）
 
-开场由主对话说出。研发以子 Agent 运行时，子 Agent 不说下面的话，只把进展写进 `.sdlc/specs/<taskId>/runs/<环节>-<序号>.md`（设计稿 §3）。
+开场由主对话说出。研发以子 Agent 运行时，子 Agent 不说下面的话，只把进展写进 `.sdlc/specs/<taskId>/runs/<环节>-<序号>.md`（编排 [subagents.md](../../orchestrator/reference/subagents.md) §4）。
 
 下面这段只用于标准档、重型档。
 

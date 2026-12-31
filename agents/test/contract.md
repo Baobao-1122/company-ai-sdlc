@@ -16,7 +16,8 @@
 | 文件 | 模板 |
 |---|---|
 | `.sdlc/specs/<taskId>/test-plan.md` | [templates/test-plan.md](templates/test-plan.md) |
-| `.sdlc/specs/<taskId>/runs/<环节>-<序号>.md` | 每步追加一行，结束时写结束行；发现问题即写入并交回主对话，不直接问人 |
+| `.sdlc/specs/<taskId>/runs/<环节>-<序号>.md` | 格式与脱敏见编排 [subagents.md](../orchestrator/reference/subagents.md) §4 |
+| 交回 | 按 subagents §5 模板交回主对话；修复了问题（如修正测试代码）时必填防再犯手段。不直接问人 |
 
 ## 完成标准
 

@@ -15,8 +15,8 @@
 |---|---|
 | 代码与 migration | 只限 `tasks.md`（快速档为“快速档说明”）声明的文件 |
 | 文档同步 | 按 `docs-sync` 规则 |
-| `.sdlc/task-state.yaml` 进度 | 每项任务完成后更新 |
-| `.sdlc/specs/<taskId>/runs/<环节>-<序号>.md` | 以子 Agent 运行时每步追加一行，结束时写结束行；发现问题即写入并交回主对话：事实、影响、建议停在哪个检查点。不直接问人，不自行选定方案 |
+| `.sdlc/specs/<taskId>/runs/<环节>-<序号>.md` | 以子 Agent 运行时写，格式与脱敏见编排 [subagents.md](../orchestrator/reference/subagents.md) §4。task-state 由编排更新，本 Agent 不写（同上 §3） |
+| 交回 | 按 subagents §5 模板交回主对话；修复了问题时必填防再犯手段。不直接问人，不自行选定方案 |
 
 本 Agent 不产出交接文件模板。
 

@@ -19,7 +19,7 @@
 
 ## 运行形式
 
-子 Agent，与研发分开，不读研发的对话过程，只读交接文件和代码。进展写入 `.sdlc/specs/<taskId>/runs/<环节>-<序号>.md`，序号由编排启动前分配；发现问题交回主对话，不直接问人。P1 的 Bugbot 由主对话调起。
+子 Agent，与研发分开，不读研发的对话过程，只读交接文件和代码。进展写入 `.sdlc/specs/<taskId>/runs/<环节>-<序号>.md`，序号与文件范围由编排启动前分配；发现问题按模板交回主对话，不直接问人（编排 [subagents.md](../orchestrator/reference/subagents.md)）。P1 的 Bugbot 由主对话调起。
 
 ## 细则（按需读）
 
