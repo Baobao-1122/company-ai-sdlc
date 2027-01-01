@@ -3,7 +3,7 @@
 > 放在项目 `.sdlc/decisions.md`。何时写、怎么写见编排 [reference/memory.md](../reference/memory.md) §4
 > 只记带理由的项目级决定。不记检查点是否通过、任务进度、CP-10 授权（在 `ops-log.md`）、个人偏好
 > 规则正文只放一处：状态为「有效」且形成项目规则时，正文写入 `AGENTS.md` 扩展区，这里只写指向
-> 脱敏：连接串、token、密码、cookie、账号、私钥或 pem 路径、主机地址只写环境名或变量名
+> 脱敏：连接串、token、密码、cookie、账号、私钥或 pem 路径、主机地址、卡号只写环境名或变量名
 
 ## 状态
 

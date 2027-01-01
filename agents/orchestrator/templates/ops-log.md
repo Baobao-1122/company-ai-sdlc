@@ -2,7 +2,7 @@
 
 > 放在项目 `.sdlc/ops-log.md`。这是 CP-10 高风险操作授权的**正本**（例如部署、SSH、生产库写入、DMS 变更、删库；范围以编排 [reference/checkpoints.md](../reference/checkpoints.md) CP-10 为准）；`route.md` 与发布说明只写指向条目编号
 > 每条都须先过 CP-10 授权。执行操作的人或 Agent 授权时写一条，操作后补结果；编排在 `route.md` 写指向并核对
-> 脱敏：连接串、token、密码、cookie、账号、私钥或 pem 路径、主机地址只写环境名或变量名，不写原值。提交前由审查与发布 Agent 做敏感信息检查，命中即不提交
+> 脱敏：连接串、token、密码、cookie、账号、私钥或 pem 路径、主机地址、卡号只写环境名或变量名，不写原值。提交前由审查与发布 Agent 做敏感信息检查，命中即不提交
 
 ## 条目
 
