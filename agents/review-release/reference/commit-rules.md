@@ -68,6 +68,6 @@ pnpm guard:sdlc-commit-rules
 | 项 | 内容 |
 |---|---|
 | 范围 | 本次 diff 涉及的 `.sdlc/specs/<taskId>/runs/`、`.sdlc/ops-log.md`、`docs/incidents/`、`.sdlc/decisions.md`、`.sdlc/lessons.md`，以及 `.sdlc/specs/<taskId>/` 下的交接文件 |
-| 查什么 | 范围内文件的全文（不只本次新增行）里的连接串、token、密码、cookie、账号、私钥或 pem 路径、主机地址；只允许写环境名或变量名（存放地图 §4.3） |
+| 查什么 | 范围内文件的全文（不只本次新增行）里的连接串、token、密码、cookie、账号、私钥或 pem 路径、主机地址、卡号；只允许写环境名或变量名（存放地图 §4.3） |
 | 怎么查 | 有 guard 时由 `guard:sdlc-commit-rules` 扫描；未接入前由审查与发布 Agent 逐文件查看，并把范围写进 Bugbot Custom Instructions |
 | 命中 | 不提交，退回写入方改成环境名或变量名；写入方是已结束的子 Agent 时不退回，由编排改，改完交回本 Agent 再查一遍（编排 [subagents.md](../../orchestrator/reference/subagents.md) §3）；审查结论只写文件和行号，不复写原值 |

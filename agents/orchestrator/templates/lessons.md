@@ -3,7 +3,7 @@
 > 放在项目 `.sdlc/lessons.md`。何时记、怎么记见编排 [reference/memory.md](../reference/memory.md) §5
 > 审查、测试 Agent 只报告，由编排统一写入。线上事故全文在 `docs/incidents/`，这里只留一行和指向
 > 不整份读入上下文，按「涉及路径」召回（memory §5.5）
-> 脱敏：连接串、token、密码、cookie、账号、私钥或 pem 路径、主机地址只写环境名或变量名
+> 脱敏：连接串、token、密码、cookie、账号、私钥或 pem 路径、主机地址、卡号只写环境名或变量名
 
 ## 字段
 
