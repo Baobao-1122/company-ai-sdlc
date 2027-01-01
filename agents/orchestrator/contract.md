@@ -17,7 +17,7 @@
 | 文件 | 模板 |
 |---|---|
 | `.sdlc/specs/<taskId>/route.md` | [templates/route.md](templates/route.md) |
-| `.sdlc/task-state.yaml` | [templates/task-state.yaml](templates/task-state.yaml)（schemaVersion 2，新增 `specsDir`、`route`；规范见 [reference/task-state.md](reference/task-state.md)） |
+| `.sdlc/task-state.yaml` | [templates/task-state.yaml](templates/task-state.yaml)（schemaVersion 2，新增 `specsDir`、`route`，其后增补 `running`；规范见 [reference/task-state.md](reference/task-state.md)） |
 | `.sdlc/decisions.md`、`.sdlc/lessons.md` | [templates/decisions.md](templates/decisions.md)、[templates/lessons.md](templates/lessons.md)；写法见 [reference/memory.md](reference/memory.md) §4、§5 |
 | `route.md` 的「CP-10 指向」 | 编排只写指向并核对；`.sdlc/ops-log.md` 正本由执行操作的人或 Agent 按 [templates/ops-log.md](templates/ops-log.md) 写 |
 | `.sdlc/upstream-candidates.md` | CP-09 人答「会」时追加；字段见 [docs/asset-library.md](../../docs/asset-library.md) §5.2 |

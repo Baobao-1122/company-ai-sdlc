@@ -15,7 +15,7 @@
 
 ## 2. Schema（schemaVersion: 2）
 
-v2 在 v1 基础上新增 `specsDir`、`route`；v1 实例缺这两个字段时按“未判档”处理，可直接续用。
+v2 在 v1 基础上新增 `specsDir`、`route`；v1 实例缺这两个字段时按“未判档”处理，可直接续用。其后增补 `running`，`schemaVersion` 仍为 2；实例缺 `running` 时按 `null` 处理。
 
 | 字段 | 类型 | 说明 |
 |------|------|------|
@@ -32,6 +32,7 @@ v2 在 v1 基础上新增 `specsDir`、`route`；v1 实例缺这两个字段时�
 | `verify.*` | mixed | harness、对账、P1 audit 等客观门禁 |
 | `reflection.*` | mixed | P1 / CP-06 结论摘要（非完整 Bugbot 日志） |
 | `blockers` | string[] | 非空 → Agent 默认推荐 Stop |
+| `running` | object \| null | 子 Agent 运行中记录：`run`（`<环节>-<序号>`）、`snapshot`（快照位置，命名由 3-6a 脚本定；Bugbot 与安全审查写空字符串；架构审查在脚本就绪前写工作区外那份启动前 `git status --short` 文件的路径）、`since`（ISO 8601）。无运行中的子 Agent 时为 `null`。实例缺这一项时按 `null` 处理。`schemaVersion` 仍为 2 |
 | `extensions` | object | **项目特有**扩展（见各项目 `AGENTS.md`） |
 
 大块终端日志 **不**写入 State；写路径或一行摘要到 `notes` / 对应字段。`notes` 只写断点和下一步，不超过 5 行；设计决定写进设计文档，再在 `context` 里指向它。人的决定与约束记入 `.sdlc/decisions.md`，经验与 bug 记入 `.sdlc/lessons.md`，不写进 `notes`（[memory.md](memory.md) §2）。
@@ -40,7 +41,7 @@ v2 在 v1 基础上新增 `specsDir`、`route`；v1 实例缺这两个字段时�
 
 | 时机 | 动作 |
 |------|------|
-| **新 Chat / 用户说「续任务」「继续 SDLC」** | **第一件事**：Read `.sdlc/task-state.yaml`、`.sdlc/history/index.md`（若有）、`.sdlc/decisions.md`、`.sdlc/ops-log.md`；有 `specsDir` 时再读其中影响判断的交接文件，没有 `specsDir` 但 `route.md` 已存在时仍读这一份。再读 `git branch --show-current`，对照 `branch` 字段；汇报 `stage` + 下一步（§8）。约束从 `decisions.md` 恢复；`route.md` 已存在时，口头补充和 CP-10 指向从这份文件恢复（[memory.md](memory.md) §3.3） |
+| **新 Chat / 用户说「续任务」「继续 SDLC」** | **第一件事**：Read `.sdlc/task-state.yaml`、`.sdlc/history/index.md`（若有）、`.sdlc/decisions.md`、`.sdlc/ops-log.md`；有 `specsDir` 时再读其中影响判断的交接文件，没有 `specsDir` 但 `route.md` 已存在时仍读这一份。再读 `git branch --show-current`，对照 `branch` 字段；汇报 `stage` + 下一步（§8）。`running` 不为空时先按 §8 处理。约束从 `decisions.md` 恢复；`route.md` 已存在时，口头补充和 CP-10 指向从这份文件恢复（[memory.md](memory.md) §3.3） |
 | **任何开发类任务开场** | 开工检查的一部分：存在则 Read 并汇报，不存在则准备创建；并按 [memory.md](memory.md) §5.5 按路径召回经验 |
 | **派 Bugbot / Security** | 将 `scope`、`verify.dataImpact` 等写入 Custom Instructions（可选） |
 
@@ -125,6 +126,8 @@ v2 在 v1 基础上新增 `specsDir`、`route`；v1 实例缺这两个字段时�
 | 用户 CP-09 指定下一项 | 按 §5 归档，再创建新 state |
 | 用户「暂停」 | `stage: paused` |
 | 用户「继续改」 | `stage: implement`，追加 `blockers` 或清空已修项 |
+| 启动任一子 Agent 前、存快照前 | `running.run`、`running.snapshot`、`running.since`（[subagents.md](subagents.md) §2）。Bugbot 与安全审查不存快照，`snapshot` 写空字符串。架构审查在脚本就绪前把启动前 `git status --short` 写入工作区外文件，`snapshot` 写该路径 |
+| 子 Agent 核对完成、尚未落文件的新要求已写入，且快照记录已删（Bugbot 与安全审查无快照记录；架构审查按 §3 核对完成） | `running: null` |
 
 **每次更新**须写 `updatedAt`（ISO 8601）、`updatedBy: agent`。State 记录进度，**不替代 CP**；授权仍靠人工 CP 回复。
 
@@ -161,6 +164,7 @@ Task State 是 Agent 维护的任务档案。人工介入点仍是 CP，不新�
 
 | state 条件 | 建议下一步 |
 |------------|-----------|
+| `running` 不为 `null` | 先问人旧对话里的子 Agent 是否已结束。确认前不改文件、不执行 git 操作、不输出检查点、不写入、不清空 `running`、不启动子 Agent、不进入下一环节、不归档、不切换任务。确认结束后：先看 `running.run` 的环节。环节为 Bugbot 或安全审查时，按现行 code-review 处理，不做快照核对；环节为架构审查时，按 [architecture-review.md](../../architecture/reference/architecture-review.md) §3 与 `running.snapshot` 所指的启动前 `git status` 文件再比，有变化则先还原、作废；其他环节按 [subagents.md](subagents.md) §6 核对。基线文件读不到时停下问人，不采纳该轮结论，不写入、不清空 `running`。核对完成且无需再问人时：若有尚未落文件的新要求，请人贴过来并写入；无论有没有待贴回内容，都清空 `running` |
 | 用户提的新任务与 state 的 `taskId` 不同 | 先汇报旧任务断点；用户确认切换后按 §5 归档，不覆盖 |
 | `route` 缺失，或 `route.tier` 为空 | 先判档（v1 实例，或口头补充提前创建、路线尚未写出） |
 | `route.tier` 为 standard 或 heavy，且 `cp.cp01: skipped` 或 `cp.cp02: skipped` | 按 §7「快速档退回重判、升为标准档或重型档」重置，再走路线确认，不得进入编码 |

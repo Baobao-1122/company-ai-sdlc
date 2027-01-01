@@ -72,6 +72,13 @@ reflection:
 # 阻塞项（非空时推荐 Stop，不得默认提交）
 blockers: []
 
+# 子 Agent 运行中记录；无运行时为 null。缺这一项按 null 处理
+# running:
+#   run: "测试-1"
+#   snapshot: "<快照位置，命名由 3-6a 脚本定；Bugbot 与安全审查写空字符串；架构审查在脚本就绪前写工作区外启动前 git status 文件路径>"
+#   since: ""
+running: null
+
 # 断点和下一步，不超过 5 行
 notes: ""
 
