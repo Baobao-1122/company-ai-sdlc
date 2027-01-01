@@ -7,7 +7,7 @@
 
 ## 当前位置
 
-第 1、2、2c 步已完成。第 2c 步 PR 1～3 已合入：PR 1（[PR #19](https://github.com/Baobao-1122/company-ai-sdlc/pull/19)，`29b65cf`）、PR 2（[PR #20](https://github.com/Baobao-1122/company-ai-sdlc/pull/20)，`062f63a`）、3a（[PR #21](https://github.com/Baobao-1122/company-ai-sdlc/pull/21)，`f8e8cdf`）、3b（[PR #22](https://github.com/Baobao-1122/company-ai-sdlc/pull/22)，`980f0a3`）、3c（[PR #23](https://github.com/Baobao-1122/company-ai-sdlc/pull/23)，`883bd4c`）。第 3 步进行中：3-1 已合入（[PR #27](https://github.com/Baobao-1122/company-ai-sdlc/pull/27)，`cd892e6`）；3-2 已合入（[PR #28](https://github.com/Baobao-1122/company-ai-sdlc/pull/28)，`8480959`；[PR #29](https://github.com/Baobao-1122/company-ai-sdlc/pull/29)，`873b5f2`）；3-3 子 Agent 协议拆两个 PR：3-3a 已合入（[PR #30](https://github.com/Baobao-1122/company-ai-sdlc/pull/30)，`f79e930`）；3-3b 入口示例与评测回放进行中。
+第 1、2、2c 步已完成。第 2c 步 PR 1～3 已合入：PR 1（[PR #19](https://github.com/Baobao-1122/company-ai-sdlc/pull/19)，`29b65cf`）、PR 2（[PR #20](https://github.com/Baobao-1122/company-ai-sdlc/pull/20)，`062f63a`）、3a（[PR #21](https://github.com/Baobao-1122/company-ai-sdlc/pull/21)，`f8e8cdf`）、3b（[PR #22](https://github.com/Baobao-1122/company-ai-sdlc/pull/22)，`980f0a3`）、3c（[PR #23](https://github.com/Baobao-1122/company-ai-sdlc/pull/23)，`883bd4c`）。第 3 步进行中：3-1 已合入（[PR #27](https://github.com/Baobao-1122/company-ai-sdlc/pull/27)，`cd892e6`）；3-2 已合入（[PR #28](https://github.com/Baobao-1122/company-ai-sdlc/pull/28)，`8480959`；[PR #29](https://github.com/Baobao-1122/company-ai-sdlc/pull/29)，`873b5f2`）；3-3 已合入：3-3a（[PR #30](https://github.com/Baobao-1122/company-ai-sdlc/pull/30)，`f79e930`）、3-3b（[PR #31](https://github.com/Baobao-1122/company-ai-sdlc/pull/31)，`9e610c5`）；3-4 主 Agent 上下文进行中。后续顺序：3-4 → 3-6a → 3-5 → 3-6b → 3-6c → 第 3 步收尾 → 第 7 步最小接入丁 → 再排第 4～6 步。
 
 ---
 
@@ -155,20 +155,20 @@ PR #16～#18 审查反复出现「同一条规则写在多处、措辞对不上�
 | R10 | 第 1 步既有 | `docs/agent-architecture.md` 568 行，超过单文件 300 行 | 登记，本次不修 |
 | R11 | 3-1 自查 | 本清单超过 300 行 | 登记；第 3 步收尾时把已关闭的第 2c 步问题表移到归档文件 |
 | R12 | 3-1 既有 | 编排 `task-state.md` §9 与模板写架构审查「未触发可省略整段」；§8 在这一段未写入时要求先做触发判断，省略后恢复会停在那一行 | 登记，本次不修 |
-| R13 | PR #27 Low | 编排 `checkpoints.md` §3「文档期清单询问」未写是否要五块决策包，`rubrics.md` §2 判据索引无此项 | 登记，3-6 定（改规则，需过 CP-04） |
-| R14 | PR #27 既有 | 编排 `checkpoints.md` §3「架构审查」行仍写「进入 CP-02」，未带 architecture-review §6 的说明 | 登记，3-6 一起改 |
-| R15 | PR #27 既有 | 编排 `rubrics.md` §2 判据索引缺「设计确认」 | 登记，3-6 一起改 |
-| R16 | PR #27 Low | 编排 `checkpoints.md` §3「文档期清单询问」没有「暂停」选项，回复不明确时按跑 harness 处理，人回「暂停」也会去跑 harness | 登记，3-6 与 R13 一起定（改规则，需过 CP-04） |
-| R17 | PR #27 Low | 编排 `task-state.md` 没有字段记「用文档期清单代替 harness 且全部通过」；§8 按 `harnessPass` 恢复会建议重跑 harness，到不了 CP-05 | 登记，3-6 与 R13 一起定（改规则，需过 CP-04） |
+| R13 | PR #27 Low | 编排 `checkpoints.md` §3「文档期清单询问」未写是否要五块决策包，`rubrics.md` §2 判据索引无此项 | 登记，3-6b 定（改规则，需过 CP-04） |
+| R14 | PR #27 既有 | 编排 `checkpoints.md` §3「架构审查」行仍写「进入 CP-02」，未带 architecture-review §6 的说明 | 登记，3-6b 一起改 |
+| R15 | PR #27 既有 | 编排 `rubrics.md` §2 判据索引缺「设计确认」 | 登记，3-6b 一起改 |
+| R16 | PR #27 Low | 编排 `checkpoints.md` §3「文档期清单询问」没有「暂停」选项，回复不明确时按跑 harness 处理，人回「暂停」也会去跑 harness | 登记，3-6b 与 R13 一起定（改规则，需过 CP-04） |
+| R17 | PR #27 Low | 编排 `task-state.md` 没有字段记「用文档期清单代替 harness 且全部通过」；§8 按 `harnessPass` 恢复会建议重跑 harness，到不了 CP-05 | 登记，3-6b 与 R13 一起定（改规则，需过 CP-04） |
 | R18 | 3-2 检查发现 | 现行 `docs/code-review.md` 336 行、`docs/project-onboarding.md` 583 行、`scripts/init-project-sdlc.sh` 353 行，超过单文件 300 行 | 登记，过渡期不改现行文件；第 7 步重写安装命令、合并到 main 时一并处理 |
-| R19 | 3-3a 第 6 轮 Low | 快照记录若用 `refs/sdlc/<taskId>/…`，会由多个工作区共用；同一 taskId 在两个工作区同时跑会互相覆盖 | 登记，3-6 快照脚本一起定；可用 `refs/worktree/sdlc/…` 或在名字里加工作区标识 |
-| R20 | 3-3a 第 6 轮 Low | 快照会把未忽略的未跟踪文件写入本地对象库；`git push --mirror` 会把快照记录推上去 | 登记，3-6 快照脚本一起定；脚本说明写明不要 mirror 推送快照记录 |
-| R21 | 3-3a 第 9 轮 Low | 编排 `subagents.md` 只读子 Agent 自动还原时，「疑似人改」靠 Agent 判断，人新建的未跟踪文件可能被删；备份没写何时删、可能含敏感内容 | 登记，3-6 快照脚本一起定：还原清单里的未跟踪文件列出由人确认；写明备份保留期限与敏感提示 |
+| R19 | 3-3a 第 6 轮 Low | 快照记录若用 `refs/sdlc/<taskId>/…`，会由多个工作区共用；同一 taskId 在两个工作区同时跑会互相覆盖 | 登记，3-6a 快照脚本一起定；可用 `refs/worktree/sdlc/…` 或在名字里加工作区标识 |
+| R20 | 3-3a 第 6 轮 Low | 快照会把未忽略的未跟踪文件写入本地对象库；`git push --mirror` 会把快照记录推上去 | 登记，3-6a 快照脚本一起定；脚本说明写明不要 mirror 推送快照记录 |
+| R21 | 3-3a 第 9 轮 Low | 编排 `subagents.md` 只读子 Agent 自动还原时，「疑似人改」靠 Agent 判断，人新建的未跟踪文件可能被删；备份没写何时删、可能含敏感内容 | 登记，3-6a 快照脚本一起定：还原清单里的未跟踪文件列出由人确认；写明备份保留期限与敏感提示 |
 | R22 | 3-3a 第 9 轮 Low | 编排 `subagents.md` §3「已结束运行的 `runs/` 文件」行「写入方仍在运行时退回写入方」在一次只跑一个时走不到 | 已关闭（3-3b）：删掉该分支 |
 | R23 | 3-3a 第 10 轮 Low | 编排 `subagents.md` 只读子 Agent「什么时候不还原」的例外散在 §3、§4、§6 第 1 步三处 | 已关闭（3-3b）：§3 只读行补一句指向，含本行「疑似人改」 |
 | R24 | 3-3a 第 10 轮 Low | 编排 `subagents.md` 只读子 Agent 被叫停后，按 §6 第 2 步可写分支能「保留并走 CP-04」，与 §3「只读的改动不当作成果保留」矛盾 | 已关闭（3-3b）：§4 叫停行与 §6 第 2、4 步写明只读叫停后按文件点名还原或确认是自己改的，不走可写分支的「保留并走 CP-04」 |
-| R25 | 3-3a 第 10 轮 Low | 编排 `subagents.md` 快照只比当前提交、分支、stash；其他分支、tag、工作区与远程的变化查不出，未写成已知盲区 | 登记，3-6 快照脚本一起定；协议补「依赖设计稿 §9 钩子拦截」 |
-| R26 | 3-3a 第 10 轮既有 | `agents/architecture/reference/architecture-review.md` §3 用 `git status --short` 判断、`git restore` 自动还原，没有仓库外备份，也没有「疑似人改」停下问人；启动前已改的文件再被改查不出 | 登记，3-6 快照脚本就绪后改为引用 `subagents.md` §6 |
+| R25 | 3-3a 第 10 轮 Low | 编排 `subagents.md` 快照只比当前提交、分支、stash；其他分支、tag、工作区与远程的变化查不出，未写成已知盲区 | 登记，3-6a 快照脚本一起定；协议补「依赖设计稿 §9 钩子拦截」 |
+| R26 | 3-3a 第 10 轮既有 | `agents/architecture/reference/architecture-review.md` §3 用 `git status --short` 判断、`git restore` 自动还原，没有仓库外备份，也没有「疑似人改」停下问人；启动前已改的文件再被改查不出 | 登记，3-6a 快照脚本就绪后改为引用 `subagents.md` §6 |
 | R27 | 3-3a 第 12 轮 Low | 编排 `subagents.md` §4 叫停时先回复「已叫停」，再确认是否已结束；确认不了时前一句不成立 | 已关闭（3-3b）：先说「正在叫停」，确认已终止后再说「已叫停」 |
 | R28 | 3-3a 第 15、16 轮 | 编排 `subagents.md` §4「写入时机」只挂在启动子 Agent 与进入下一环节前：主 Agent 在主对话里按新要求动手（如 CP-06 执行 commit）时尚未写入；确认不了子 Agent 已结束时人若直接让进入下一环节，按字面仍会触发写入 | 登记，3-4 与 S6 一起处理；期间每条回复贴出原文 |
 | R29 | 3-3a 第 2 个提交第 2 轮 Low | `docs/storage-map.md` 脱敏字段清单、`commit-rules.md` §6「查什么」、编排 `memory.md` §2 复述清单都没有「卡号」；协议 `subagents.md` §4 与安全基线已要求卡号脱敏 | 已关闭（3-3b）：三处清单与 `decisions.md`、`lessons.md`、`ops-log.md` 三个模板都补上卡号 |
@@ -183,21 +183,23 @@ PR #16～#18 审查反复出现「同一条规则写在多处、措辞对不上�
 | 3-2 标准库文档静态检查 | 见下方「标准库文档静态检查」 |
 | 3-3 子 Agent 协议 | 入口约定、运行可见性、S5 与 S1 交回模板、S2 文件范围 |
 | 3-4 主 Agent 上下文 | S6 |
+| 3-6a 快照与核对脚本 | 子 Agent 快照与核对；R19～R21、R25、R26 |
 | 3-5 模型计划 | 见下方「模型计划」 |
-| 3-6 脚本与路线 | 判档、开工检查、CP-06 敏感信息检查、子 Agent 快照与核对；`route.md` 生成与按档位启用检查点 |
+| 3-6b 判档与路线 | 判档脚本、`route.md` 生成、按档位启用检查点；R13～R17 |
+| 3-6c 开工与敏感信息 | 开工检查、CP-06 提交前敏感信息检查 |
 
 **评测回放：** 每个子步骤完成时，只读项目已归档的任务或标准库示例，按新能力包推演判档、路线、交接文件、检查点，结果写入对应能力包 `evals.md`；不在运行中的项目执行。在项目上跑三档移到第 7 步。
 
 - [x] 主 Agent 即对话框：负责编排与人工沟通；子 Agent 只交回结果，不直接问人。写进编排能力包与设计稿 §3，并写明三点：判断依据落文件，不只留在对话里；测试、审查、复盘仍用子 Agent；主对话不能中途换模型，用强模型，执行类工作交子 Agent（2026-12-17 讨论定，CP-01 确认；3-1 核对：设计稿 §3 写全三点，编排 `AGENT.md`「运行形式」指向）
-- [ ] 判档硬规则脚本（以项目甲的 P1、E2E 触发检查为底子）
-- [ ] 开工检查：未收尾任务、项目类型、红线与引用命令
-- [ ] 子 Agent 快照与核对脚本（3-6；2026-12-31 3-3a CP-06 换方向登记，已过 CP-04）：实现编排 `subagents.md` §2 存快照、§6 比内容与还原。协议只写要求，命令只在脚本里。自测须覆盖：工作区与暂存区分开存、取、还原；未跟踪文件；启动前已改的文件被再次修改；只改暂存区；删除与改名；子 Agent 自行提交、切换分支、stash 时判不通过且不还原；人点名丢弃时只还原点名的路径；还原不碰被忽略的文件、不回到 HEAD、暂存区不被工作区快照覆盖；先备份；还原完成前不删快照记录。脚本就绪前新流程不在项目上运行；架构审查子 Agent 的核对沿用 architecture-review §3；Bugbot 与安全审查仍按现行 code-review 执行，不做还原、作废、重跑
-- [ ] `route.md` 生成；按档位启用检查点（只改能力包；同步改现行文档移到「合并到 main」）
+- [ ] 判档硬规则脚本（3-6b；以项目甲的 P1、E2E 触发检查为底子）
+- [ ] 开工检查：未收尾任务、项目类型、红线与引用命令（3-6c）
+- [ ] 子 Agent 快照与核对脚本（3-6a；2026-12-31 3-3a CP-06 换方向登记，已过 CP-04）：实现编排 `subagents.md` §2 存快照、§6 比内容与还原。协议只写要求，命令只在脚本里。自测须覆盖：工作区与暂存区分开存、取、还原；未跟踪文件；启动前已改的文件被再次修改；只改暂存区；删除与改名；子 Agent 自行提交、切换分支、stash 时判不通过且不还原；人点名丢弃时只还原点名的路径；还原不碰被忽略的文件、不回到 HEAD、暂存区不被工作区快照覆盖；先备份；还原完成前不删快照记录。脚本就绪前新流程不在项目上运行；架构审查子 Agent 的核对沿用 architecture-review §3；Bugbot 与安全审查仍按现行 code-review 执行，不做还原、作废、重跑
+- [ ] `route.md` 生成；按档位启用检查点（3-6b；只改能力包；同步改现行文档移到「合并到 main」）
 - [x] 标准库文档静态检查（3-2；2026-12-31 讨论登记，参照 docs-as-code 做法）：不装依赖的检查脚本，查相对链接与锚点、「§x」指向的章节存在、新文件不超过 300 行、无真实项目名、无密钥、能力包必备文件齐全；先在本机 CP-05 前跑，是否接 CI 另按 `ci-security` 决定；只放确定性强、不常变的检查。需先过 CP-04。已完成（3-2）：`scripts/check-docs.mjs` 与 `scripts/lib/`，本仓库 `AGENTS.md` 执行规程第 5 条要求 CP-05 前跑。取舍：只查 `agents/`、`docs/` 与根目录两份说明的链接，`templates/`、`.cursor/` 是安装到项目的路径，不查；§ 只查紧跟链接的写法，`` `文件.md` §N `` 与单独 §N 不查；超长文件与项目名命中在基准上已有的只提示；密钥命中不分新旧一律报错；不含数字的密码不报，以免把 `z.string()` 这类代码误报
 - [x] 子 Agent 入口约定：权限与模型启动时定死，越权需要写进结果交回主对话；检查点回复与口头补充落文件（设计稿 §6、§9）。协议部分已写入编排 `reference/subagents.md` §1、§2、§5（3-3a）；入口示例已对齐并新增研发入口（3-3b）
 - [x] 子 Agent 运行可见性（试行）：启动前说明、研发与测试写 `runs/` 进度文件（脱敏，提交前做敏感信息检查）、结束汇报核对实际模型与改动文件（以启动前内容快照为起点，按分配范围；3-3a 改为同一任务一次只跑一个子 Agent，不再需要并行核对）；入口示例同步补后台运行、进度文件、脱敏与只改分配范围；跑一段时间后在阶段复盘中调整（设计稿 §3）。细则已移入编排 `reference/subagents.md` §2、§4、§6，设计稿 §3 改为摘要（3-3a）；入口示例已补后台运行、进度文件、脱敏与只改分配范围（3-3b）
 - [ ] 模型计划：`route.md` 模型计划、项目默认计划、切换与升级规则、`🤖` 标记、task-state 的 `route.models` 与 `modelLog`（设计稿 §5.7）
-- [ ] 审查能力包 CP-06 加一步提交前敏感信息检查：`runs/`、`.sdlc/ops-log.md`、`docs/incidents/`，命中即不提交（设计稿 §3；第 1 批审查发现，2026-12-18）
+- [ ] 审查能力包 CP-06 加一步提交前敏感信息检查：`runs/`、`.sdlc/ops-log.md`、`docs/incidents/`，命中即不提交（3-6c；设计稿 §3；第 1 批审查发现，2026-12-18）
 - [ ] 审查延后到本步、需要新增规则的问题（S1～S3，2026-12-18 登记；S4，2026-12-19 登记；S5、S6，2026-12-24 登记）：
   - [x] S1 研发、测试能力包补「修复后提出防再犯手段，交回主对话」（PR #18 Medium；编排 memory §5 已要求，CP-06 #10 会因缺失判 Stop）。已关闭（3-3a）：交回模板含「防再犯手段」，研发、测试 `contract.md` 指向；入口示例已对齐（3-3b）
   - [x] S2 子 Agent 文件范围细则：task-state 由谁写（研发 `contract.md` 写研发更新，与编排负责冲突）、文档同步与 migration 附带文件、主 Agent 后台运行期间自己的写入、E2E 用例、架构审查子 Agent 改了文件怎么处理、已结束的 `runs/` 文件命中敏感信息由谁改（commit-rules §6）。已关闭（3-3a）：subagents §3 逐项写明；研发 `contract.md` 删去更新 task-state，commit-rules §6 补指向
@@ -342,3 +344,4 @@ PR #16～#18 审查反复出现「同一条规则写在多处、措辞对不上�
 | 2026-12-31 | v1.41 | 按 PR #30 审查：快照脚本项改为仅架构审查沿用 architecture-review §3，Bugbot 与安全审查不做还原；architecture-review §3 补指向 subagents §4 写入时机 |
 | 2027-01-01 | v1.42 | 按 PR #30 再审：快照脚本项与协议 §2 第 5 步改为 Bugbot 与安全审查不做还原、作废、重跑，与 §3、§6 对齐 |
 | 2027-01-01 | v1.43 | 3-3b：入口示例按 `subagents.md` 对齐并新增研发入口；编排、测试评测补子 Agent 协议用例；关闭 R22、R23、R24、R27、R29；入口约定、运行可见性两项勾选；S1、S5 去掉「待 3-3b」；当前位置改为 3-3a 已合入、3-3b 进行中 |
+| 2027-01-01 | v1.44 | 3-4：当前位置改为 3-3 已合入、3-4 进行中；3-6 拆成 3-6a / 3-6b / 3-6c 并写入后续顺序 |
