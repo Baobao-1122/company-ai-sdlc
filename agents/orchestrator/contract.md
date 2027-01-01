@@ -10,7 +10,7 @@
 | `.sdlc/decisions.md`、`.sdlc/lessons.md` | 恢复约束；按路径召回经验 |
 | `.sdlc/ops-log.md` | 核对 CP-10 授权正本；`route.md` 只写指向 |
 | `.sdlc/specs/<taskId>/*` | 检查各 Agent 交接文件是否齐全 |
-| 子 Agent 结束汇报；研发、测试另读 `.sdlc/specs/<taskId>/runs/<环节>-<序号>.md` | 读取交回的问题；分析后在检查点问人 |
+| 子 Agent 交回（[reference/subagents.md](reference/subagents.md) §5）；需要时另读研发、测试的 `.sdlc/specs/<taskId>/runs/<环节>-<序号>.md` | 按 subagents §6 核对改动与交回；分析后在检查点问人 |
 
 ## 产出
 

@@ -14,7 +14,7 @@
 | [interaction](interaction/) | 交互设计 | 主对话出方案，子 Agent 检查 | `interaction.md` | 新建 |
 | [visual](visual/) | 视觉设计 | 子 Agent | `visual.md` | 新建；Skill `frontend-design`（第 2b 步入库） |
 | [architecture](architecture/) | 架构 | 主对话出方案，子 Agent 审查 | `architecture.md`、`tasks.md` | `sdlc-design`、`sdlc-architecture`、`stages/02`、`tech-stack-selection.md`；乙：数据分层 |
-| [development](development/) | 研发 | 用执行时子 Agent；用强时默认主对话，可并行 | 代码、migration、文档同步 | `sdlc-implement`、`stages/03`、`general-principles.mdc`、`docs-sync.mdc` |
+| [development](development/) | 研发 | 用执行时子 Agent；用强时默认主对话 | 代码、migration、文档同步 | `sdlc-implement`、`stages/03`、`general-principles.mdc`、`docs-sync.mdc` |
 | [test](test/) | 测试 | 子 Agent，与研发分开 | `test-plan.md` | `sdlc-verify`、`stages/04`、`code-review.md` §10；甲：E2E；乙、丙：文档期清单 |
 | [review-release](review-release/) | 审查与发布 | 子 Agent 审查，主对话汇总 | `review.md`、PR | `sdlc-review`、`sdlc-pr-review`、`stages/05`、`code-review.md`、`pr-review.md`、`commit-rules-audit.md`；甲：发布分支卫生；乙：合并前清单 |
 | [retrospective](retrospective/) | 复盘 | 只读子 Agent，按项目阶段触发 | 复盘报告（`.sdlc/retros/`） | 新建 |
@@ -55,7 +55,7 @@ agents/<agent>/
 | 主题 | 负责文件 | 其他地方 |
 |---|---|---|
 | 文档期清单 | [test/reference/doc-phase-checklist.md](test/reference/doc-phase-checklist.md) | 编排启动测试前、架构 CP-02 推荐：何时读 + 指向 |
-| `runs/` 与交回 | 设计稿 §3「子 Agent 运行可见性」（待第 3 步落地入口） | 能力包只写原则和「待第 3 步」 |
+| 子 Agent 启动、文件范围、`runs/` 与交回 | [orchestrator/reference/subagents.md](orchestrator/reference/subagents.md) | 研发、测试能力包与入口示例写指向；设计稿 §3 写摘要与理由并指向 |
 | task-state | [orchestrator/reference/task-state.md](orchestrator/reference/task-state.md) | 其余写指向 |
 | 红线 | 对应 Rule（`data-redlines`、`security-baseline`、`ci-security`、`git-commit`） | 能力包只写「遵守 X 红线（Rule）」+ 本环节何时检查 |
 | 提交与 PR 规模 | [review-release/reference/commit-rules.md](review-release/reference/commit-rules.md) §5 | PR 审查写指向 |

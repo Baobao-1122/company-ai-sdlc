@@ -7,6 +7,7 @@
 
 | 日期 | 版本 | 说明 |
 |---|---|---|
+| 2026-12-31 | v0.15 | 脱敏要求改为指向编排 `subagents.md` §4 |
 | 2026-12-19 | v0.14 | 按 D16 修订：§4.3 `runs/` 限研发、测试子 Agent |
 | 2026-12-19 | v0.13 | 按 D8 修订：§4.3 task-state 创建与续用改为指向编排 `task-state.md` §4、§5 |
 | 2026-12-18 | v0.12 | §4.3 敏感信息检查指向审查与发布 `commit-rules.md` §6 |
@@ -86,7 +87,7 @@
 | `.sdlc/migration/<日期>/extensions-review.md` 与迁移记录 | 人要审的差异清单、取舍与丢弃理由（设计稿 §12.2、§12.3） | 是 |
 | `.sdlc/migration/<日期>/backup/` | 迁移前的文件备份 | 否 |
 
-**脱敏：** `runs/`、`ops-log.md`、`docs/incidents/`、`decisions.md`、`lessons.md` 与交接文件用同一套要求（设计稿 §3 进度文件脱敏）：连接串、token、密码、cookie、账号、私钥或 pem 路径、主机地址只写环境名或变量名，不写原值。提交前对这些文件做敏感信息检查，命中即不提交；检查由审查与发布 Agent 在 CP-06 执行，步骤见审查与发布 [reference/commit-rules.md](../agents/review-release/reference/commit-rules.md) §6。
+**脱敏：** `runs/`、`ops-log.md`、`docs/incidents/`、`decisions.md`、`lessons.md` 与交接文件用同一套要求（编排 [subagents.md](../agents/orchestrator/reference/subagents.md) §4 脱敏）：连接串、token、密码、cookie、账号、私钥或 pem 路径、主机地址只写环境名或变量名，不写原值。提交前对这些文件做敏感信息检查，命中即不提交；检查由审查与发布 Agent 在 CP-06 执行，步骤见审查与发布 [reference/commit-rules.md](../agents/review-release/reference/commit-rules.md) §6。
 
 `decisions.md`、`lessons.md` 何时写、怎么写，以及对话何时精简，见编排 [reference/memory.md](../agents/orchestrator/reference/memory.md)。三个文件的模板在编排能力包 `templates/`：[decisions.md](../agents/orchestrator/templates/decisions.md)、[lessons.md](../agents/orchestrator/templates/lessons.md)、[ops-log.md](../agents/orchestrator/templates/ops-log.md)。
 
