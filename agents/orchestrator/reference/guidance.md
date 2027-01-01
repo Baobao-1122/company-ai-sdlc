@@ -30,7 +30,7 @@ AI：宣布阶段 → 执行 → 到达 CP → 主动提问 + 给出回复选项
 
 **先讨论、后对齐：** 见 [checkpoints.md](checkpoints.md) §4。
 
-**新 Chat / 「续任务」：** 第一句 Read task-state、history 索引、`.sdlc/decisions.md`、`.sdlc/ops-log.md`；有 `specsDir` 时再读其中影响判断的交接文件，没有 `specsDir` 但 `route.md` 已存在时仍读这一份。并汇报断点（[task-state.md](task-state.md) §3、§8）；核对 git 后先列「我理解的当前约束和下一步」：当前约束只取 `decisions.md` 里状态为「有效」的条目，「待确认」单独列出并写明尚未生效。不对由人纠正，对的不用回复；待确认不因人不回复而生效（[memory.md](memory.md) §3.3）。
+**新 Chat / 「续任务」：** 第一句 Read task-state、history 索引、`.sdlc/decisions.md`、`.sdlc/ops-log.md`；有 `specsDir` 时再读其中影响判断的交接文件，没有 `specsDir` 但 `route.md` 已存在时仍读这一份。并汇报断点（[task-state.md](task-state.md) §3、§8）；`running` 不为空时先按 task-state §8 处理。核对 git 后先列「我理解的当前约束和下一步」：当前约束只取 `decisions.md` 里状态为「有效」的条目，「待确认」单独列出并写明尚未生效。不对由人纠正，对的不用回复；待确认不因人不回复而生效（[memory.md](memory.md) §3.3）。
 
 ## 3. 阶段进度条（每条回复开头）
 
