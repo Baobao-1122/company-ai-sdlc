@@ -164,7 +164,7 @@ Task State 是 Agent 维护的任务档案。人工介入点仍是 CP，不新�
 
 | state 条件 | 建议下一步 |
 |------------|-----------|
-| `running` 不为 `null` | 先问人旧对话里的子 Agent 是否已结束。确认结束后：`snapshot` 为空（Bugbot、安全审查）则按现行 code-review 处理，不做快照核对；`snapshot` 指向架构审查的启动前 `git status` 文件时，按 [architecture-review.md](../../architecture/reference/architecture-review.md) §3 再比，有变化则先还原、作废，再写入新要求；其他非空值按 [subagents.md](subagents.md) §6 核对。基线文件读不到时停下问人，不采纳该轮结论，不写入、不清空 `running`。核对完成且无需再问人时：若有尚未落文件的新要求，请人贴过来并写入；无论有没有待贴回内容，都清空 `running`。确认前不启动子 Agent、不进入下一环节、不归档、不切换任务 |
+| `running` 不为 `null` | 先问人旧对话里的子 Agent 是否已结束。确认前不改文件、不执行 git 操作、不输出检查点、不写入、不清空 `running`、不启动子 Agent、不进入下一环节、不归档、不切换任务。确认结束后：先看 `running.run` 的环节。环节为 Bugbot 或安全审查时，按现行 code-review 处理，不做快照核对；环节为架构审查时，按 [architecture-review.md](../../architecture/reference/architecture-review.md) §3 与 `running.snapshot` 所指的启动前 `git status` 文件再比，有变化则先还原、作废；其他环节按 [subagents.md](subagents.md) §6 核对。基线文件读不到时停下问人，不采纳该轮结论，不写入、不清空 `running`。核对完成且无需再问人时：若有尚未落文件的新要求，请人贴过来并写入；无论有没有待贴回内容，都清空 `running` |
 | 用户提的新任务与 state 的 `taskId` 不同 | 先汇报旧任务断点；用户确认切换后按 §5 归档，不覆盖 |
 | `route` 缺失，或 `route.tier` 为空 | 先判档（v1 实例，或口头补充提前创建、路线尚未写出） |
 | `route.tier` 为 standard 或 heavy，且 `cp.cp01: skipped` 或 `cp.cp02: skipped` | 按 §7「快速档退回重判、升为标准档或重型档」重置，再走路线确认，不得进入编码 |
